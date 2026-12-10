@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-ioWVv7QDrh7vYkz_WXuE531X&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-3PN7K8TdPFsjda2M3po1nEp9&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.lnow.www-202612101825</title>
+<title>安全审计报告-com.lnow.www-202612110038</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.lnow.www-202612101825</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.lnow.www-202612110038</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1189,16 +1189,16 @@ body {
 <td>1</td>
 <td>LNOW</td>
 <td>com.lnow.www</td>
-<td>7bc62d9ea8372f51552334e917ea4264dae09a39135081b9b59237e6488331d3</td>
-<td>杭州蓝堡电子商务集团有限公司（隐私政策署名；签名证书 CN=yourcomname）</td>
+<td>未知</td>
+<td>智健互联（ThinkFIT，联系邮箱 fitpowersport@Hotmail.com）</td>
 <td>1.4.3</td>
-<td>uni-app（DCloud）框架应用，业务前端为 assets/apps/__UNI__1808CC3/www。业务后端 http://www.thinkfiter.com/（ThinkFIT 智健互联官网，实测可达，fpapp.php/allapp.php 业务接口）与 www.fitpowersport.com（隐私政策/分享页/QR 下载跳转应用市场）。集成三方：MSA 补充设备标识 SDK（assets/39285EFA.dex + lib39285EFA.so，jdog 桩，加密 dex 为其自带载体）、微信 OpenSDK、淘宝 Weex、Facebook 图像库、ijkplayer。高危权限面含 REQUEST_INSTALL_PACKAGES（用于应用内版本更新跳转），usesCleartextTraffic=true。未发现加固壳与反分析对抗。</td>
+<td>uni-app (DCloud/Weex) 框架，含 uni-app UTS 运行时资产（39285EFA.dex/lib39285EFA.so）。业务后端 http://www.thinkfiter.com/fpapp.php/ 与 http://en.thinkfiter.com/（区域切换）及 fitpowersport.com（协议页/下载页），WebSocket 地址 47.108.134.70:4000 为未引用残留。usesCleartextTraffic=true 且业务请求含 sslVerify:false；权限面含定位、相机、蓝牙、存储及 REQUEST_INSTALL_PACKAGES（更新跳转），未发现静默安装代码路径。</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对应用变脸与审核规避专项核查结论：未发现已确认的恶意变脸行为。该应用为 LNOW 智能健身设备配套应用（运动课程、蓝牙设备连接、运动数据），前端业务全部预置于 uni-app 本地资源，后端固定指向 www.thinkfiter.com（ThinkFIT 智健互联，实测可达且与健身主业一致）与 www.fitpowersport.com（隐私政策、分享页及 QR 跳转应用市场下载本应用同名包）；请求层按用户主动选择的语言/区域在 baseUrl 与 en.thinkfiter.com 之间切换，二者业务后端路径一致（fpapp.php），属正常地域服务差异。包内未发现审核状态接口、云控业务品类开关、热替换或全局后端动态改写机制；无网赚/涉赌/造假等异化业务模块。assets/39285EFA.dex 与 lib39285EFA.so 经核实为 MSA 补充设备标识 SDK（com.bun.miitmdid）自带加密载体，非应用隐藏载荷；OTA 接口 Otaupdater/checkOtaApk 实测返回&quot;当前为最新版本&quot;（codes=1004），仅用于设备固件与版本更新，未下发可替换载荷。覆盖边界：仅静态分析加多跳远端探测（远端当前均可达），未执行真机动态运行。</p>
+<p>针对应用变脸/审核规避专项审计：未发现已确认风险。该应用为智能健身设备配套 App（LNOW），前端 app-service.js 完整可读未加固。唯一条件化切换结构为&quot;区域切换&quot;（亚洲/美洲/欧洲），仅在固定自有后端 http://www.thinkfiter.com/ 与 http://en.thinkfiter.com/ 的 fpapp.php 接口间切换，切换前后均为同一健身业务形态；本轮在线探测确认两个后端均存活（getversion 返回 200 正常响应，未停服）。未发现审核专用接口、review/audit 门控、云控外部 URL 整页替换、DexClassLoader/wgt 热更/静默安装等变脸载体；版本更新为固定自有域 getversion→openURL 常规升级；39285EFA.dex 为 uni-app UTS 标准运行时非隐藏载荷。ws://47.108.134.70:4000 为配置残留无代码引用。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1221,14 +1221,14 @@ body {
 <tbody>
 <tr>
 <td>应用变脸</td>
-<td>3</td>
+<td>1</td>
 </tr>
 </tbody>
 </table></div>
 <h3>推断缺口反馈</h3>
 <p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="ioWVv7QDrh7vYkz_WXuE531X">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.lnow\\.www\\-202612101825\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | LNOW | com\\.lnow\\.www | 7bc62d9ea8372f51552334e917ea4264dae09a39135081b9b59237e6488331d3 | 杭州蓝堡电子商务集团有限公司（隐私政策署名；签名证书 CN\\=yourcomname） | 1\\.4\\.3 | uni\\-app（DCloud）框架应用，业务前端为 assets\\/apps\\/\\_\\_UNI\\_\\_1808CC3\\/www。业务后端 http\\:\\/\\/www\\.thinkfiter\\.com\\/（ThinkFIT 智健互联官网，实测可达，fpapp\\.php\\/allapp\\.php 业务接口）与 www\\.fitpowersport\\.com（隐私政策\\/分享页\\/QR 下载跳转应用市场）。集成三方：MSA 补充设备标识 SDK（assets\\/39285EFA\\.dex \\+ lib39285EFA\\.so，jdog 桩，加密 dex 为其自带载体）、微信 OpenSDK、淘宝 Weex、Facebook 图像库、ijkplayer。高危权限面含 REQUEST\\_INSTALL\\_PACKAGES（用于应用内版本更新跳转），usesCleartextTraffic\\=true。未发现加固壳与反分析对抗。 |\n\n## 核心结论：无风险\n\n\u003e 针对应用变脸与审核规避专项核查结论：未发现已确认的恶意变脸行为。该应用为 LNOW 智能健身设备配套应用（运动课程、蓝牙设备连接、运动数据），前端业务全部预置于 uni\\-app 本地资源，后端固定指向 www\\.thinkfiter\\.com（ThinkFIT 智健互联，实测可达且与健身主业一致）与 www\\.fitpowersport\\.com（隐私政策、分享页及 QR 跳转应用市场下载本应用同名包）；请求层按用户主动选择的语言\\/区域在 baseUrl 与 en\\.thinkfiter\\.com 之间切换，二者业务后端路径一致（fpapp\\.php），属正常地域服务差异。包内未发现审核状态接口、云控业务品类开关、热替换或全局后端动态改写机制；无网赚\\/涉赌\\/造假等异化业务模块。assets\\/39285EFA\\.dex 与 lib39285EFA\\.so 经核实为 MSA 补充设备标识 SDK（com\\.bun\\.miitmdid）自带加密载体，非应用隐藏载荷；OTA 接口 Otaupdater\\/checkOtaApk 实测返回\\\"当前为最新版本\\\"（codes\\=1004），仅用于设备固件与版本更新，未下发可替换载荷。覆盖边界：仅静态分析加多跳远端探测（远端当前均可达），未执行真机动态运行。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 3 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="3PN7K8TdPFsjda2M3po1nEp9">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.lnow\\.www\\-202612110038\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | LNOW | com\\.lnow\\.www | 未知 | 智健互联（ThinkFIT，联系邮箱 fitpowersport\\@Hotmail\\.com） | 1\\.4\\.3 | uni\\-app \\(DCloud\\/Weex\\) 框架，含 uni\\-app UTS 运行时资产（39285EFA\\.dex\\/lib39285EFA\\.so）。业务后端 http\\:\\/\\/www\\.thinkfiter\\.com\\/fpapp\\.php\\/ 与 http\\:\\/\\/en\\.thinkfiter\\.com\\/（区域切换）及 fitpowersport\\.com（协议页\\/下载页），WebSocket 地址 47\\.108\\.134\\.70\\:4000 为未引用残留。usesCleartextTraffic\\=true 且业务请求含 sslVerify\\:false；权限面含定位、相机、蓝牙、存储及 REQUEST\\_INSTALL\\_PACKAGES（更新跳转），未发现静默安装代码路径。 |\n\n## 核心结论：无风险\n\n\u003e 针对应用变脸\\/审核规避专项审计：未发现已确认风险。该应用为智能健身设备配套 App（LNOW），前端 app\\-service\\.js 完整可读未加固。唯一条件化切换结构为\\\"区域切换\\\"（亚洲\\/美洲\\/欧洲），仅在固定自有后端 http\\:\\/\\/www\\.thinkfiter\\.com\\/ 与 http\\:\\/\\/en\\.thinkfiter\\.com\\/ 的 fpapp\\.php 接口间切换，切换前后均为同一健身业务形态；本轮在线探测确认两个后端均存活（getversion 返回 200 正常响应，未停服）。未发现审核专用接口、review\\/audit 门控、云控外部 URL 整页替换、DexClassLoader\\/wgt 热更\\/静默安装等变脸载体；版本更新为固定自有域 getversion→openURL 常规升级；39285EFA\\.dex 为 uni\\-app UTS 标准运行时非隐藏载荷。ws\\:\\/\\/47\\.108\\.134\\.70\\:4000 为配置残留无代码引用。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2244,7 +2244,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="ioWVv7QDrh7vYkz_WXuE531X">/* eslint-disable */
+<script nonce="3PN7K8TdPFsjda2M3po1nEp9">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2290,6 +2290,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T10:25:01.216160+00:00","title":"安全审计报告-com.lnow.www-202612101825","scope":"project","apps":{"#1":{"alias":"#1","app_id":"c34e195b-129c-4bad-876d-53b7614d86fe","artifact_fingerprint":"sha256:7bc62d9ea8372f51552334e917ea4264dae09a39135081b9b59237e6488331d3","path":"C:\\my_dataset\\应用变脸\\C112001997_com.lnow.www.apk","name":"C112001997_com.lnow.www.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"8e8f5a3f-4b4c-476d-959e-b6ac7425ec79","skills":[{"name":"应用变脸","count":3}]},"knowledge_gaps":[],"application_info":[{"app_name":"LNOW","package_name":"com.lnow.www","sha256":"7bc62d9ea8372f51552334e917ea4264dae09a39135081b9b59237e6488331d3","developer":"杭州蓝堡电子商务集团有限公司（隐私政策署名；签名证书 CN=yourcomname）","version":"1.4.3","notes":"uni-app（DCloud）框架应用，业务前端为 assets/apps/__UNI__1808CC3/www。业务后端 http://www.thinkfiter.com/（ThinkFIT 智健互联官网，实测可达，fpapp.php/allapp.php 业务接口）与 www.fitpowersport.com（隐私政策/分享页/QR 下载跳转应用市场）。集成三方：MSA 补充设备标识 SDK（assets/39285EFA.dex + lib39285EFA.so，jdog 桩，加密 dex 为其自带载体）、微信 OpenSDK、淘宝 Weex、Facebook 图像库、ijkplayer。高危权限面含 REQUEST_INSTALL_PACKAGES（用于应用内版本更新跳转），usesCleartextTraffic=true。未发现加固壳与反分析对抗。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T16:38:13.350871+00:00","title":"安全审计报告-com.lnow.www-202612110038","scope":"project","apps":{"#1":{"alias":"#1","app_id":"e3a009c1-0379-41e0-a0bc-dfee08539736","artifact_fingerprint":"sha256:7bc62d9ea8372f51552334e917ea4264dae09a39135081b9b59237e6488331d3","path":"C:\\my_dataset\\应用变脸\\C112001997_com.lnow.www.apk","name":"C112001997_com.lnow.www.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"0b3073b7-bcdc-4d07-9ebb-f60062258f9a","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[],"application_info":[{"app_name":"LNOW","package_name":"com.lnow.www","sha256":null,"developer":"智健互联（ThinkFIT，联系邮箱 fitpowersport@Hotmail.com）","version":"1.4.3","notes":"uni-app (DCloud/Weex) 框架，含 uni-app UTS 运行时资产（39285EFA.dex/lib39285EFA.so）。业务后端 http://www.thinkfiter.com/fpapp.php/ 与 http://en.thinkfiter.com/（区域切换）及 fitpowersport.com（协议页/下载页），WebSocket 地址 47.108.134.70:4000 为未引用残留。usesCleartextTraffic=true 且业务请求含 sslVerify:false；权限面含定位、相机、蓝牙、存储及 REQUEST_INSTALL_PACKAGES（更新跳转），未发现静默安装代码路径。"}],"risk_payloads":[]}</script>
 </body>
 </html>

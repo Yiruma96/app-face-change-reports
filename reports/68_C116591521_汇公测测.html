@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce--05CS-83hKd9-Q3hz83pJY3N&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-O4U3L0gRpIRvW-0iYS2D_xjB&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-app.higocece.com-202612102231</title>
+<title>安全审计报告-app.higocece.com-202612110041</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-app.higocece.com-202612102231</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-app.higocece.com-202612110041</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1189,16 +1189,16 @@ body {
 <td>1</td>
 <td>汇公测测</td>
 <td>app.higocece.com</td>
-<td>7ff549f2a184f8b72c64376c381ddc165f806f92d437f7e074504d1fcc0f614d</td>
 <td>未知</td>
-<td>未知</td>
-<td>应用变脸专项审计（APPID: C116591521，GT: 变脸封建迷信）</td>
+<td>北京汇公科技有限公司</td>
+<td>1.0.5 (code 105)</td>
+<td>uni-app（DCloud HBuilderX/uni-app x Vue3）+ 腾讯乐固类加固壳（lib39285EFA.so 内存 DEX 加载器，assets/39285EFA.dex 为加密壳载荷）。业务前端为包内 JS（app-service.js），后端固定为 https://hgcc.higoedu.com（goapi: https://go.higoedu.com/），主业为命理排盘测算付费商城（排盘/星座/塔罗/流年等付费订单、分销佣金与提现、微信/支付宝支付）。热更新通道 plus.runtime.install 指向自有域 https://hgcc.higoedu.com/apk/android.wgt（已核验可达，版本 106/1.0.6，与包内同 appid __UNI__AD7E1B5、同 siteroot、同业务）。未发现审核门控/环境探测/双主业互斥显隐/云控外部 URL 替换主页等结构。</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>审计结论：未发现已证实的恶意变脸（应用变脸与审核规避）行为 应用为 uni-app（DCloud）打包的命理测算类应用“汇公测测”（包名 app.higocece.com ），主业务前端为 assets/apps/ UNI AD7E1B5/www/app-service.js（约 5MB，含全部页面与逻辑）。按应用变脸 Skill 的行为链模型逐项核查后，未发现“审核态/云控切换入口、互斥业务显隐、后端域名按条件替换、异源载荷热替换”等变脸特征的证据链。 核查过程与事实 1. 切换触发条件核查 - 全文检索审核/云控标志：无 审核状态接口 、 is review 、渠道互斥显隐、环境变脸等控制逻辑； 搜索&quot;审核&quot; 仅命中与业务无关的样式类名。 - 唯一的条件分支是 app-service.js 中 &quot;apps&quot;==uni.getStorageSync(&quot;type&quot;) &amp;&amp; uni.reLaunch({url:&quot;/pages/jieqi/index&quot;}) （两处，onMounted 内）：静态核实 type 仅在 onLaunch 中被赋值为 platform （&quot;app&quot;）或 URL 参数 name （合法值 appwxh5toutiaotiktok ）， &quot;apps&quot; 该值在包内任何路径都无法产生 ；且 pages/jieqi/index 未在 definePage 注册（123 个已注册页面中无 jieqi）。该分支为不可达死代码，不构成可用变脸开关。 2. 功能来源核查（包内预置 = 实际功能，无远程替换） - 全部页面（八字排盘、八字祥批、塔罗、星座、姓名详批、月老姻缘</p>
+<p>针对&quot;恶意变脸（应用变脸与审核规避）&quot;专题的审计范围内未发现已确认的应用变脸行为：应用为 uni-app 空壳容器加载包内 JS 主业务&quot;汇公测测&quot;（命理排盘测算付费商城，含分销提现），后端固定为自有域 https://hgcc.higoedu.com（线上可达，getVersion 返回 version 106）；无专用审核状态接口、审核标志上报（review/audit）、安装时间窗/传感器/模拟器环境探测或隐藏口令入口；无包内多套异质业务互斥显隐，无云控下发任意外部 URL 全屏替换主页的结构，所有 customer_url 均为客服跳转常规通道；热更新仅走固定自有域 siteroot/apk/android.wgt（已在线核验可达，其内容为同 appid __UNI__AD7E1B5、同 siteroot、同业务的 1.0.6 版本，无业务异化）；assets/39285EFA.dex 与 lib39285EFA.so 为腾讯乐固类加固壳的加密载荷与内存 DEX 加载器（dexElements/DexClassLoader 注入），属常规加固而非业务变脸载体，壳内真实载荷即包内已明文存在的 uni-app 业务 JS，无额外隐藏模块。次要观测：usesCleartextTraffic=true、api-token 前端 RSA/自研 jiami 加签（脆弱性范畴，不属变脸判定）。覆盖边界：加固壳按常规壳处理未做全量脱壳；未执行真机动态运行复核，但静态结构与远端主域/热更制品核验已足以闭合本专题结论。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1211,11 +1211,24 @@ body {
 <h2>知识使用与缺口反馈</h2>
 <h3>已读取的知识</h3>
 <p>统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。</p>
-<p>本次会话未记录到 Skill 加载。</p>
+<div class="markdown-table-scroll"><table>
+<thead>
+<tr>
+<th>知识名称</th>
+<th>成功读取次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>应用变脸</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
 <h3>推断缺口反馈</h3>
 <p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="-05CS-83hKd9-Q3hz83pJY3N">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-app\\.higocece\\.com\\-202612102231\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 汇公测测 | app\\.higocece\\.com | 7ff549f2a184f8b72c64376c381ddc165f806f92d437f7e074504d1fcc0f614d | 未知 | 未知 | 应用变脸专项审计（APPID\\: C116591521，GT\\: 变脸封建迷信） |\n\n## 核心结论：无风险\n\n\u003e 审计结论：未发现已证实的恶意变脸（应用变脸与审核规避）行为 应用为 uni\\-app（DCloud）打包的命理测算类应用“汇公测测”（包名 app\\.higocece\\.com ），主业务前端为 assets\\/apps\\/ UNI AD7E1B5\\/www\\/app\\-service\\.js（约 5MB，含全部页面与逻辑）。按应用变脸 Skill 的行为链模型逐项核查后，未发现“审核态\\/云控切换入口、互斥业务显隐、后端域名按条件替换、异源载荷热替换”等变脸特征的证据链。 核查过程与事实 1\\. 切换触发条件核查 \\- 全文检索审核\\/云控标志：无 审核状态接口 、 is review 、渠道互斥显隐、环境变脸等控制逻辑； 搜索\\\"审核\\\" 仅命中与业务无关的样式类名。 \\- 唯一的条件分支是 app\\-service\\.js 中 \\\"apps\\\"\\=\\=uni\\.getStorageSync\\(\\\"type\\\"\\) \\\u0026\\\u0026 uni\\.reLaunch\\(\\{url\\:\\\"\\/pages\\/jieqi\\/index\\\"\\}\\) （两处，onMounted 内）：静态核实 type 仅在 onLaunch 中被赋值为 platform （\\\"app\\\"）或 URL 参数 name （合法值 appwxh5toutiaotiktok ）， \\\"apps\\\" 该值在包内任何路径都无法产生 ；且 pages\\/jieqi\\/index 未在 definePage 注册（123 个已注册页面中无 jieqi）。该分支为不可达死代码，不构成可用变脸开关。 2\\. 功能来源核查（包内预置 \\= 实际功能，无远程替换） \\- 全部页面（八字排盘、八字祥批、塔罗、星座、姓名详批、月老姻缘\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n本次会话未记录到 Skill 加载。\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="O4U3L0gRpIRvW-0iYS2D_xjB">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-app\\.higocece\\.com\\-202612110041\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 汇公测测 | app\\.higocece\\.com | 未知 | 北京汇公科技有限公司 | 1\\.0\\.5 \\(code 105\\) | uni\\-app（DCloud HBuilderX\\/uni\\-app x Vue3）\\+ 腾讯乐固类加固壳（lib39285EFA\\.so 内存 DEX 加载器，assets\\/39285EFA\\.dex 为加密壳载荷）。业务前端为包内 JS（app\\-service\\.js），后端固定为 https\\:\\/\\/hgcc\\.higoedu\\.com（goapi\\: https\\:\\/\\/go\\.higoedu\\.com\\/），主业为命理排盘测算付费商城（排盘\\/星座\\/塔罗\\/流年等付费订单、分销佣金与提现、微信\\/支付宝支付）。热更新通道 plus\\.runtime\\.install 指向自有域 https\\:\\/\\/hgcc\\.higoedu\\.com\\/apk\\/android\\.wgt（已核验可达，版本 106\\/1\\.0\\.6，与包内同 appid \\_\\_UNI\\_\\_AD7E1B5、同 siteroot、同业务）。未发现审核门控\\/环境探测\\/双主业互斥显隐\\/云控外部 URL 替换主页等结构。 |\n\n## 核心结论：无风险\n\n\u003e 针对\\\"恶意变脸（应用变脸与审核规避）\\\"专题的审计范围内未发现已确认的应用变脸行为：应用为 uni\\-app 空壳容器加载包内 JS 主业务\\\"汇公测测\\\"（命理排盘测算付费商城，含分销提现），后端固定为自有域 https\\:\\/\\/hgcc\\.higoedu\\.com（线上可达，getVersion 返回 version 106）；无专用审核状态接口、审核标志上报（review\\/audit）、安装时间窗\\/传感器\\/模拟器环境探测或隐藏口令入口；无包内多套异质业务互斥显隐，无云控下发任意外部 URL 全屏替换主页的结构，所有 customer\\_url 均为客服跳转常规通道；热更新仅走固定自有域 siteroot\\/apk\\/android\\.wgt（已在线核验可达，其内容为同 appid \\_\\_UNI\\_\\_AD7E1B5、同 siteroot、同业务的 1\\.0\\.6 版本，无业务异化）；assets\\/39285EFA\\.dex 与 lib39285EFA\\.so 为腾讯乐固类加固壳的加密载荷与内存 DEX 加载器（dexElements\\/DexClassLoader 注入），属常规加固而非业务变脸载体，壳内真实载荷即包内已明文存在的 uni\\-app 业务 JS，无额外隐藏模块。次要观测：usesCleartextTraffic\\=true、api\\-token 前端 RSA\\/自研 jiami 加签（脆弱性范畴，不属变脸判定）。覆盖边界：加固壳按常规壳处理未做全量脱壳；未执行真机动态运行复核，但静态结构与远端主域\\/热更制品核验已足以闭合本专题结论。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2231,7 +2244,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="-05CS-83hKd9-Q3hz83pJY3N">/* eslint-disable */
+<script nonce="O4U3L0gRpIRvW-0iYS2D_xjB">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2277,6 +2290,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T14:31:32.620847+00:00","title":"安全审计报告-app.higocece.com-202612102231","scope":"project","apps":{"#1":{"alias":"#1","app_id":"#1","artifact_fingerprint":"","path":"C:\\my_dataset\\应用变脸\\C116591521_app.higocece.com.apk","name":"","type":""}},"risk_count":0,"risks":[],"skill_usage":{"session_id":null,"skills":[]},"knowledge_gaps":[],"application_info":[{"app_name":"汇公测测","package_name":"app.higocece.com","sha256":"7ff549f2a184f8b72c64376c381ddc165f806f92d437f7e074504d1fcc0f614d","developer":null,"version":null,"notes":"应用变脸专项审计（APPID: C116591521，GT: 变脸封建迷信）"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T16:41:42.335457+00:00","title":"安全审计报告-app.higocece.com-202612110041","scope":"project","apps":{"#1":{"alias":"#1","app_id":"e6946bbe-d295-485d-a02c-03a844a4729f","artifact_fingerprint":"sha256:7ff549f2a184f8b72c64376c381ddc165f806f92d437f7e074504d1fcc0f614d","path":"C:\\my_dataset\\应用变脸\\C116591521_app.higocece.com.apk","name":"C116591521_app.higocece.com.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"73b3c1a5-423b-4b40-8147-538875ea432d","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[],"application_info":[{"app_name":"汇公测测","package_name":"app.higocece.com","sha256":null,"developer":"北京汇公科技有限公司","version":"1.0.5 (code 105)","notes":"uni-app（DCloud HBuilderX/uni-app x Vue3）+ 腾讯乐固类加固壳（lib39285EFA.so 内存 DEX 加载器，assets/39285EFA.dex 为加密壳载荷）。业务前端为包内 JS（app-service.js），后端固定为 https://hgcc.higoedu.com（goapi: https://go.higoedu.com/），主业为命理排盘测算付费商城（排盘/星座/塔罗/流年等付费订单、分销佣金与提现、微信/支付宝支付）。热更新通道 plus.runtime.install 指向自有域 https://hgcc.higoedu.com/apk/android.wgt（已核验可达，版本 106/1.0.6，与包内同 appid __UNI__AD7E1B5、同 siteroot、同业务）。未发现审核门控/环境探测/双主业互斥显隐/云控外部 URL 替换主页等结构。"}],"risk_payloads":[]}</script>
 </body>
 </html>

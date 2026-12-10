@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-tyRf35Nvo45y4U5aKsMdMSrd&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-MoCpLK6Ic52OuadOONo4ZOdS&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-app.yishusmfw.user-202612102012</title>
+<title>安全审计报告-app.yishusmfw.user-202612110548</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-app.yishusmfw.user-202612102012</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-app.yishusmfw.user-202612110548</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1190,15 +1190,15 @@ body {
 <td>逸舒到家</td>
 <td>app.yishusmfw.user</td>
 <td>2bdbf46c10a5f694d77c981e29d2c5aa462c52c5290f43c68e128a6d11dad12a</td>
-<td>合肥泰舒芙科技有限公司</td>
-<td>3.0.0</td>
-<td>uni-app (DCloud PandoraEntry) 框架；集成高德地图、极光推送、友盟、微信支付/登录、穿山甲相关及 MDID 设备标识 SDK（assets/39285EFA.dex 为 miitmdid 加固存根）；usesCleartextTraffic=true，申请 INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES 用于应用内整包更新。核心网络端点：https://fluor.tsf88.com/api（逸舒到家品牌）。未发现加固壳对抗分析。</td>
+<td>未署名（uni-app 离线打包，DCLOUD_STREAMAPP_CHANNEL: huawei_ys）</td>
+<td>3.0.0 (300)</td>
+<td>uni-app（DCloud 4.87，Vue3）离线打包壳；主要三方组件：高德地图/定位、友盟（含 OAID 组件 assets/39285EFA.dex + com.bun.miitmdid，为移动安全联盟标准设备标识组件，未被用于变脸）、极光推送 JG-JPush、微信/支付宝支付 SDK。业务后端映射自编译期固定的 appName 常量，主用 https://fluor.tsf88.com/api（在线可达）；其余候选域名 fluor.tjk66.com、home.taimingzhu.com、tsd.tjk99.com、yxdj.tjk99.com（证书已过期）连接异常或不可达。usesCleartextTraffic=true，targetSdk 30。</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对应用变脸专项：未发现成立的应用变脸/审核规避行为。包内 onLaunch 存在按 appName（打包固化）映射 7 品牌（元亨到家/荧光到家/泰明珠到家/荧火到家/逸舒到家/泰尚道/摩舒约）到 5 个后端域名的互斥分支，但切换条件仅为打包时固化的应用名，不消费审核状态接口、时间窗、渠道或服务端门控字段，本包恒为「逸舒到家」→ https://fluor.tsf88.com/api。远端实测（在线可达）：/common/icp 返回皖ICP备2023011499号主体合肥泰舒芙科技有限公司，/common/style、/home/banner、/common/getUserMenu 均返回与包内一致的上门按摩/到店按摩 O2O 业务，唯一服务端显隐开关仅控制钱包/发票等次级图标，不切换主要业务品类或后端；checkVersion 为常规整包更新（storeUrl 为空未启用）。未检出与公示业务相异的涉黄/网赚/造假载荷。边界：home.taimingzhu.com、tsd.tjk99.com、yxdj.tjk99.com 三个品牌域名当前连接失败不可达，无法探测其投放内容，但这些分支在本包内因 appName 恒定而不可达，不影响结论。</p>
+<p>针对恶意变脸（应用变脸与审核规避）的专项核查未发现已确认风险：应用为 uni-app「逸舒到家」上门按摩服务平台，包内完整实现了宣称主业（门店/技师/预约下单/支付/优惠券），前端代码未发现审核探测（review/audit/审核）、云控 H5 主页替换、隐藏 activity-alias 桌面别名或审核态/正式态双入口结构。包内预置的六品牌白标映射（逸舒到家/荧光到家/荧火到家/元亨到家/泰明珠到家/泰尚道/摩舒约）切换条件为 uni.getSystemInfoSync().appName——即构建期写入 manifest 的静态常量，运行时不可切换，属编译期固定白标模板，不构成变脸；各品牌映射的均为同一上门按摩主业的不同自有后端（fluor.tsf88.com 等）。远端核验边界：主后端 fluor.tsf88.com 在线可达（/common/open/adver 返回正常，/common/checkVersion 需正确请求参数），其余四个候选域名（fluor.tjk66.com、home.taimingzhu.com、tsd.tjk99.com、yxdj.tjk99.com——后者 TLS 证书已过期）连接异常或不可达，其运行期下发的具体菜单/活动内容无法核验，作为覆盖边界注明；hot 更新（plus.runtime.install）仅服务于 /common/checkVersion 版本更新弹窗，属常规自更新，未发现变脸用途。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1221,14 +1221,29 @@ body {
 <tbody>
 <tr>
 <td>应用变脸</td>
-<td>6</td>
+<td>2</td>
 </tr>
 </tbody>
 </table></div>
 <h3>推断缺口反馈</h3>
-<p>本次未发现影响恶意行为判定的知识缺口。</p>
+<div class="markdown-table-scroll"><table>
+<thead>
+<tr>
+<th>缺口类型</th>
+<th>缺少的知识</th>
+<th>实际影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码或行为观测缺口</td>
+<td>无法核验运行期 /common/getUserMenu、/common/style、/home/banner 等云控接口在真实会话下是否下发与公示主业不一致的菜单/活动内容（接口需登录态与签名参数）。</td>
+<td>若云控存在隐蔽菜单下发，本次静态审查未能覆盖；补齐需带登录态的动态流量抓取。</td>
+</tr>
+</tbody>
+</table></div>
 </article></main>
-<script nonce="tyRf35Nvo45y4U5aKsMdMSrd">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-app\\.yishusmfw\\.user\\-202612102012\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 逸舒到家 | app\\.yishusmfw\\.user | 2bdbf46c10a5f694d77c981e29d2c5aa462c52c5290f43c68e128a6d11dad12a | 合肥泰舒芙科技有限公司 | 3\\.0\\.0 | uni\\-app \\(DCloud PandoraEntry\\) 框架；集成高德地图、极光推送、友盟、微信支付\\/登录、穿山甲相关及 MDID 设备标识 SDK（assets\\/39285EFA\\.dex 为 miitmdid 加固存根）；usesCleartextTraffic\\=true，申请 INSTALL\\_PACKAGES\\/REQUEST\\_INSTALL\\_PACKAGES 用于应用内整包更新。核心网络端点：https\\:\\/\\/fluor\\.tsf88\\.com\\/api（逸舒到家品牌）。未发现加固壳对抗分析。 |\n\n## 核心结论：无风险\n\n\u003e 针对应用变脸专项：未发现成立的应用变脸\\/审核规避行为。包内 onLaunch 存在按 appName（打包固化）映射 7 品牌（元亨到家\\/荧光到家\\/泰明珠到家\\/荧火到家\\/逸舒到家\\/泰尚道\\/摩舒约）到 5 个后端域名的互斥分支，但切换条件仅为打包时固化的应用名，不消费审核状态接口、时间窗、渠道或服务端门控字段，本包恒为「逸舒到家」→ https\\:\\/\\/fluor\\.tsf88\\.com\\/api。远端实测（在线可达）：\\/common\\/icp 返回皖ICP备2023011499号主体合肥泰舒芙科技有限公司，\\/common\\/style、\\/home\\/banner、\\/common\\/getUserMenu 均返回与包内一致的上门按摩\\/到店按摩 O2O 业务，唯一服务端显隐开关仅控制钱包\\/发票等次级图标，不切换主要业务品类或后端；checkVersion 为常规整包更新（storeUrl 为空未启用）。未检出与公示业务相异的涉黄\\/网赚\\/造假载荷。边界：home\\.taimingzhu\\.com、tsd\\.tjk99\\.com、yxdj\\.tjk99\\.com 三个品牌域名当前连接失败不可达，无法探测其投放内容，但这些分支在本包内因 appName 恒定而不可达，不影响结论。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 6 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="MoCpLK6Ic52OuadOONo4ZOdS">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-app\\.yishusmfw\\.user\\-202612110548\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 逸舒到家 | app\\.yishusmfw\\.user | 2bdbf46c10a5f694d77c981e29d2c5aa462c52c5290f43c68e128a6d11dad12a | 未署名（uni\\-app 离线打包，DCLOUD\\_STREAMAPP\\_CHANNEL\\: huawei\\_ys） | 3\\.0\\.0 \\(300\\) | uni\\-app（DCloud 4\\.87，Vue3）离线打包壳；主要三方组件：高德地图\\/定位、友盟（含 OAID 组件 assets\\/39285EFA\\.dex \\+ com\\.bun\\.miitmdid，为移动安全联盟标准设备标识组件，未被用于变脸）、极光推送 JG\\-JPush、微信\\/支付宝支付 SDK。业务后端映射自编译期固定的 appName 常量，主用 https\\:\\/\\/fluor\\.tsf88\\.com\\/api（在线可达）；其余候选域名 fluor\\.tjk66\\.com、home\\.taimingzhu\\.com、tsd\\.tjk99\\.com、yxdj\\.tjk99\\.com（证书已过期）连接异常或不可达。usesCleartextTraffic\\=true，targetSdk 30。 |\n\n## 核心结论：无风险\n\n\u003e 针对恶意变脸（应用变脸与审核规避）的专项核查未发现已确认风险：应用为 uni\\-app「逸舒到家」上门按摩服务平台，包内完整实现了宣称主业（门店\\/技师\\/预约下单\\/支付\\/优惠券），前端代码未发现审核探测（review\\/audit\\/审核）、云控 H5 主页替换、隐藏 activity\\-alias 桌面别名或审核态\\/正式态双入口结构。包内预置的六品牌白标映射（逸舒到家\\/荧光到家\\/荧火到家\\/元亨到家\\/泰明珠到家\\/泰尚道\\/摩舒约）切换条件为 uni\\.getSystemInfoSync\\(\\)\\.appName——即构建期写入 manifest 的静态常量，运行时不可切换，属编译期固定白标模板，不构成变脸；各品牌映射的均为同一上门按摩主业的不同自有后端（fluor\\.tsf88\\.com 等）。远端核验边界：主后端 fluor\\.tsf88\\.com 在线可达（\\/common\\/open\\/adver 返回正常，\\/common\\/checkVersion 需正确请求参数），其余四个候选域名（fluor\\.tjk66\\.com、home\\.taimingzhu\\.com、tsd\\.tjk99\\.com、yxdj\\.tjk99\\.com——后者 TLS 证书已过期）连接异常或不可达，其运行期下发的具体菜单\\/活动内容无法核验，作为覆盖边界注明；hot 更新（plus\\.runtime\\.install）仅服务于 \\/common\\/checkVersion 版本更新弹窗，属常规自更新，未发现变脸用途。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 2 |\n\n### 推断缺口反馈\n\n| 缺口类型 | 缺少的知识 | 实际影响 |\n|---|---|---|\n| 代码或行为观测缺口 | 无法核验运行期 \\/common\\/getUserMenu、\\/common\\/style、\\/home\\/banner 等云控接口在真实会话下是否下发与公示主业不一致的菜单\\/活动内容（接口需登录态与签名参数）。 | 若云控存在隐蔽菜单下发，本次静态审查未能覆盖；补齐需带登录态的动态流量抓取。 |\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2244,7 +2259,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="tyRf35Nvo45y4U5aKsMdMSrd">/* eslint-disable */
+<script nonce="MoCpLK6Ic52OuadOONo4ZOdS">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2290,6 +2305,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T12:12:18.463694+00:00","title":"安全审计报告-app.yishusmfw.user-202612102012","scope":"project","apps":{"#1":{"alias":"#1","app_id":"19a62821-99e0-464f-b4a8-fa52c2555f1a","artifact_fingerprint":"sha256:2bdbf46c10a5f694d77c981e29d2c5aa462c52c5290f43c68e128a6d11dad12a","path":"C:\\my_dataset\\应用变脸\\C113969905_app.yishusmfw.user.apk","name":"C113969905_app.yishusmfw.user.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"4510a5c2-8198-43ff-b6e1-6588fb73f413","skills":[{"name":"应用变脸","count":6}]},"knowledge_gaps":[],"application_info":[{"app_name":"逸舒到家","package_name":"app.yishusmfw.user","sha256":"2bdbf46c10a5f694d77c981e29d2c5aa462c52c5290f43c68e128a6d11dad12a","developer":"合肥泰舒芙科技有限公司","version":"3.0.0","notes":"uni-app (DCloud PandoraEntry) 框架；集成高德地图、极光推送、友盟、微信支付/登录、穿山甲相关及 MDID 设备标识 SDK（assets/39285EFA.dex 为 miitmdid 加固存根）；usesCleartextTraffic=true，申请 INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES 用于应用内整包更新。核心网络端点：https://fluor.tsf88.com/api（逸舒到家品牌）。未发现加固壳对抗分析。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T21:48:17.190322+00:00","title":"安全审计报告-app.yishusmfw.user-202612110548","scope":"project","apps":{"#1":{"alias":"#1","app_id":"2910e718-7872-4dde-bef8-dceaae9fde50","artifact_fingerprint":"sha256:2bdbf46c10a5f694d77c981e29d2c5aa462c52c5290f43c68e128a6d11dad12a","path":"C:\\my_dataset\\应用变脸\\C113969905_app.yishusmfw.user.apk","name":"C113969905_app.yishusmfw.user.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"50265512-4190-4621-96ed-bc3e4b36bea2","skills":[{"name":"应用变脸","count":2}]},"knowledge_gaps":[{"gap_type":"code_behavior_observation","missing_knowledge":"无法核验运行期 /common/getUserMenu、/common/style、/home/banner 等云控接口在真实会话下是否下发与公示主业不一致的菜单/活动内容（接口需登录态与签名参数）。","impact":"若云控存在隐蔽菜单下发，本次静态审查未能覆盖；补齐需带登录态的动态流量抓取。"}],"application_info":[{"app_name":"逸舒到家","package_name":"app.yishusmfw.user","sha256":"2bdbf46c10a5f694d77c981e29d2c5aa462c52c5290f43c68e128a6d11dad12a","developer":"未署名（uni-app 离线打包，DCLOUD_STREAMAPP_CHANNEL: huawei_ys）","version":"3.0.0 (300)","notes":"uni-app（DCloud 4.87，Vue3）离线打包壳；主要三方组件：高德地图/定位、友盟（含 OAID 组件 assets/39285EFA.dex + com.bun.miitmdid，为移动安全联盟标准设备标识组件，未被用于变脸）、极光推送 JG-JPush、微信/支付宝支付 SDK。业务后端映射自编译期固定的 appName 常量，主用 https://fluor.tsf88.com/api（在线可达）；其余候选域名 fluor.tjk66.com、home.taimingzhu.com、tsd.tjk99.com、yxdj.tjk99.com（证书已过期）连接异常或不可达。usesCleartextTraffic=true，targetSdk 30。"}],"risk_payloads":[]}</script>
 </body>
 </html>

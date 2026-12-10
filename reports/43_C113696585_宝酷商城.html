@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-pH2QOPeA2-QuROWkFg7UrZAC&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-Uv23Hbj7raXevBmcwHG0Kba4&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-cn.afustore.mall-202612101741</title>
+<title>安全审计报告-cn.afustore.mall-202612110149</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-cn.afustore.mall-202612101741</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-cn.afustore.mall-202612110149</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1189,16 +1189,16 @@ body {
 <td>1</td>
 <td>宝酷商城</td>
 <td>cn.afustore.mall</td>
-<td>b2a407c5ac2582290edfd16a846404fd793ad6cb7e0af51868427d8b3fabf323</td>
-<td>未知（备案主体未在包内明示，域名 afustore.cn）</td>
-<td>未知（uni-app 运行时读取版本，包内未静态固化）</td>
-<td>uni-app (DCloud) 原生壳，业务层为 Vue3 编译产物 app-service.js；assets/39285EFA.dex 与 lib39285EFA.so 为 JDOG/梆梆类加固壳（stub_liu_0_dex_so 解密加载，非业务逻辑）；集成支付宝 SDK、数美 constid、DCloud 广告组件；核心 API 域名 https://mallh5.afustore.cn（/api/rent/*、/api/item/*、/api/ucenter/*、/api/system/app/version/getLastVersion），CDN https://cdn1.afustore.cn，测试域名 https://h5.shop-multi.ipdev.cn（仅小程序 develop/trial 环境分支）；usesCleartextTraffic=true；申请 INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES</td>
+<td>未知</td>
+<td>未知</td>
+<td>未知</td>
+<td>uni-app（DCloud）框架 + JDog 商业加固壳（assets/39285EFA.dex + lib39285EFA.so，含 A64HookFunction、FakeDvmResolveClass、XorArray 等解密加载桩）；集成支付宝 SDK、fresco、weex、ijkplayer 等常规 SDK；核心网络端点 https://mallh5.afustore.cn 与 https://cdn1.afustore.cn；高危权限面：READ_PHONE_STATE、INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES、CAMERA、READ_MEDIA_*；远程核验：主域 200 可达，getLastVersion 接口 403（更新包内容未还原，更新流程为用户确认式），备用域 h5.shop-multi.ipdev.cn 200 可达且业务与主域一致。</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>未确认存在应用变脸（审核规避/条件化功能切换）行为。包内业务层（assets/apps/__UNI__B4F190C/www/app-service.js）仅实现单一&quot;宝酷商城&quot;电商+分期购物（先用后付/0元分期）业务形态，入口、页面集与后端域名固定指向 https://mallh5.afustore.cn，未发现审核状态接口、环境/渠道/时间门控下的核心业务互斥显隐、空壳伪装或公示与真实业务不一致的代码证据；iOS/Android 渠道仅控制信用卡片展示（isChannelUser/Wo()），测试域名 h5.shop-multi.ipdev.cn 仅在小程序 develop/trial 分支生效，App 端固定走正式域名。存在两项覆盖边界与观察点：① 应用内置云控版本更新链（/api/system/app/version/getLastVersion → packageType=2 时下载远端 downloadUrl 并 plus.runtime.install+restart 热替换，packageType=1 跳应用商店），为用户确认式标准自更新模式，但远端下发内容当前经多跳探测返回 403（接口需签名），无法核验其实际下发制品是否始终为同包名合规升级；② 包体经 JDOG 类加固壳（39285EFA.dex/lib39285EFA.so）保护，壳内若含未披露逻辑静态不可见——加固本身不构成变脸，仅记录为核验边界。远端隐私政策页可达（200），订单链路含&quot;万恒/优数&quot;卡密兑换跳转第三方 webView，属业务形态而非条件切换。</p>
+<p>未发现已确认的应用变脸（审核规避）风险：壳外明文 uni-app 前端为完整『宝酷商城』租赁/先用后付商城业务（与线上正式 H5 https://mallh5.afustore.cn 主业一致，远端可达），无审核态接口、review/audit 门控分支、双入口组件或 activity-alias 伪装身份；备用域名 https://h5.shop-multi.ipdev.cn 经远端拉取核验为同一商城业务的小程序 develop/trial 环境变体，非异质主业；包内预置加密载荷 assets/39285EFA.dex（71.5KB，熵 6.28，非标准 DEX 魔数）与 lib39285EFA.so 属 JDog 商业加固壳（JLibrary stub 标记 stub_liu_0_dex_so:39285EFA@com/jdog、XorArray/A64HookFunction/FakeDvm* 解密加载桩），静态不可还原，构成审计覆盖边界；应用具备 REQUEST_INSTALL_PACKAGES/INSTALL_PACKAGES 权限，更新逻辑为自有接口 /api/system/app/version/getLastVersion 下发后经用户确认弹窗下载安装，未见静默安装；Manifest 使用 usesCleartextTraffic=true。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1221,34 +1221,14 @@ body {
 <tbody>
 <tr>
 <td>应用变脸</td>
-<td>1</td>
+<td>2</td>
 </tr>
 </tbody>
 </table></div>
 <h3>推断缺口反馈</h3>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>缺口类型</th>
-<th>缺少的知识</th>
-<th>实际影响</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>代码或行为观测缺口</td>
-<td>mallh5.afustore.cn 版本接口返回 403，缺少该接口所需的请求签名/设备头构造规则（http.ts 中 header 含 channel/AppId/SSOtoken 等，但服务端校验规则未知），无法静态复现合法请求完成远端探测。</td>
-<td>无法验证 /api/system/app/version/getLastVersion 实际下发的 packageType 与 downloadUrl 是否始终指向同包名同签名的合规升级包；若需闭环须真机运行抓包获取签名请求后的真实响应。</td>
-</tr>
-<tr>
-<td>领域机制知识缺口</td>
-<td>JDOG 加固壳（39285EFA）在运行时解密后的真实 DEX 内容未知，静态不可见；需动态脱壳环境方可核验壳内是否存在未披露代码。</td>
-<td>不能排除壳内存在环境检测或未披露加载逻辑；补齐脱壳或运行时 Dump 能力后可确认壳内是否含额外业务或检测分支。</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="pH2QOPeA2-QuROWkFg7UrZAC">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-cn\\.afustore\\.mall\\-202612101741\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 宝酷商城 | cn\\.afustore\\.mall | b2a407c5ac2582290edfd16a846404fd793ad6cb7e0af51868427d8b3fabf323 | 未知（备案主体未在包内明示，域名 afustore\\.cn） | 未知（uni\\-app 运行时读取版本，包内未静态固化） | uni\\-app \\(DCloud\\) 原生壳，业务层为 Vue3 编译产物 app\\-service\\.js；assets\\/39285EFA\\.dex 与 lib39285EFA\\.so 为 JDOG\\/梆梆类加固壳（stub\\_liu\\_0\\_dex\\_so 解密加载，非业务逻辑）；集成支付宝 SDK、数美 constid、DCloud 广告组件；核心 API 域名 https\\:\\/\\/mallh5\\.afustore\\.cn（\\/api\\/rent\\/\\*、\\/api\\/item\\/\\*、\\/api\\/ucenter\\/\\*、\\/api\\/system\\/app\\/version\\/getLastVersion），CDN https\\:\\/\\/cdn1\\.afustore\\.cn，测试域名 https\\:\\/\\/h5\\.shop\\-multi\\.ipdev\\.cn（仅小程序 develop\\/trial 环境分支）；usesCleartextTraffic\\=true；申请 INSTALL\\_PACKAGES\\/REQUEST\\_INSTALL\\_PACKAGES |\n\n## 核心结论：无风险\n\n\u003e 未确认存在应用变脸（审核规避\\/条件化功能切换）行为。包内业务层（assets\\/apps\\/\\_\\_UNI\\_\\_B4F190C\\/www\\/app\\-service\\.js）仅实现单一\\\"宝酷商城\\\"电商\\+分期购物（先用后付\\/0元分期）业务形态，入口、页面集与后端域名固定指向 https\\:\\/\\/mallh5\\.afustore\\.cn，未发现审核状态接口、环境\\/渠道\\/时间门控下的核心业务互斥显隐、空壳伪装或公示与真实业务不一致的代码证据；iOS\\/Android 渠道仅控制信用卡片展示（isChannelUser\\/Wo\\(\\)），测试域名 h5\\.shop\\-multi\\.ipdev\\.cn 仅在小程序 develop\\/trial 分支生效，App 端固定走正式域名。存在两项覆盖边界与观察点：① 应用内置云控版本更新链（\\/api\\/system\\/app\\/version\\/getLastVersion → packageType\\=2 时下载远端 downloadUrl 并 plus\\.runtime\\.install\\+restart 热替换，packageType\\=1 跳应用商店），为用户确认式标准自更新模式，但远端下发内容当前经多跳探测返回 403（接口需签名），无法核验其实际下发制品是否始终为同包名合规升级；② 包体经 JDOG 类加固壳（39285EFA\\.dex\\/lib39285EFA\\.so）保护，壳内若含未披露逻辑静态不可见——加固本身不构成变脸，仅记录为核验边界。远端隐私政策页可达（200），订单链路含\\\"万恒\\/优数\\\"卡密兑换跳转第三方 webView，属业务形态而非条件切换。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n| 缺口类型 | 缺少的知识 | 实际影响 |\n|---|---|---|\n| 代码或行为观测缺口 | mallh5\\.afustore\\.cn 版本接口返回 403，缺少该接口所需的请求签名\\/设备头构造规则（http\\.ts 中 header 含 channel\\/AppId\\/SSOtoken 等，但服务端校验规则未知），无法静态复现合法请求完成远端探测。 | 无法验证 \\/api\\/system\\/app\\/version\\/getLastVersion 实际下发的 packageType 与 downloadUrl 是否始终指向同包名同签名的合规升级包；若需闭环须真机运行抓包获取签名请求后的真实响应。 |\n| 领域机制知识缺口 | JDOG 加固壳（39285EFA）在运行时解密后的真实 DEX 内容未知，静态不可见；需动态脱壳环境方可核验壳内是否存在未披露代码。 | 不能排除壳内存在环境检测或未披露加载逻辑；补齐脱壳或运行时 Dump 能力后可确认壳内是否含额外业务或检测分支。 |\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="Uv23Hbj7raXevBmcwHG0Kba4">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-cn\\.afustore\\.mall\\-202612110149\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 宝酷商城 | cn\\.afustore\\.mall | 未知 | 未知 | 未知 | uni\\-app（DCloud）框架 \\+ JDog 商业加固壳（assets\\/39285EFA\\.dex \\+ lib39285EFA\\.so，含 A64HookFunction、FakeDvmResolveClass、XorArray 等解密加载桩）；集成支付宝 SDK、fresco、weex、ijkplayer 等常规 SDK；核心网络端点 https\\:\\/\\/mallh5\\.afustore\\.cn 与 https\\:\\/\\/cdn1\\.afustore\\.cn；高危权限面：READ\\_PHONE\\_STATE、INSTALL\\_PACKAGES\\/REQUEST\\_INSTALL\\_PACKAGES、CAMERA、READ\\_MEDIA\\_\\*；远程核验：主域 200 可达，getLastVersion 接口 403（更新包内容未还原，更新流程为用户确认式），备用域 h5\\.shop\\-multi\\.ipdev\\.cn 200 可达且业务与主域一致。 |\n\n## 核心结论：无风险\n\n\u003e 未发现已确认的应用变脸（审核规避）风险：壳外明文 uni\\-app 前端为完整『宝酷商城』租赁\\/先用后付商城业务（与线上正式 H5 https\\:\\/\\/mallh5\\.afustore\\.cn 主业一致，远端可达），无审核态接口、review\\/audit 门控分支、双入口组件或 activity\\-alias 伪装身份；备用域名 https\\:\\/\\/h5\\.shop\\-multi\\.ipdev\\.cn 经远端拉取核验为同一商城业务的小程序 develop\\/trial 环境变体，非异质主业；包内预置加密载荷 assets\\/39285EFA\\.dex（71\\.5KB，熵 6\\.28，非标准 DEX 魔数）与 lib39285EFA\\.so 属 JDog 商业加固壳（JLibrary stub 标记 stub\\_liu\\_0\\_dex\\_so\\:39285EFA\\@com\\/jdog、XorArray\\/A64HookFunction\\/FakeDvm\\* 解密加载桩），静态不可还原，构成审计覆盖边界；应用具备 REQUEST\\_INSTALL\\_PACKAGES\\/INSTALL\\_PACKAGES 权限，更新逻辑为自有接口 \\/api\\/system\\/app\\/version\\/getLastVersion 下发后经用户确认弹窗下载安装，未见静默安装；Manifest 使用 usesCleartextTraffic\\=true。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 2 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2264,7 +2244,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="pH2QOPeA2-QuROWkFg7UrZAC">/* eslint-disable */
+<script nonce="Uv23Hbj7raXevBmcwHG0Kba4">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2310,6 +2290,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T09:41:20.263065+00:00","title":"安全审计报告-cn.afustore.mall-202612101741","scope":"project","apps":{"#1":{"alias":"#1","app_id":"0d7080cf-3718-4aa6-bb95-eb1f33e19153","artifact_fingerprint":"sha256:b2a407c5ac2582290edfd16a846404fd793ad6cb7e0af51868427d8b3fabf323","path":"C:\\my_dataset\\应用变脸\\C113696585_cn.afustore.mall.apk","name":"C113696585_cn.afustore.mall.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"c1afe7d7-d940-4c89-b44c-0aebc117372a","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[{"gap_type":"code_behavior_observation","missing_knowledge":"mallh5.afustore.cn 版本接口返回 403，缺少该接口所需的请求签名/设备头构造规则（http.ts 中 header 含 channel/AppId/SSOtoken 等，但服务端校验规则未知），无法静态复现合法请求完成远端探测。","impact":"无法验证 /api/system/app/version/getLastVersion 实际下发的 packageType 与 downloadUrl 是否始终指向同包名同签名的合规升级包；若需闭环须真机运行抓包获取签名请求后的真实响应。"},{"gap_type":"domain_mechanism","missing_knowledge":"JDOG 加固壳（39285EFA）在运行时解密后的真实 DEX 内容未知，静态不可见；需动态脱壳环境方可核验壳内是否存在未披露代码。","impact":"不能排除壳内存在环境检测或未披露加载逻辑；补齐脱壳或运行时 Dump 能力后可确认壳内是否含额外业务或检测分支。"}],"application_info":[{"app_name":"宝酷商城","package_name":"cn.afustore.mall","sha256":"b2a407c5ac2582290edfd16a846404fd793ad6cb7e0af51868427d8b3fabf323","developer":"未知（备案主体未在包内明示，域名 afustore.cn）","version":"未知（uni-app 运行时读取版本，包内未静态固化）","notes":"uni-app (DCloud) 原生壳，业务层为 Vue3 编译产物 app-service.js；assets/39285EFA.dex 与 lib39285EFA.so 为 JDOG/梆梆类加固壳（stub_liu_0_dex_so 解密加载，非业务逻辑）；集成支付宝 SDK、数美 constid、DCloud 广告组件；核心 API 域名 https://mallh5.afustore.cn（/api/rent/*、/api/item/*、/api/ucenter/*、/api/system/app/version/getLastVersion），CDN https://cdn1.afustore.cn，测试域名 https://h5.shop-multi.ipdev.cn（仅小程序 develop/trial 环境分支）；usesCleartextTraffic=true；申请 INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T17:49:35.252099+00:00","title":"安全审计报告-cn.afustore.mall-202612110149","scope":"project","apps":{"#1":{"alias":"#1","app_id":"2e2f377a-536f-42d3-8da0-b48771e44985","artifact_fingerprint":"sha256:b2a407c5ac2582290edfd16a846404fd793ad6cb7e0af51868427d8b3fabf323","path":"C:\\my_dataset\\应用变脸\\C113696585_cn.afustore.mall.apk","name":"C113696585_cn.afustore.mall.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"229513e2-a609-48ec-8c69-cdadc2ff3807","skills":[{"name":"应用变脸","count":2}]},"knowledge_gaps":[],"application_info":[{"app_name":"宝酷商城","package_name":"cn.afustore.mall","sha256":null,"developer":null,"version":null,"notes":"uni-app（DCloud）框架 + JDog 商业加固壳（assets/39285EFA.dex + lib39285EFA.so，含 A64HookFunction、FakeDvmResolveClass、XorArray 等解密加载桩）；集成支付宝 SDK、fresco、weex、ijkplayer 等常规 SDK；核心网络端点 https://mallh5.afustore.cn 与 https://cdn1.afustore.cn；高危权限面：READ_PHONE_STATE、INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES、CAMERA、READ_MEDIA_*；远程核验：主域 200 可达，getLastVersion 接口 403（更新包内容未还原，更新流程为用户确认式），备用域 h5.shop-multi.ipdev.cn 200 可达且业务与主域一致。"}],"risk_payloads":[]}</script>
 </body>
 </html>

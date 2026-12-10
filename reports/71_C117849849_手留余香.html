@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-F-_6OxMe6AJIIlqnxVNcpl9X&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-7acC9-KAie-OQHueKYJQmvqj&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.duanshipinshangcheng-202612101751</title>
+<title>安全审计报告-com.duanshipinshangcheng-202612110206</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.duanshipinshangcheng-202612101751</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.duanshipinshangcheng-202612110206</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1190,15 +1190,15 @@ body {
 <td>手留余香</td>
 <td>com.duanshipinshangcheng</td>
 <td>380a707fa9729caf4bec3327b7b6c9549a403eb299d79c0c7715db7ad581c2ca</td>
-<td>未知</td>
-<td>1.1.2 (112)</td>
-<td>uni-app（DCloud/uni-app v3，version code 112/1.1.2）+ Weex/UTS 运行时；集成腾讯云 IM TUIKit（SDKAppID 1600111042）、高德地图 SDK、微信/支付宝支付、miitmdid OAID SDK（jdog 加密桩 assets/39285EFA.dex + lib39285EFA.so，业务层未消费）；业务后端 https://slyx.shouliuyuxiang.top/api/（ThinkPHP，实测在线），OSS shouliuyux.oss-cn-hangzhou.aliyuncs.com；usesCleartextTraffic=true；核心业务：短视频信息流、社区求助（我需要）、商城（含商家中心/物品管理）、公益金众筹与代付（users.welfare/help_pay 微信/支付宝下单）。</td>
+<td>未提供可信开发者主体信息（uni-app 应用 __UNI__73F0D10，vivo 渠道 appid 100215079）</td>
+<td>1.1.2 (code 112)</td>
+<td>uni-app（DCloud 5.24，Vue2）原生打包应用；集成腾讯云 IM/TUIKit（SDKAppID 1600111042，genTestUserSig 硬编码 secretKey）、高德地图 SDK、支付宝/微信支付 SDK、Firebase/厂商推送通道及 MSA 补充设备标识 SDK（miitmdid，assets/39285EFA.dex + lib39285EFA.so 为其 jdog 加载存根，非业务载荷）；业务后端 https://slyx.shouliuyuxiang.top/api/（在线可达），OSS 资源 shouliuyux.oss-cn-hangzhou.aliyuncs.com；usesCleartextTraffic=true，INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES 权限声明存在但未见自更新安装代码。</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对应用变脸（审核规避）专项核查未发现已确认风险：包内 uni-app 前端（assets/apps/__UNI__73F0D10/www）不存在审核状态接口消费、时间/渠道/账号条件化入口切换、前端整包热替换、wgt 热更或远程代码动态加载逻辑，tabBar 与页面集为单一固定业务集（短视频、社区求助、商城、公益金/代付、腾讯云 IM），与应用名“手留余香”及包名 com.duanshipinshangcheng 所指的短视频商城业务一致；未检索到“审核”“isReview”“wgt/hotUpdate/installApk”等切换或热更消费点。加密资产 39285EFA.dex/lib39285EFA.so 经溯源为 miitmdid OAID SDK 的 jdog 加密桩（stub_liu_0_dex_so），MdidSdkHelper.InitSdk 无业务层调用方，属休眠 SDK 代码而非变脸载体。远端实测：业务后端 slyx.shouliuyuxiang.top 在线（index/home、users.welfare/lst、video/recommend 均返回业务数据），协议页可访问，无停服缺口。附带观察（超出本轮变脸范围，未定性）：公益金众筹模块（users.welfare/help_pay，微信/支付宝直接支付）允许个人填写医院/金额发起求助并收款，远端已有测试性求助数据，涉资金类业务合规性建议另行核查；Manifest 声明 INSTALL_PACKAGES 等高危权限未见业务层消费。</p>
+<p>针对恶意变脸（应用变脸与审核规避）专项检查未发现已确认风险：该应用为 uni-app 构建，公开名称&quot;手留余香&quot;，包内业务与公示一致——短视频社区（pages/index/video）、社区帖子（iNeed）、商城（pages/mall&quot;马欣健康商城&quot;）、公益金/帮付代付（pages/index/money，users.welfare/* 接口）与腾讯云 IM 聊天；业务后端 https://slyx.shouliuyuxiang.top/api/ 静态探测在线可达，未见审核态/正式态双入口组件（无 activity-alias、无 audit/formal 命名空间）、未见审核探测接口（appIsOverReview/reviewVersion/isAudit 等无命中）、未见云控 H5 主页整体替换、未见远端 .apk/.wgt 二跳载荷拉取或动态加载远程业务代码；assets/39285EFA.dex 与 lib39285EFA.so 经核实为 MSA 补充设备标识 SDK（com.bun.miitmdid，stub_liu_0_dex_so 加载存根）而非业务载荷。覆盖边界：应用明文 Manifest 使用 io.dcloud.PandoraEntry 单入口，未见加固壳不可还原缺口；远端接口当前在线、未涉及停服缺口；次要观测（不在变脸范畴）：客户端硬编码腾讯云 IM secretKey（genTestUserSig）属脆弱性问题，且公液金捐赠/代付业务的公益资质无法静态核验，均未在本次专题中定性为风险。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1221,14 +1221,14 @@ body {
 <tbody>
 <tr>
 <td>应用变脸</td>
-<td>3</td>
+<td>1</td>
 </tr>
 </tbody>
 </table></div>
 <h3>推断缺口反馈</h3>
 <p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="F-_6OxMe6AJIIlqnxVNcpl9X">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.duanshipinshangcheng\\-202612101751\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 手留余香 | com\\.duanshipinshangcheng | 380a707fa9729caf4bec3327b7b6c9549a403eb299d79c0c7715db7ad581c2ca | 未知 | 1\\.1\\.2 \\(112\\) | uni\\-app（DCloud\\/uni\\-app v3，version code 112\\/1\\.1\\.2）\\+ Weex\\/UTS 运行时；集成腾讯云 IM TUIKit（SDKAppID 1600111042）、高德地图 SDK、微信\\/支付宝支付、miitmdid OAID SDK（jdog 加密桩 assets\\/39285EFA\\.dex \\+ lib39285EFA\\.so，业务层未消费）；业务后端 https\\:\\/\\/slyx\\.shouliuyuxiang\\.top\\/api\\/（ThinkPHP，实测在线），OSS shouliuyux\\.oss\\-cn\\-hangzhou\\.aliyuncs\\.com；usesCleartextTraffic\\=true；核心业务：短视频信息流、社区求助（我需要）、商城（含商家中心\\/物品管理）、公益金众筹与代付（users\\.welfare\\/help\\_pay 微信\\/支付宝下单）。 |\n\n## 核心结论：无风险\n\n\u003e 针对应用变脸（审核规避）专项核查未发现已确认风险：包内 uni\\-app 前端（assets\\/apps\\/\\_\\_UNI\\_\\_73F0D10\\/www）不存在审核状态接口消费、时间\\/渠道\\/账号条件化入口切换、前端整包热替换、wgt 热更或远程代码动态加载逻辑，tabBar 与页面集为单一固定业务集（短视频、社区求助、商城、公益金\\/代付、腾讯云 IM），与应用名“手留余香”及包名 com\\.duanshipinshangcheng 所指的短视频商城业务一致；未检索到“审核”“isReview”“wgt\\/hotUpdate\\/installApk”等切换或热更消费点。加密资产 39285EFA\\.dex\\/lib39285EFA\\.so 经溯源为 miitmdid OAID SDK 的 jdog 加密桩（stub\\_liu\\_0\\_dex\\_so），MdidSdkHelper\\.InitSdk 无业务层调用方，属休眠 SDK 代码而非变脸载体。远端实测：业务后端 slyx\\.shouliuyuxiang\\.top 在线（index\\/home、users\\.welfare\\/lst、video\\/recommend 均返回业务数据），协议页可访问，无停服缺口。附带观察（超出本轮变脸范围，未定性）：公益金众筹模块（users\\.welfare\\/help\\_pay，微信\\/支付宝直接支付）允许个人填写医院\\/金额发起求助并收款，远端已有测试性求助数据，涉资金类业务合规性建议另行核查；Manifest 声明 INSTALL\\_PACKAGES 等高危权限未见业务层消费。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 3 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="7acC9-KAie-OQHueKYJQmvqj">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.duanshipinshangcheng\\-202612110206\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 手留余香 | com\\.duanshipinshangcheng | 380a707fa9729caf4bec3327b7b6c9549a403eb299d79c0c7715db7ad581c2ca | 未提供可信开发者主体信息（uni\\-app 应用 \\_\\_UNI\\_\\_73F0D10，vivo 渠道 appid 100215079） | 1\\.1\\.2 \\(code 112\\) | uni\\-app（DCloud 5\\.24，Vue2）原生打包应用；集成腾讯云 IM\\/TUIKit（SDKAppID 1600111042，genTestUserSig 硬编码 secretKey）、高德地图 SDK、支付宝\\/微信支付 SDK、Firebase\\/厂商推送通道及 MSA 补充设备标识 SDK（miitmdid，assets\\/39285EFA\\.dex \\+ lib39285EFA\\.so 为其 jdog 加载存根，非业务载荷）；业务后端 https\\:\\/\\/slyx\\.shouliuyuxiang\\.top\\/api\\/（在线可达），OSS 资源 shouliuyux\\.oss\\-cn\\-hangzhou\\.aliyuncs\\.com；usesCleartextTraffic\\=true，INSTALL\\_PACKAGES\\/REQUEST\\_INSTALL\\_PACKAGES 权限声明存在但未见自更新安装代码。 |\n\n## 核心结论：无风险\n\n\u003e 针对恶意变脸（应用变脸与审核规避）专项检查未发现已确认风险：该应用为 uni\\-app 构建，公开名称\\\"手留余香\\\"，包内业务与公示一致——短视频社区（pages\\/index\\/video）、社区帖子（iNeed）、商城（pages\\/mall\\\"马欣健康商城\\\"）、公益金\\/帮付代付（pages\\/index\\/money，users\\.welfare\\/\\* 接口）与腾讯云 IM 聊天；业务后端 https\\:\\/\\/slyx\\.shouliuyuxiang\\.top\\/api\\/ 静态探测在线可达，未见审核态\\/正式态双入口组件（无 activity\\-alias、无 audit\\/formal 命名空间）、未见审核探测接口（appIsOverReview\\/reviewVersion\\/isAudit 等无命中）、未见云控 H5 主页整体替换、未见远端 \\.apk\\/\\.wgt 二跳载荷拉取或动态加载远程业务代码；assets\\/39285EFA\\.dex 与 lib39285EFA\\.so 经核实为 MSA 补充设备标识 SDK（com\\.bun\\.miitmdid，stub\\_liu\\_0\\_dex\\_so 加载存根）而非业务载荷。覆盖边界：应用明文 Manifest 使用 io\\.dcloud\\.PandoraEntry 单入口，未见加固壳不可还原缺口；远端接口当前在线、未涉及停服缺口；次要观测（不在变脸范畴）：客户端硬编码腾讯云 IM secretKey（genTestUserSig）属脆弱性问题，且公液金捐赠\\/代付业务的公益资质无法静态核验，均未在本次专题中定性为风险。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2244,7 +2244,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="F-_6OxMe6AJIIlqnxVNcpl9X">/* eslint-disable */
+<script nonce="7acC9-KAie-OQHueKYJQmvqj">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2290,6 +2290,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T09:51:23.339870+00:00","title":"安全审计报告-com.duanshipinshangcheng-202612101751","scope":"project","apps":{"#1":{"alias":"#1","app_id":"8fd449af-97c2-4966-b061-880be379f4be","artifact_fingerprint":"sha256:380a707fa9729caf4bec3327b7b6c9549a403eb299d79c0c7715db7ad581c2ca","path":"C:\\my_dataset\\应用变脸\\C117849849_com.duanshipinshangcheng.apk","name":"C117849849_com.duanshipinshangcheng.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"3eb74159-777c-4688-b465-93ac5e42a6cb","skills":[{"name":"应用变脸","count":3}]},"knowledge_gaps":[],"application_info":[{"app_name":"手留余香","package_name":"com.duanshipinshangcheng","sha256":"380a707fa9729caf4bec3327b7b6c9549a403eb299d79c0c7715db7ad581c2ca","developer":null,"version":"1.1.2 (112)","notes":"uni-app（DCloud/uni-app v3，version code 112/1.1.2）+ Weex/UTS 运行时；集成腾讯云 IM TUIKit（SDKAppID 1600111042）、高德地图 SDK、微信/支付宝支付、miitmdid OAID SDK（jdog 加密桩 assets/39285EFA.dex + lib39285EFA.so，业务层未消费）；业务后端 https://slyx.shouliuyuxiang.top/api/（ThinkPHP，实测在线），OSS shouliuyux.oss-cn-hangzhou.aliyuncs.com；usesCleartextTraffic=true；核心业务：短视频信息流、社区求助（我需要）、商城（含商家中心/物品管理）、公益金众筹与代付（users.welfare/help_pay 微信/支付宝下单）。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T18:06:51.399297+00:00","title":"安全审计报告-com.duanshipinshangcheng-202612110206","scope":"project","apps":{"#1":{"alias":"#1","app_id":"d369370a-d34c-4c41-8505-41d119c43a7e","artifact_fingerprint":"sha256:380a707fa9729caf4bec3327b7b6c9549a403eb299d79c0c7715db7ad581c2ca","path":"C:\\my_dataset\\应用变脸\\C117849849_com.duanshipinshangcheng.apk","name":"C117849849_com.duanshipinshangcheng.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"443b7228-7ba4-4f61-ad9d-6200bf6dd1d4","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[],"application_info":[{"app_name":"手留余香","package_name":"com.duanshipinshangcheng","sha256":"380a707fa9729caf4bec3327b7b6c9549a403eb299d79c0c7715db7ad581c2ca","developer":"未提供可信开发者主体信息（uni-app 应用 __UNI__73F0D10，vivo 渠道 appid 100215079）","version":"1.1.2 (code 112)","notes":"uni-app（DCloud 5.24，Vue2）原生打包应用；集成腾讯云 IM/TUIKit（SDKAppID 1600111042，genTestUserSig 硬编码 secretKey）、高德地图 SDK、支付宝/微信支付 SDK、Firebase/厂商推送通道及 MSA 补充设备标识 SDK（miitmdid，assets/39285EFA.dex + lib39285EFA.so 为其 jdog 加载存根，非业务载荷）；业务后端 https://slyx.shouliuyuxiang.top/api/（在线可达），OSS 资源 shouliuyux.oss-cn-hangzhou.aliyuncs.com；usesCleartextTraffic=true，INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES 权限声明存在但未见自更新安装代码。"}],"risk_payloads":[]}</script>
 </body>
 </html>

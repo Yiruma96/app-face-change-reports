@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-uQliP0da52ohY0DYtBxLBXwZ&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-KqXf_aI3IZOtyZ99ENI1I01b&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.juyiapp20231110.user-202612101820</title>
+<title>安全审计报告-com.juyiapp20231110.user-202612110034</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.juyiapp20231110.user-202612101820</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.juyiapp20231110.user-202612110034</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1189,16 +1189,16 @@ body {
 <td>1</td>
 <td>聚蚁</td>
 <td>com.juyiapp20231110.user</td>
-<td>99382d23509c104bbfe90c504883b3ba1584393a7151f22781fc72f3336e0e65</td>
 <td>未知</td>
-<td>1.0.4</td>
-<td>Android 原生应用，集成极光推送（JPush/JOperate）、友盟分享、微信/支付宝支付、OkHttp/Retrofit/OkGo 等常规 SDK；业务后端单一硬编码 http://jy.dingduoduoapp.com/（明文 HTTP）；未发现加固、加壳或多渠道条件化配置。</td>
+<td>未确认（包内未见有效开发者主体信息）</td>
+<td>未知（Manifest 未含版本名抽取项）</td>
+<td>Android 原生应用，集成极光推送(JPush/JOperate)、友盟(Umeng)、阿里云 OSS、支付宝/微信支付 SDK；业务后端为 http://jy.dingduoduoapp.com/（写死于 com.lbx.sdk.api.Apis.URL），当前远端已 404 停服不可达；含商户端(shop 包)与用户端同包双登录，均指向同一后端。</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对应用变脸（条件化状态切换、远程代码与功能替换、上架信息与真实功能不一致）三个行为链的静态审计未发现已确认风险：应用（com.juyiapp20231110.user，聚蚁 v1.0.4）功能入口仅由用户/商家登录身份（AuthResponse.nowType）决定跳转 MainActivity（电商商城）或 ShopMainActivity（商家管理），属于公开业务规则下的账号身份分层；业务后端为唯一硬编码地址 http://jy.dingduoduoapp.com/，未发现云端替换域名、DexClassLoader/热更加载或审核状态探测字段；版本升级为用户弹窗确认后从服务器返回的 android_url 下载安装（ApkDownUtil，文件名 AntGatherShop），属用户显式确认的常规自有升级，但未能完成同包名同主体二跳核验；未发现涉赌、涉黄、造假、网赚等隐藏违规载荷字符串；全代码未检索到审核检测、渠道切换、隐藏口令等变脸触发逻辑。覆盖边界：远端服务器 jy.dingduoduoapp.com 当前已停服不可达（所有探测返回 nginx 404），无法核验协议页面与升级包的实际内容，且未能验证升级包与原包同包名同主体；基于当前证据不构成变脸风险，但该远端不可达因素记为证据缺口。</p>
+<p>针对应用变脸/审核规避的专项核查结论：未发现已确认的应用变脸行为。包内业务实现与对外名称&quot;聚蚁&quot;一致，为单后端电商/助农商城客户端（首页商品、购物车、商户开店、线路/旅游下单、代理/会员等），全部 API 指向唯一写死后端 http://jy.dingduoduoapp.com/（apis.URL）；未发现审核标志(review/audit)分支、审核版本号门控、本地双主业互斥显隐、云控外部 URL 全屏替换主页、候选域名池替换全局后端或 DexClassLoader 远程插件加载（DexClassLoader 仅存在于 JPush SDK 内部）。唯一疑似的远端内容注入为 H5Activity 协议页与 TravelInfoActivity 线路详情 WebView 加载同后端返回的 URL/HTML，属服务端驱动的常规内容通道而非异质业务替换。核验边界：该后端域名当前对全部探测路径返回 404（停服不可达），服务端下发内容（banner、协议文本、线路列表、版本号）的实际业务内容无法在线核验，此为证据缺口而非已证实的变脸；未登记任何风险。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1221,29 +1221,14 @@ body {
 <tbody>
 <tr>
 <td>应用变脸</td>
-<td>3</td>
+<td>1</td>
 </tr>
 </tbody>
 </table></div>
 <h3>推断缺口反馈</h3>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>缺口类型</th>
-<th>缺少的知识</th>
-<th>实际影响</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>代码或行为观测缺口</td>
-<td>远端服务器 jy.dingduoduoapp.com 当前停服不可达（返回 404），协议页面、升级接口 android_url 实际内容与升级包包名/签名主体无法二跳核验。</td>
-<td>无法核验 H5 协议页面、版本升级接口 android_url 的实际下发内容，也无法排除云端下发字段驱动隐藏业务的可能性；如远端可达，可确认升级包主体一致性与协议内容合规性。</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="uQliP0da52ohY0DYtBxLBXwZ">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.juyiapp20231110\\.user\\-202612101820\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 聚蚁 | com\\.juyiapp20231110\\.user | 99382d23509c104bbfe90c504883b3ba1584393a7151f22781fc72f3336e0e65 | 未知 | 1\\.0\\.4 | Android 原生应用，集成极光推送（JPush\\/JOperate）、友盟分享、微信\\/支付宝支付、OkHttp\\/Retrofit\\/OkGo 等常规 SDK；业务后端单一硬编码 http\\:\\/\\/jy\\.dingduoduoapp\\.com\\/（明文 HTTP）；未发现加固、加壳或多渠道条件化配置。 |\n\n## 核心结论：无风险\n\n\u003e 针对应用变脸（条件化状态切换、远程代码与功能替换、上架信息与真实功能不一致）三个行为链的静态审计未发现已确认风险：应用（com\\.juyiapp20231110\\.user，聚蚁 v1\\.0\\.4）功能入口仅由用户\\/商家登录身份（AuthResponse\\.nowType）决定跳转 MainActivity（电商商城）或 ShopMainActivity（商家管理），属于公开业务规则下的账号身份分层；业务后端为唯一硬编码地址 http\\:\\/\\/jy\\.dingduoduoapp\\.com\\/，未发现云端替换域名、DexClassLoader\\/热更加载或审核状态探测字段；版本升级为用户弹窗确认后从服务器返回的 android\\_url 下载安装（ApkDownUtil，文件名 AntGatherShop），属用户显式确认的常规自有升级，但未能完成同包名同主体二跳核验；未发现涉赌、涉黄、造假、网赚等隐藏违规载荷字符串；全代码未检索到审核检测、渠道切换、隐藏口令等变脸触发逻辑。覆盖边界：远端服务器 jy\\.dingduoduoapp\\.com 当前已停服不可达（所有探测返回 nginx 404），无法核验协议页面与升级包的实际内容，且未能验证升级包与原包同包名同主体；基于当前证据不构成变脸风险，但该远端不可达因素记为证据缺口。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 3 |\n\n### 推断缺口反馈\n\n| 缺口类型 | 缺少的知识 | 实际影响 |\n|---|---|---|\n| 代码或行为观测缺口 | 远端服务器 jy\\.dingduoduoapp\\.com 当前停服不可达（返回 404），协议页面、升级接口 android\\_url 实际内容与升级包包名\\/签名主体无法二跳核验。 | 无法核验 H5 协议页面、版本升级接口 android\\_url 的实际下发内容，也无法排除云端下发字段驱动隐藏业务的可能性；如远端可达，可确认升级包主体一致性与协议内容合规性。 |\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="KqXf_aI3IZOtyZ99ENI1I01b">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.juyiapp20231110\\.user\\-202612110034\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 聚蚁 | com\\.juyiapp20231110\\.user | 未知 | 未确认（包内未见有效开发者主体信息） | 未知（Manifest 未含版本名抽取项） | Android 原生应用，集成极光推送\\(JPush\\/JOperate\\)、友盟\\(Umeng\\)、阿里云 OSS、支付宝\\/微信支付 SDK；业务后端为 http\\:\\/\\/jy\\.dingduoduoapp\\.com\\/（写死于 com\\.lbx\\.sdk\\.api\\.Apis\\.URL），当前远端已 404 停服不可达；含商户端\\(shop 包\\)与用户端同包双登录，均指向同一后端。 |\n\n## 核心结论：无风险\n\n\u003e 针对应用变脸\\/审核规避的专项核查结论：未发现已确认的应用变脸行为。包内业务实现与对外名称\\\"聚蚁\\\"一致，为单后端电商\\/助农商城客户端（首页商品、购物车、商户开店、线路\\/旅游下单、代理\\/会员等），全部 API 指向唯一写死后端 http\\:\\/\\/jy\\.dingduoduoapp\\.com\\/（apis\\.URL）；未发现审核标志\\(review\\/audit\\)分支、审核版本号门控、本地双主业互斥显隐、云控外部 URL 全屏替换主页、候选域名池替换全局后端或 DexClassLoader 远程插件加载（DexClassLoader 仅存在于 JPush SDK 内部）。唯一疑似的远端内容注入为 H5Activity 协议页与 TravelInfoActivity 线路详情 WebView 加载同后端返回的 URL\\/HTML，属服务端驱动的常规内容通道而非异质业务替换。核验边界：该后端域名当前对全部探测路径返回 404（停服不可达），服务端下发内容（banner、协议文本、线路列表、版本号）的实际业务内容无法在线核验，此为证据缺口而非已证实的变脸；未登记任何风险。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2259,7 +2244,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="uQliP0da52ohY0DYtBxLBXwZ">/* eslint-disable */
+<script nonce="KqXf_aI3IZOtyZ99ENI1I01b">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2305,6 +2290,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T10:20:19.768446+00:00","title":"安全审计报告-com.juyiapp20231110.user-202612101820","scope":"project","apps":{"#1":{"alias":"#1","app_id":"afb70499-79e9-4068-8d11-e841a2dd3e17","artifact_fingerprint":"sha256:99382d23509c104bbfe90c504883b3ba1584393a7151f22781fc72f3336e0e65","path":"C:\\my_dataset\\应用变脸\\C111016811_com.juyiapp20231110.user.apk","name":"C111016811_com.juyiapp20231110.user.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"e606c66d-eccc-4f14-be30-5a8d1c5d2775","skills":[{"name":"应用变脸","count":3}]},"knowledge_gaps":[{"gap_type":"code_behavior_observation","missing_knowledge":"远端服务器 jy.dingduoduoapp.com 当前停服不可达（返回 404），协议页面、升级接口 android_url 实际内容与升级包包名/签名主体无法二跳核验。","impact":"无法核验 H5 协议页面、版本升级接口 android_url 的实际下发内容，也无法排除云端下发字段驱动隐藏业务的可能性；如远端可达，可确认升级包主体一致性与协议内容合规性。"}],"application_info":[{"app_name":"聚蚁","package_name":"com.juyiapp20231110.user","sha256":"99382d23509c104bbfe90c504883b3ba1584393a7151f22781fc72f3336e0e65","developer":null,"version":"1.0.4","notes":"Android 原生应用，集成极光推送（JPush/JOperate）、友盟分享、微信/支付宝支付、OkHttp/Retrofit/OkGo 等常规 SDK；业务后端单一硬编码 http://jy.dingduoduoapp.com/（明文 HTTP）；未发现加固、加壳或多渠道条件化配置。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T16:34:22.799820+00:00","title":"安全审计报告-com.juyiapp20231110.user-202612110034","scope":"project","apps":{"#1":{"alias":"#1","app_id":"8c4a5e30-7ad3-4720-961c-c64756a14650","artifact_fingerprint":"sha256:99382d23509c104bbfe90c504883b3ba1584393a7151f22781fc72f3336e0e65","path":"C:\\my_dataset\\应用变脸\\C111016811_com.juyiapp20231110.user.apk","name":"C111016811_com.juyiapp20231110.user.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"b04a4bf8-9237-4f73-8066-6ec31ddf878d","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[],"application_info":[{"app_name":"聚蚁","package_name":"com.juyiapp20231110.user","sha256":null,"developer":"未确认（包内未见有效开发者主体信息）","version":"未知（Manifest 未含版本名抽取项）","notes":"Android 原生应用，集成极光推送(JPush/JOperate)、友盟(Umeng)、阿里云 OSS、支付宝/微信支付 SDK；业务后端为 http://jy.dingduoduoapp.com/（写死于 com.lbx.sdk.api.Apis.URL），当前远端已 404 停服不可达；含商户端(shop 包)与用户端同包双登录，均指向同一后端。"}],"risk_payloads":[]}</script>
 </body>
 </html>

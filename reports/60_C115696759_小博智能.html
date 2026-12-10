@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-dUYamFEYLkZz2FcRt7LKU6jT&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-5nzHWA1FHt9yQ4qYoheTsx01&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.dgsdun.xiaoboshi-202612101740</title>
+<title>安全审计报告-com.dgsdun.xiaoboshi-202612110548</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.dgsdun.xiaoboshi-202612101740</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.dgsdun.xiaoboshi-202612110548</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1187,18 +1187,18 @@ body {
 <tbody>
 <tr>
 <td>1</td>
-<td>XiaoBoAPP（小博智能锁管理）</td>
+<td>小博智能</td>
 <td>com.dgsdun.xiaoboshi</td>
 <td>ff80e8db296b65a767feaede67af0fccc0beba994ea4798e01b7014c93170fe8</td>
-<td>xiaobo（签名 CN=xiaobo；代码主体 com.dgsdun.xiaoboshi）</td>
-<td>1.0.0（构建 20191208）</td>
-<td>Android 原生应用（minSdk 19 / targetSdk 30），业务为蓝牙/NFC 智能锁管理（绑定、开锁、指改、日志）。集成三方 SDK：Bugly、微信登录/分享、zxing、imagepicker、inuker BLE。未加壳、无加固；后端为明文 HTTP 硬编码 http://47.115.164.43:8080（HOST_ONLINE=app.dgsdun.com 当前 404，实际全部接口走 IP 直连）。高危权限面小（位置/相机用于 BLE 扫描绑定）。敏感配置：隐私政策页指向异域 www.huixiangxini.top/privacy.html；CommonApi.getLatestVersion 更新接口可达，返回异主机 http://119.23.145.239:8889/LockManager-release.apk 整包地址，但包内 DownloadUtils 与该更新入口均无调用点（休眠链路），该 APK 服务器对请求返回空响应，无法核验远端制品内容。</td>
+<td>未知</td>
+<td>未知</td>
+<td>应用变脸专项审计（APPID: C115696759，GT: AGC+应用内隐私政策涉黄/）</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对&quot;应用变脸/审核规避&quot;专项审计：未发现已证实的恶意变脸行为。包内默认态与切换态的核心业务一致——均为蓝牙/NFC 智能锁管理（HomeFragment/MeFragment 固定双 Tab，业务 API 为锁绑定、开锁码、指改、锁状态与日志），无互斥显隐的第二业务品类、无远程前端热替换、无 DexClassLoader/动态加载二阶段载荷，包内 .so（libproperty_get.so、libBugly_Native.so）为常规库。核实到两个次要风险面但不构成变脸：① 登录页标题栏隐藏长按 5 秒手势切换&quot;管理员模式&quot;走 /api/admin/login（AdminApi 管理锁状态等），属隐藏入口但目标业务与公示业务同质，非功能品类异化；② 更新接口 /api/setting/getLatestVersion 实际可达（返回 version 2.0.0 及异主机 http://119.23.145.239:8889/LockManager-release.apk），但包内 CommonScene.getLatestVersion 与 DownloadUtils.start/downloadAPK 均无调用点（休眠代码），且该 APK 服务器对请求返回空响应（Empty reply），当前远端制品不可达，无法核验其包名/签名/业务内容，记为证据缺口而非判定风险；app.dgsdun.com 现为 404。全链路使用明文 HTTP 硬编码 IP 直连，属脆弱性范畴未计入恶意风险。</p>
+<p>分析完成。我对 com.dgsdun.xiaoboshi （小博智能 / XiaoBoAPP）做了应用变脸专项审计，结论如下。 结论：未发现应用变脸（审核规避）行为 核查范围与证据 公示主业与实际实现一致 - 应用名 strings.xml L43 为 XiaoBoAPP ，隐私弹窗自称&quot;小博智能APP&quot;（ProxyLoginActivity showPrivacyDialog）。 - 包内实现了完整、真实的 BLE/NFC 智能门锁管理主业：首页 HomeFragment（蓝牙搜索/连接/开锁/电量展示）、锁管理（AddLockActivity、LockRecordActivity 等）、蓝牙服务与 LockApi 后端接口，与&quot;智能锁管理&quot;定位一致。 未发现变脸载体结构 - Manifest 无 activity-alias 、无 audit / formal 双入口命名空间，入口唯一为 SplashActivity，其启动逻辑（SplashActivity$1 run）仅按登录态跳转登录页/主页。 - 无 DexClassLoader 、无远程插件 DEX 加载、无 H5 全屏主页替换（ h5 url / appIsOverReview / reviewVersion 等审核门控字段均无命中）。 - 无审核版本探测接口；后端为固定自有服务 http://47.115.164.43:8080 与 app.dgsdun.com （IConstant H）是配套 APK 版本更新的常规下载安装链，但版本检查入口 CommonApi getLatestVersion 当前在包内未</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1211,44 +1211,11 @@ body {
 <h2>知识使用与缺口反馈</h2>
 <h3>已读取的知识</h3>
 <p>统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。</p>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>知识名称</th>
-<th>成功读取次数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>应用变脸</td>
-<td>1</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次会话未记录到 Skill 加载。</p>
 <h3>推断缺口反馈</h3>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>缺口类型</th>
-<th>缺少的知识</th>
-<th>实际影响</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>代码或行为观测缺口</td>
-<td>远端 http://119.23.145.239:8889/LockManager-release.apk 服务器对 GET 请求始终返回空响应，无法二跳核验远端更新制品的包名、签名与业务内容。</td>
-<td>无法核验 2.0.0 整包与原包是否同包名同签名、是否承载异化业务；若服务恢复且链路被激活，需重估远程代码与功能替换风险。</td>
-</tr>
-<tr>
-<td>行为链建模缺口</td>
-<td>包内 CommonScene.getLatestVersion/DownloadUtils 无静态调用点，无法确认真实分发渠道是否存在接通该更新链路的同源变体构建。</td>
-<td>当前判定为休眠更新链路（不写入风险）；若真实分发渠道存在接通更新入口的变体包，该判定需随之修订。</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="dUYamFEYLkZz2FcRt7LKU6jT">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.dgsdun\\.xiaoboshi\\-202612101740\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | XiaoBoAPP（小博智能锁管理） | com\\.dgsdun\\.xiaoboshi | ff80e8db296b65a767feaede67af0fccc0beba994ea4798e01b7014c93170fe8 | xiaobo（签名 CN\\=xiaobo；代码主体 com\\.dgsdun\\.xiaoboshi） | 1\\.0\\.0（构建 20191208） | Android 原生应用（minSdk 19 \\/ targetSdk 30），业务为蓝牙\\/NFC 智能锁管理（绑定、开锁、指改、日志）。集成三方 SDK：Bugly、微信登录\\/分享、zxing、imagepicker、inuker BLE。未加壳、无加固；后端为明文 HTTP 硬编码 http\\:\\/\\/47\\.115\\.164\\.43\\:8080（HOST\\_ONLINE\\=app\\.dgsdun\\.com 当前 404，实际全部接口走 IP 直连）。高危权限面小（位置\\/相机用于 BLE 扫描绑定）。敏感配置：隐私政策页指向异域 www\\.huixiangxini\\.top\\/privacy\\.html；CommonApi\\.getLatestVersion 更新接口可达，返回异主机 http\\:\\/\\/119\\.23\\.145\\.239\\:8889\\/LockManager\\-release\\.apk 整包地址，但包内 DownloadUtils 与该更新入口均无调用点（休眠链路），该 APK 服务器对请求返回空响应，无法核验远端制品内容。 |\n\n## 核心结论：无风险\n\n\u003e 针对\\\"应用变脸\\/审核规避\\\"专项审计：未发现已证实的恶意变脸行为。包内默认态与切换态的核心业务一致——均为蓝牙\\/NFC 智能锁管理（HomeFragment\\/MeFragment 固定双 Tab，业务 API 为锁绑定、开锁码、指改、锁状态与日志），无互斥显隐的第二业务品类、无远程前端热替换、无 DexClassLoader\\/动态加载二阶段载荷，包内 \\.so（libproperty\\_get\\.so、libBugly\\_Native\\.so）为常规库。核实到两个次要风险面但不构成变脸：① 登录页标题栏隐藏长按 5 秒手势切换\\\"管理员模式\\\"走 \\/api\\/admin\\/login（AdminApi 管理锁状态等），属隐藏入口但目标业务与公示业务同质，非功能品类异化；② 更新接口 \\/api\\/setting\\/getLatestVersion 实际可达（返回 version 2\\.0\\.0 及异主机 http\\:\\/\\/119\\.23\\.145\\.239\\:8889\\/LockManager\\-release\\.apk），但包内 CommonScene\\.getLatestVersion 与 DownloadUtils\\.start\\/downloadAPK 均无调用点（休眠代码），且该 APK 服务器对请求返回空响应（Empty reply），当前远端制品不可达，无法核验其包名\\/签名\\/业务内容，记为证据缺口而非判定风险；app\\.dgsdun\\.com 现为 404。全链路使用明文 HTTP 硬编码 IP 直连，属脆弱性范畴未计入恶意风险。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n| 缺口类型 | 缺少的知识 | 实际影响 |\n|---|---|---|\n| 代码或行为观测缺口 | 远端 http\\:\\/\\/119\\.23\\.145\\.239\\:8889\\/LockManager\\-release\\.apk 服务器对 GET 请求始终返回空响应，无法二跳核验远端更新制品的包名、签名与业务内容。 | 无法核验 2\\.0\\.0 整包与原包是否同包名同签名、是否承载异化业务；若服务恢复且链路被激活，需重估远程代码与功能替换风险。 |\n| 行为链建模缺口 | 包内 CommonScene\\.getLatestVersion\\/DownloadUtils 无静态调用点，无法确认真实分发渠道是否存在接通该更新链路的同源变体构建。 | 当前判定为休眠更新链路（不写入风险）；若真实分发渠道存在接通更新入口的变体包，该判定需随之修订。 |\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="5nzHWA1FHt9yQ4qYoheTsx01">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.dgsdun\\.xiaoboshi\\-202612110548\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 小博智能 | com\\.dgsdun\\.xiaoboshi | ff80e8db296b65a767feaede67af0fccc0beba994ea4798e01b7014c93170fe8 | 未知 | 未知 | 应用变脸专项审计（APPID\\: C115696759，GT\\: AGC\\+应用内隐私政策涉黄\\/） |\n\n## 核心结论：无风险\n\n\u003e 分析完成。我对 com\\.dgsdun\\.xiaoboshi （小博智能 \\/ XiaoBoAPP）做了应用变脸专项审计，结论如下。 结论：未发现应用变脸（审核规避）行为 核查范围与证据 公示主业与实际实现一致 \\- 应用名 strings\\.xml L43 为 XiaoBoAPP ，隐私弹窗自称\\\"小博智能APP\\\"（ProxyLoginActivity showPrivacyDialog）。 \\- 包内实现了完整、真实的 BLE\\/NFC 智能门锁管理主业：首页 HomeFragment（蓝牙搜索\\/连接\\/开锁\\/电量展示）、锁管理（AddLockActivity、LockRecordActivity 等）、蓝牙服务与 LockApi 后端接口，与\\\"智能锁管理\\\"定位一致。 未发现变脸载体结构 \\- Manifest 无 activity\\-alias 、无 audit \\/ formal 双入口命名空间，入口唯一为 SplashActivity，其启动逻辑（SplashActivity\\$1 run）仅按登录态跳转登录页\\/主页。 \\- 无 DexClassLoader 、无远程插件 DEX 加载、无 H5 全屏主页替换（ h5 url \\/ appIsOverReview \\/ reviewVersion 等审核门控字段均无命中）。 \\- 无审核版本探测接口；后端为固定自有服务 http\\:\\/\\/47\\.115\\.164\\.43\\:8080 与 app\\.dgsdun\\.com （IConstant H）是配套 APK 版本更新的常规下载安装链，但版本检查入口 CommonApi getLatestVersion 当前在包内未\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n本次会话未记录到 Skill 加载。\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2264,7 +2231,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="dUYamFEYLkZz2FcRt7LKU6jT">/* eslint-disable */
+<script nonce="5nzHWA1FHt9yQ4qYoheTsx01">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2310,6 +2277,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T09:40:54.441137+00:00","title":"安全审计报告-com.dgsdun.xiaoboshi-202612101740","scope":"project","apps":{"#1":{"alias":"#1","app_id":"1dca43d6-d928-4fc9-b0ea-ccf8f6890d90","artifact_fingerprint":"sha256:ff80e8db296b65a767feaede67af0fccc0beba994ea4798e01b7014c93170fe8","path":"C:\\my_dataset\\应用变脸\\C115696759_com.dgsdun.xiaoboshi.apk","name":"C115696759_com.dgsdun.xiaoboshi.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"c9571459-7786-404d-ace7-12c98197b696","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[{"gap_type":"code_behavior_observation","missing_knowledge":"远端 http://119.23.145.239:8889/LockManager-release.apk 服务器对 GET 请求始终返回空响应，无法二跳核验远端更新制品的包名、签名与业务内容。","impact":"无法核验 2.0.0 整包与原包是否同包名同签名、是否承载异化业务；若服务恢复且链路被激活，需重估远程代码与功能替换风险。"},{"gap_type":"behavior_chain","missing_knowledge":"包内 CommonScene.getLatestVersion/DownloadUtils 无静态调用点，无法确认真实分发渠道是否存在接通该更新链路的同源变体构建。","impact":"当前判定为休眠更新链路（不写入风险）；若真实分发渠道存在接通更新入口的变体包，该判定需随之修订。"}],"application_info":[{"app_name":"XiaoBoAPP（小博智能锁管理）","package_name":"com.dgsdun.xiaoboshi","sha256":"ff80e8db296b65a767feaede67af0fccc0beba994ea4798e01b7014c93170fe8","developer":"xiaobo（签名 CN=xiaobo；代码主体 com.dgsdun.xiaoboshi）","version":"1.0.0（构建 20191208）","notes":"Android 原生应用（minSdk 19 / targetSdk 30），业务为蓝牙/NFC 智能锁管理（绑定、开锁、指改、日志）。集成三方 SDK：Bugly、微信登录/分享、zxing、imagepicker、inuker BLE。未加壳、无加固；后端为明文 HTTP 硬编码 http://47.115.164.43:8080（HOST_ONLINE=app.dgsdun.com 当前 404，实际全部接口走 IP 直连）。高危权限面小（位置/相机用于 BLE 扫描绑定）。敏感配置：隐私政策页指向异域 www.huixiangxini.top/privacy.html；CommonApi.getLatestVersion 更新接口可达，返回异主机 http://119.23.145.239:8889/LockManager-release.apk 整包地址，但包内 DownloadUtils 与该更新入口均无调用点（休眠链路），该 APK 服务器对请求返回空响应，无法核验远端制品内容。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T21:48:14.565053+00:00","title":"安全审计报告-com.dgsdun.xiaoboshi-202612110548","scope":"project","apps":{"#1":{"alias":"#1","app_id":"#1","artifact_fingerprint":"","path":"C:\\my_dataset\\应用变脸\\C115696759_com.dgsdun.xiaoboshi.apk","name":"","type":""}},"risk_count":0,"risks":[],"skill_usage":{"session_id":null,"skills":[]},"knowledge_gaps":[],"application_info":[{"app_name":"小博智能","package_name":"com.dgsdun.xiaoboshi","sha256":"ff80e8db296b65a767feaede67af0fccc0beba994ea4798e01b7014c93170fe8","developer":null,"version":null,"notes":"应用变脸专项审计（APPID: C115696759，GT: AGC+应用内隐私政策涉黄/）"}],"risk_payloads":[]}</script>
 </body>
 </html>

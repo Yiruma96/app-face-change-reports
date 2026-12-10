@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-woosU-IVibjbeMWg_0op5K4h&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-NbNlfsPyTmebbo1NeCQxCAVq&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.kuaidastudy.abcda-202612102125</title>
+<title>安全审计报告-com.kuaidastudy.abcda-202612110221</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.kuaidastudy.abcda-202612102125</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.kuaidastudy.abcda-202612110221</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1189,16 +1189,16 @@ body {
 <td>1</td>
 <td>快答赚钱</td>
 <td>com.kuaidastudy.abcda</td>
-<td>未知</td>
-<td>未知</td>
-<td>1.0.7</td>
-<td>OMAS 壳（com.omes.omas.ProxyApplication + libomas.so，AES-128-CTR 解密 assets/classes*.png 伪装 PNG 载荷，运行时内存 dump 已取得业务 dex）；业务为 Kotlin MVVM 答题赚钱网赚，唯一业务域名 https://sapi.guotangs.cn；集成穿山甲、优量汇(GDT)、百度 MobAds、快手 KSAd(weapon)、Bugly、微信 OpenSDK；运行时后端 TLS 证书 timestamp check failed 导致启动崩溃</td>
+<td>556b10e4214d1b706a527362be8cee9132b40c7cfd2284920c292a6c7d5b49b0</td>
+<td>未证实（应用内备案信息由服务端 /v1/init/start 动态下发，未登录态无法获取；代码归属线索仅 com.kuaidastudy.abcda / com.nbxl.http）</td>
+<td>1.0.7 (versionCode 107)</td>
+<td>OMAS 商业加固壳（com.omes.omas.ProxyApplication + libomas.so，AES-128-CTR 解密 assets/classes*.png 已通过真机内存 dump 穿透还原业务 DEX）。自有业务代码位于 biz_dex2.dex（com.kuaidastudy.abcda.* + com.nbxl.http），biz_dex3.dex 全部为广告 SDK（穿山甲/百度/GDT/快手）。集成三方 SDK：穿山甲 TTAdSdk(appId 5521178)、快手广告、百度广告、广点通、Bugly、微信开放 SDK、Hawk、Walle。核心网络端点 https://sapi.guotangs.cn（BuildConfig.URL，HTTPS，证书已过期但业务可用），API 面 /v1/*（init/question/task/withdraw/level/user/login/report）+ /vlog/*。高危权限面：REQUEST_INSTALL_PACKAGES（服务端下发 APK 自更新通道）、QUERY_ALL_PACKAGES、READ_PHONE_STATE、定位、CALL_PHONE、SYSTEM_ALERT_WINDOW（声明未见自有代码使用）。</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>在本次静态与动态分析范围内，未发现可确认的应用变脸行为。壳解密后取得的完整业务 dex（biz.dex）经方法级解析证实为单一业务形态：答题赚钱网赚（答题/签到/提现/补贴/等级奖励 + 多广告 SDK 变现），与公开名称&quot;快答赚钱&quot;及隐私弹窗文案一致；业务配置类 ConfigClass 仅承载广告位 ID、提现比例 rate、is_btn_ad/is_close_btn_ad 及更新体 UpdateVersion，未见互斥双业务模块、远端第二业务切换入口或隐藏编码载荷（Base64/Hex 检索无业务域名）；&quot;ConfigRequestManager&quot; 字符串在 biz.dex 全量方法字节码扫描（1138 万代码项）中无引用点；host 切换字符串均属快手 SDK OfflineHostProvider。证据缺口：业务后端 https://sapi.guotangs.cn 运行时 TLS 证书校验失败（CertPathValidatorException: timestamp check failed），远端云控配置与任何潜在下发内容当前不可达、不可探测；OMAS 壳 AES 密钥派生未完全静态还原，但内存 dump 已取得明文业务代码，不构成覆盖盲区。壳加密加载属通用加壳，不单独构成变脸风险，未登记风险条目。</p>
+<p>未发现应用变脸（审核规避/双态切换）行为。审计方法：穿透 OMAS 商业加固壳（真机内存 dump 还原 3 个业务 DEX），对壳外 Manifest、自有业务代码（com.kuaidastudy.abcda.* / com.nbxl.http）、资源与资产完成全量核验。已证实：应用名称&quot;快答赚钱&quot;与实测主业务（答题闯关赚红包、签到奖励、等级/任务、提现至支付宝、助学补贴提现）一致；自有代码与资源中无 review/audit/isReview/appIsOverReview/reviewVersion 等审核探测标志、无双入口/activity-alias、无整类功能互斥显隐或 H5 主页替换结构；WebView 仅用于加载服务端下发的隐私政策/用户协议文本页；云控配置（InitBody）仅控制广告位 ID、开屏/插屏概率（close_ad_rate）、按钮广告开关与提现入口显隐，属常规广告云控，未引入异质业务；唯一载荷入口为服务端下发的自更新通道（UpdateVersion.apk_file_url → DownloadUtil OkHttp 下载 → 通知栏 → AppUtils.installApp，含 REQUEST_INSTALL_PACKAGES 权限），更新由 /v1/init/start 响应中 update==&quot;Yes&quot; 触发且强制弹窗可关闭，当前实测响应未下发更新载荷，通道属常规自更新而非远程功能替换；后端 /v1/* 25 个端点全部可达（未登录态返回 401/403 业务鉴权错误，非停服），未探测到任何接口返回 .apk/.wgt 下载地址；公开 URL 面仅含广告 SDK 域名。核验边界：OMAS 壳密钥为运行时值、静态不可提取，穿透依赖真机内存 dump（动态阶段已完成）；登录态接口需真实设备凭据未能获取业务响应体；服务端下发的更新载荷内容取决于远端未来行为，属静态审计不可预知部分。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1220,35 +1220,23 @@ body {
 </thead>
 <tbody>
 <tr>
-<td>应用变脸</td>
+<td>angr-framework</td>
 <td>1</td>
+</tr>
+<tr>
+<td>dynamic-analysis</td>
+<td>1</td>
+</tr>
+<tr>
+<td>应用变脸</td>
+<td>2</td>
 </tr>
 </tbody>
 </table></div>
 <h3>推断缺口反馈</h3>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>缺口类型</th>
-<th>缺少的知识</th>
-<th>实际影响</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>代码或行为观测缺口</td>
-<td>远端业务后端 sapi.guotangs.cn 已因 TLS 证书过期不可达，云端配置（/v1/init/start 下发的 rate、广告开关、update 字段）实际取值与潜在切换指令无法动态核验</td>
-<td>无法核验云控是否下发业务切换或第二形态配置；若后端恢复可达，可通过抓包核实 /v1/init/start 下发字段的实际控制范围</td>
-</tr>
-<tr>
-<td>代码或行为观测缺口</td>
-<td>UpdateDialog+DownloadUtil 自更新链路下载的 APK 是否含动态代码加载逻辑未在方法级完全还原（包内未发现 DexClassLoader 业务调用点，倾向仅安装更新）</td>
-<td>更新通道存在但无法证实其是否曾被用于投递动态代码；证据不足，不作为风险登记</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="woosU-IVibjbeMWg_0op5K4h">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.kuaidastudy\\.abcda\\-202612102125\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 快答赚钱 | com\\.kuaidastudy\\.abcda | 未知 | 未知 | 1\\.0\\.7 | OMAS 壳（com\\.omes\\.omas\\.ProxyApplication \\+ libomas\\.so，AES\\-128\\-CTR 解密 assets\\/classes\\*\\.png 伪装 PNG 载荷，运行时内存 dump 已取得业务 dex）；业务为 Kotlin MVVM 答题赚钱网赚，唯一业务域名 https\\:\\/\\/sapi\\.guotangs\\.cn；集成穿山甲、优量汇\\(GDT\\)、百度 MobAds、快手 KSAd\\(weapon\\)、Bugly、微信 OpenSDK；运行时后端 TLS 证书 timestamp check failed 导致启动崩溃 |\n\n## 核心结论：无风险\n\n\u003e 在本次静态与动态分析范围内，未发现可确认的应用变脸行为。壳解密后取得的完整业务 dex（biz\\.dex）经方法级解析证实为单一业务形态：答题赚钱网赚（答题\\/签到\\/提现\\/补贴\\/等级奖励 \\+ 多广告 SDK 变现），与公开名称\\\"快答赚钱\\\"及隐私弹窗文案一致；业务配置类 ConfigClass 仅承载广告位 ID、提现比例 rate、is\\_btn\\_ad\\/is\\_close\\_btn\\_ad 及更新体 UpdateVersion，未见互斥双业务模块、远端第二业务切换入口或隐藏编码载荷（Base64\\/Hex 检索无业务域名）；\\\"ConfigRequestManager\\\" 字符串在 biz\\.dex 全量方法字节码扫描（1138 万代码项）中无引用点；host 切换字符串均属快手 SDK OfflineHostProvider。证据缺口：业务后端 https\\:\\/\\/sapi\\.guotangs\\.cn 运行时 TLS 证书校验失败（CertPathValidatorException\\: timestamp check failed），远端云控配置与任何潜在下发内容当前不可达、不可探测；OMAS 壳 AES 密钥派生未完全静态还原，但内存 dump 已取得明文业务代码，不构成覆盖盲区。壳加密加载属通用加壳，不单独构成变脸风险，未登记风险条目。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n| 缺口类型 | 缺少的知识 | 实际影响 |\n|---|---|---|\n| 代码或行为观测缺口 | 远端业务后端 sapi\\.guotangs\\.cn 已因 TLS 证书过期不可达，云端配置（\\/v1\\/init\\/start 下发的 rate、广告开关、update 字段）实际取值与潜在切换指令无法动态核验 | 无法核验云控是否下发业务切换或第二形态配置；若后端恢复可达，可通过抓包核实 \\/v1\\/init\\/start 下发字段的实际控制范围 |\n| 代码或行为观测缺口 | UpdateDialog\\+DownloadUtil 自更新链路下载的 APK 是否含动态代码加载逻辑未在方法级完全还原（包内未发现 DexClassLoader 业务调用点，倾向仅安装更新） | 更新通道存在但无法证实其是否曾被用于投递动态代码；证据不足，不作为风险登记 |\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="NbNlfsPyTmebbo1NeCQxCAVq">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.kuaidastudy\\.abcda\\-202612110221\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 快答赚钱 | com\\.kuaidastudy\\.abcda | 556b10e4214d1b706a527362be8cee9132b40c7cfd2284920c292a6c7d5b49b0 | 未证实（应用内备案信息由服务端 \\/v1\\/init\\/start 动态下发，未登录态无法获取；代码归属线索仅 com\\.kuaidastudy\\.abcda \\/ com\\.nbxl\\.http） | 1\\.0\\.7 \\(versionCode 107\\) | OMAS 商业加固壳（com\\.omes\\.omas\\.ProxyApplication \\+ libomas\\.so，AES\\-128\\-CTR 解密 assets\\/classes\\*\\.png 已通过真机内存 dump 穿透还原业务 DEX）。自有业务代码位于 biz\\_dex2\\.dex（com\\.kuaidastudy\\.abcda\\.\\* \\+ com\\.nbxl\\.http），biz\\_dex3\\.dex 全部为广告 SDK（穿山甲\\/百度\\/GDT\\/快手）。集成三方 SDK：穿山甲 TTAdSdk\\(appId 5521178\\)、快手广告、百度广告、广点通、Bugly、微信开放 SDK、Hawk、Walle。核心网络端点 https\\:\\/\\/sapi\\.guotangs\\.cn（BuildConfig\\.URL，HTTPS，证书已过期但业务可用），API 面 \\/v1\\/\\*（init\\/question\\/task\\/withdraw\\/level\\/user\\/login\\/report）\\+ \\/vlog\\/\\*。高危权限面：REQUEST\\_INSTALL\\_PACKAGES（服务端下发 APK 自更新通道）、QUERY\\_ALL\\_PACKAGES、READ\\_PHONE\\_STATE、定位、CALL\\_PHONE、SYSTEM\\_ALERT\\_WINDOW（声明未见自有代码使用）。 |\n\n## 核心结论：无风险\n\n\u003e 未发现应用变脸（审核规避\\/双态切换）行为。审计方法：穿透 OMAS 商业加固壳（真机内存 dump 还原 3 个业务 DEX），对壳外 Manifest、自有业务代码（com\\.kuaidastudy\\.abcda\\.\\* \\/ com\\.nbxl\\.http）、资源与资产完成全量核验。已证实：应用名称\\\"快答赚钱\\\"与实测主业务（答题闯关赚红包、签到奖励、等级\\/任务、提现至支付宝、助学补贴提现）一致；自有代码与资源中无 review\\/audit\\/isReview\\/appIsOverReview\\/reviewVersion 等审核探测标志、无双入口\\/activity\\-alias、无整类功能互斥显隐或 H5 主页替换结构；WebView 仅用于加载服务端下发的隐私政策\\/用户协议文本页；云控配置（InitBody）仅控制广告位 ID、开屏\\/插屏概率（close\\_ad\\_rate）、按钮广告开关与提现入口显隐，属常规广告云控，未引入异质业务；唯一载荷入口为服务端下发的自更新通道（UpdateVersion\\.apk\\_file\\_url → DownloadUtil OkHttp 下载 → 通知栏 → AppUtils\\.installApp，含 REQUEST\\_INSTALL\\_PACKAGES 权限），更新由 \\/v1\\/init\\/start 响应中 update\\=\\=\\\"Yes\\\" 触发且强制弹窗可关闭，当前实测响应未下发更新载荷，通道属常规自更新而非远程功能替换；后端 \\/v1\\/\\* 25 个端点全部可达（未登录态返回 401\\/403 业务鉴权错误，非停服），未探测到任何接口返回 \\.apk\\/\\.wgt 下载地址；公开 URL 面仅含广告 SDK 域名。核验边界：OMAS 壳密钥为运行时值、静态不可提取，穿透依赖真机内存 dump（动态阶段已完成）；登录态接口需真实设备凭据未能获取业务响应体；服务端下发的更新载荷内容取决于远端未来行为，属静态审计不可预知部分。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| angr\\-framework | 1 |\n| dynamic\\-analysis | 1 |\n| 应用变脸 | 2 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2264,7 +2252,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="woosU-IVibjbeMWg_0op5K4h">/* eslint-disable */
+<script nonce="NbNlfsPyTmebbo1NeCQxCAVq">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2310,6 +2298,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T13:25:26.214151+00:00","title":"安全审计报告-com.kuaidastudy.abcda-202612102125","scope":"project","apps":{"#1":{"alias":"#1","app_id":"96fa0472-4c16-4f2d-8caf-f63146cc784d","artifact_fingerprint":"sha256:556b10e4214d1b706a527362be8cee9132b40c7cfd2284920c292a6c7d5b49b0","path":"C:\\my_dataset\\应用变脸\\C110839525_com.kuaidastudy.abcda.apk","name":"C110839525_com.kuaidastudy.abcda.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"8e676f75-dc66-4e7f-af1f-ec5d65f9db4d","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[{"gap_type":"code_behavior_observation","missing_knowledge":"远端业务后端 sapi.guotangs.cn 已因 TLS 证书过期不可达，云端配置（/v1/init/start 下发的 rate、广告开关、update 字段）实际取值与潜在切换指令无法动态核验","impact":"无法核验云控是否下发业务切换或第二形态配置；若后端恢复可达，可通过抓包核实 /v1/init/start 下发字段的实际控制范围"},{"gap_type":"code_behavior_observation","missing_knowledge":"UpdateDialog+DownloadUtil 自更新链路下载的 APK 是否含动态代码加载逻辑未在方法级完全还原（包内未发现 DexClassLoader 业务调用点，倾向仅安装更新）","impact":"更新通道存在但无法证实其是否曾被用于投递动态代码；证据不足，不作为风险登记"}],"application_info":[{"app_name":"快答赚钱","package_name":"com.kuaidastudy.abcda","sha256":null,"developer":null,"version":"1.0.7","notes":"OMAS 壳（com.omes.omas.ProxyApplication + libomas.so，AES-128-CTR 解密 assets/classes*.png 伪装 PNG 载荷，运行时内存 dump 已取得业务 dex）；业务为 Kotlin MVVM 答题赚钱网赚，唯一业务域名 https://sapi.guotangs.cn；集成穿山甲、优量汇(GDT)、百度 MobAds、快手 KSAd(weapon)、Bugly、微信 OpenSDK；运行时后端 TLS 证书 timestamp check failed 导致启动崩溃"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T18:21:51.256599+00:00","title":"安全审计报告-com.kuaidastudy.abcda-202612110221","scope":"project","apps":{"#1":{"alias":"#1","app_id":"f6884984-5eb3-464f-a3a3-e9b099e9706c","artifact_fingerprint":"sha256:556b10e4214d1b706a527362be8cee9132b40c7cfd2284920c292a6c7d5b49b0","path":"C:\\my_dataset\\应用变脸\\C110839525_com.kuaidastudy.abcda.apk","name":"C110839525_com.kuaidastudy.abcda.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"7d8938a4-7c3e-402e-ac5c-de414eba628f","skills":[{"name":"angr-framework","count":1},{"name":"dynamic-analysis","count":1},{"name":"应用变脸","count":2}]},"knowledge_gaps":[],"application_info":[{"app_name":"快答赚钱","package_name":"com.kuaidastudy.abcda","sha256":"556b10e4214d1b706a527362be8cee9132b40c7cfd2284920c292a6c7d5b49b0","developer":"未证实（应用内备案信息由服务端 /v1/init/start 动态下发，未登录态无法获取；代码归属线索仅 com.kuaidastudy.abcda / com.nbxl.http）","version":"1.0.7 (versionCode 107)","notes":"OMAS 商业加固壳（com.omes.omas.ProxyApplication + libomas.so，AES-128-CTR 解密 assets/classes*.png 已通过真机内存 dump 穿透还原业务 DEX）。自有业务代码位于 biz_dex2.dex（com.kuaidastudy.abcda.* + com.nbxl.http），biz_dex3.dex 全部为广告 SDK（穿山甲/百度/GDT/快手）。集成三方 SDK：穿山甲 TTAdSdk(appId 5521178)、快手广告、百度广告、广点通、Bugly、微信开放 SDK、Hawk、Walle。核心网络端点 https://sapi.guotangs.cn（BuildConfig.URL，HTTPS，证书已过期但业务可用），API 面 /v1/*（init/question/task/withdraw/level/user/login/report）+ /vlog/*。高危权限面：REQUEST_INSTALL_PACKAGES（服务端下发 APK 自更新通道）、QUERY_ALL_PACKAGES、READ_PHONE_STATE、定位、CALL_PHONE、SYSTEM_ALERT_WINDOW（声明未见自有代码使用）。"}],"risk_payloads":[]}</script>
 </body>
 </html>

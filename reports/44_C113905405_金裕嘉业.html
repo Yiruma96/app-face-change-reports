@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-zKuJf3VmKzEtF_XIDW2S-7WS&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-ItikWEaGLo9Kw4pi0njloIVi&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.jinyu.kh-202612102003</title>
+<title>安全审计报告-com.jinyu.kh-202612110220</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.jinyu.kh-202612102003</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.jinyu.kh-202612110220</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1189,16 +1189,16 @@ body {
 <td>1</td>
 <td>金裕嘉业</td>
 <td>com.jinyu.kh</td>
-<td>ab8b4444e825f41cb459b3a7c6773b40f5d5534ada1e382142ae5dc33f534d49</td>
-<td>金裕嘉业（包名主体 com.jinyu.kh / 工程路径 gfkj_client，构建者 leinaigui）</td>
-<td>1.0.10 (versionCode 2010)</td>
-<td>Flutter 应用（dart-aot，混淆类名如 QEg/KEg）。主要三方组件：webview_flutter、url_launcher、image_picker、video_player、flutter_local_notifications、sqflite、银联 UPPay（libentryexpro.so 为银联 PBOC SD 卡读写原生库，非业务载荷）。业务后端 https://www.jinyujiaye.com/api（/app/v1/* 共 17 个接口：登录/注册/实名认证 OCR/电子合同/合同租赁/房屋报修/文件上传等）；隐私与协议页托管于 www.tydc.top（可访问），www.tydc.com/contractCertification.html 已域名停放。无加固壳（apkid 仅报告 r8 与 Resources Confusion 提示），Manifest 声明 REQUEST_INSTALL_PACKAGES 但包内无安装调用点。</td>
+<td>7fc50a9cf6f17f706c3951201ea74b731b1e8f45c9070a64cd47c94612721ca1</td>
+<td>包内未披露开发者主体（签名字段 CN/OU/O/L/ST/C 均为 Unknown）；业务品牌为北京金裕嘉业住房租赁有限公司（据协议与业务串推断）</td>
+<td>未在 Manifest/资源中解析出可读版本名（apksigner 未输出 versionName）；界面展示&quot;版本 2025-02-01&quot;为本地静态文本</td>
+<td>Flutter 应用：Dart 业务代码位于 libapp.so（AOT，无导出符号），classes.dex 全为 Flutter 插件/框架类，无业务层动态加载；libentryexpro.so 为银联 UPMediaEngine NFC/PBOC 读卡支付 SDK（177KB，含 UPPayWapActivity）。高危权限面：REQUEST_INSTALL_PACKAGES、NFC(HCE)、READ_PHONE_STATE、ACCESS_BACKGROUND_LOCATION 等（均有包内权限说明文案逐项披露）。核心网络端点：https://www.jinyujiaye.com/api（自有域，后端在线，接口路径与包内一致）；协议托管域 tydc.top（在线）；libapp.so 中另出现 tydc.com 与百度 docid=5004223371 两个无代码引用的字符串常量。未发现加固/壳。</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>未发现已确认的恶意变脸（应用变脸与审核规避）行为：包内 UI（UTF-16 字符串池还原）为登录/注册、实名认证、租赁合同、报修合同、房屋报修、我的等页面，与名称“金裕嘉业”及远端 https://www.jinyujiaye.com/api（实测可达，返回金裕嘉业管理系统）一致；未发现审核门控、环境/时间/账号条件切换入口、云端替换基础域名或动态加载/热更代码机制（无 DexClassLoader 调用点、无更新下载接口、无远程开关字段）；私有 so（libentryexpro.so）经符号确认属银联 PBOC 标准 SDK。次要观测：协议页域名 www.tydc.com/contractCertification.html 当前已域名停放不可用（仅影响合同认证说明页展示，非核心业务载体），百度商店跳转链接的关键词为“天宇佳人”（疑为同主体关联品牌），均不足以构成变脸命题。核查边界：未执行真机动态运行，远端服务器当前下发的运行时配置内容（如需登录后的 H5 页面）未实测。</p>
+<p>对 com.jinyu.kh（金裕嘉业，Flutter 应用）执行&quot;应用变脸与审核规避&quot;专项审计：未发现应用变脸或审核规避行为。已核验链路——(1) Manifest 无 activity-alias、无 audit/formal 双入口、无隐藏组件，启动入口为 Flutter 空壳 MainActivity；(2) classes.dex 4065 类全为 Flutter 插件/框架类，无审核门控字段（appIsOverReview/reviewVersion/auditVersion 等）、无 DexClassLoader 动态加载、无 APK 侧载/更新接口（apkUrl/downloadUrl/versionCode 等字段不存在，&quot;已是最新版本/最后更新&quot;为界面本地静态文本）；(3) libapp.so 全量中文串复核：真实 UI 串全部属住房租赁/物业主业（报修、租赁合同、实名 OCR、注销、权限说明等），约 123 处博/赌/贷/提现等敏感词命中经原始字节抽样全部证实为 ARM64 机器码/随机字节的解码误报，无任何异质业务字符串；(4) API 基址为自有域 https://www.jinyujiaye.com/api，后端在线且登录/合同/报修等接口路径与包内一致，无域名池切换机制；(5) 协议页 tydc.top（隐私政策/用户协议）在线且为金裕嘉业同品牌内容。覆盖边界：tydc.com 根域现为&quot;域名出售&quot;停放页（abovedomains.com），该域字符串与 /contractCertification.html 路径在包内均无代码引用；百度 docid=5004223371（&quot;天宇佳人&quot;）链接已失效（mobile/shouji 入口均跳 error）且在 libapp.so 中经 direct-addr 与对象池扫描均无代码引用，属遗留常量、用途未定；远端协议正文披露的&quot;权利交易服务&quot;（入住权/租赁权转卖）为远端披露文本，包内无对应功能入口，不构成包内变脸证据；menu-1..4.png、splash、ic_launcher 等图片资产因模型不支持多模态无法目验（无代码引用，疑 Flutter 模板遗留）。依 Skill 规则（远端停服/载体失效不作为风险登记），本次未登记任何风险。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1221,14 +1221,14 @@ body {
 <tbody>
 <tr>
 <td>应用变脸</td>
-<td>2</td>
+<td>5</td>
 </tr>
 </tbody>
 </table></div>
 <h3>推断缺口反馈</h3>
 <p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="zKuJf3VmKzEtF_XIDW2S-7WS">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.jinyu\\.kh\\-202612102003\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 金裕嘉业 | com\\.jinyu\\.kh | ab8b4444e825f41cb459b3a7c6773b40f5d5534ada1e382142ae5dc33f534d49 | 金裕嘉业（包名主体 com\\.jinyu\\.kh \\/ 工程路径 gfkj\\_client，构建者 leinaigui） | 1\\.0\\.10 \\(versionCode 2010\\) | Flutter 应用（dart\\-aot，混淆类名如 QEg\\/KEg）。主要三方组件：webview\\_flutter、url\\_launcher、image\\_picker、video\\_player、flutter\\_local\\_notifications、sqflite、银联 UPPay（libentryexpro\\.so 为银联 PBOC SD 卡读写原生库，非业务载荷）。业务后端 https\\:\\/\\/www\\.jinyujiaye\\.com\\/api（\\/app\\/v1\\/\\* 共 17 个接口：登录\\/注册\\/实名认证 OCR\\/电子合同\\/合同租赁\\/房屋报修\\/文件上传等）；隐私与协议页托管于 www\\.tydc\\.top（可访问），www\\.tydc\\.com\\/contractCertification\\.html 已域名停放。无加固壳（apkid 仅报告 r8 与 Resources Confusion 提示），Manifest 声明 REQUEST\\_INSTALL\\_PACKAGES 但包内无安装调用点。 |\n\n## 核心结论：无风险\n\n\u003e 未发现已确认的恶意变脸（应用变脸与审核规避）行为：包内 UI（UTF\\-16 字符串池还原）为登录\\/注册、实名认证、租赁合同、报修合同、房屋报修、我的等页面，与名称“金裕嘉业”及远端 https\\:\\/\\/www\\.jinyujiaye\\.com\\/api（实测可达，返回金裕嘉业管理系统）一致；未发现审核门控、环境\\/时间\\/账号条件切换入口、云端替换基础域名或动态加载\\/热更代码机制（无 DexClassLoader 调用点、无更新下载接口、无远程开关字段）；私有 so（libentryexpro\\.so）经符号确认属银联 PBOC 标准 SDK。次要观测：协议页域名 www\\.tydc\\.com\\/contractCertification\\.html 当前已域名停放不可用（仅影响合同认证说明页展示，非核心业务载体），百度商店跳转链接的关键词为“天宇佳人”（疑为同主体关联品牌），均不足以构成变脸命题。核查边界：未执行真机动态运行，远端服务器当前下发的运行时配置内容（如需登录后的 H5 页面）未实测。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 2 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="ItikWEaGLo9Kw4pi0njloIVi">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.jinyu\\.kh\\-202612110220\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 金裕嘉业 | com\\.jinyu\\.kh | 7fc50a9cf6f17f706c3951201ea74b731b1e8f45c9070a64cd47c94612721ca1 | 包内未披露开发者主体（签名字段 CN\\/OU\\/O\\/L\\/ST\\/C 均为 Unknown）；业务品牌为北京金裕嘉业住房租赁有限公司（据协议与业务串推断） | 未在 Manifest\\/资源中解析出可读版本名（apksigner 未输出 versionName）；界面展示\\\"版本 2025\\-02\\-01\\\"为本地静态文本 | Flutter 应用：Dart 业务代码位于 libapp\\.so（AOT，无导出符号），classes\\.dex 全为 Flutter 插件\\/框架类，无业务层动态加载；libentryexpro\\.so 为银联 UPMediaEngine NFC\\/PBOC 读卡支付 SDK（177KB，含 UPPayWapActivity）。高危权限面：REQUEST\\_INSTALL\\_PACKAGES、NFC\\(HCE\\)、READ\\_PHONE\\_STATE、ACCESS\\_BACKGROUND\\_LOCATION 等（均有包内权限说明文案逐项披露）。核心网络端点：https\\:\\/\\/www\\.jinyujiaye\\.com\\/api（自有域，后端在线，接口路径与包内一致）；协议托管域 tydc\\.top（在线）；libapp\\.so 中另出现 tydc\\.com 与百度 docid\\=5004223371 两个无代码引用的字符串常量。未发现加固\\/壳。 |\n\n## 核心结论：无风险\n\n\u003e 对 com\\.jinyu\\.kh（金裕嘉业，Flutter 应用）执行\\\"应用变脸与审核规避\\\"专项审计：未发现应用变脸或审核规避行为。已核验链路——\\(1\\) Manifest 无 activity\\-alias、无 audit\\/formal 双入口、无隐藏组件，启动入口为 Flutter 空壳 MainActivity；\\(2\\) classes\\.dex 4065 类全为 Flutter 插件\\/框架类，无审核门控字段（appIsOverReview\\/reviewVersion\\/auditVersion 等）、无 DexClassLoader 动态加载、无 APK 侧载\\/更新接口（apkUrl\\/downloadUrl\\/versionCode 等字段不存在，\\\"已是最新版本\\/最后更新\\\"为界面本地静态文本）；\\(3\\) libapp\\.so 全量中文串复核：真实 UI 串全部属住房租赁\\/物业主业（报修、租赁合同、实名 OCR、注销、权限说明等），约 123 处博\\/赌\\/贷\\/提现等敏感词命中经原始字节抽样全部证实为 ARM64 机器码\\/随机字节的解码误报，无任何异质业务字符串；\\(4\\) API 基址为自有域 https\\:\\/\\/www\\.jinyujiaye\\.com\\/api，后端在线且登录\\/合同\\/报修等接口路径与包内一致，无域名池切换机制；\\(5\\) 协议页 tydc\\.top（隐私政策\\/用户协议）在线且为金裕嘉业同品牌内容。覆盖边界：tydc\\.com 根域现为\\\"域名出售\\\"停放页（abovedomains\\.com），该域字符串与 \\/contractCertification\\.html 路径在包内均无代码引用；百度 docid\\=5004223371（\\\"天宇佳人\\\"）链接已失效（mobile\\/shouji 入口均跳 error）且在 libapp\\.so 中经 direct\\-addr 与对象池扫描均无代码引用，属遗留常量、用途未定；远端协议正文披露的\\\"权利交易服务\\\"（入住权\\/租赁权转卖）为远端披露文本，包内无对应功能入口，不构成包内变脸证据；menu\\-1\\.\\.4\\.png、splash、ic\\_launcher 等图片资产因模型不支持多模态无法目验（无代码引用，疑 Flutter 模板遗留）。依 Skill 规则（远端停服\\/载体失效不作为风险登记），本次未登记任何风险。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 5 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2244,7 +2244,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="zKuJf3VmKzEtF_XIDW2S-7WS">/* eslint-disable */
+<script nonce="ItikWEaGLo9Kw4pi0njloIVi">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2290,6 +2290,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T12:03:42.678826+00:00","title":"安全审计报告-com.jinyu.kh-202612102003","scope":"project","apps":{"#1":{"alias":"#1","app_id":"857ea28f-b449-4f37-9dd4-6f31df0a4fd2","artifact_fingerprint":"sha256:ab8b4444e825f41cb459b3a7c6773b40f5d5534ada1e382142ae5dc33f534d49","path":"C:\\my_dataset\\应用变脸\\C113905405_com.jinyu.kh.apk","name":"C113905405_com.jinyu.kh.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"afd5f10e-683d-40a8-aa3b-0253c074bf82","skills":[{"name":"应用变脸","count":2}]},"knowledge_gaps":[],"application_info":[{"app_name":"金裕嘉业","package_name":"com.jinyu.kh","sha256":"ab8b4444e825f41cb459b3a7c6773b40f5d5534ada1e382142ae5dc33f534d49","developer":"金裕嘉业（包名主体 com.jinyu.kh / 工程路径 gfkj_client，构建者 leinaigui）","version":"1.0.10 (versionCode 2010)","notes":"Flutter 应用（dart-aot，混淆类名如 QEg/KEg）。主要三方组件：webview_flutter、url_launcher、image_picker、video_player、flutter_local_notifications、sqflite、银联 UPPay（libentryexpro.so 为银联 PBOC SD 卡读写原生库，非业务载荷）。业务后端 https://www.jinyujiaye.com/api（/app/v1/* 共 17 个接口：登录/注册/实名认证 OCR/电子合同/合同租赁/房屋报修/文件上传等）；隐私与协议页托管于 www.tydc.top（可访问），www.tydc.com/contractCertification.html 已域名停放。无加固壳（apkid 仅报告 r8 与 Resources Confusion 提示），Manifest 声明 REQUEST_INSTALL_PACKAGES 但包内无安装调用点。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T18:20:18.361411+00:00","title":"安全审计报告-com.jinyu.kh-202612110220","scope":"project","apps":{"#1":{"alias":"#1","app_id":"03699777-d684-4e9a-aa58-7aa35ac05ced","artifact_fingerprint":"sha256:ab8b4444e825f41cb459b3a7c6773b40f5d5534ada1e382142ae5dc33f534d49","path":"C:\\my_dataset\\应用变脸\\C113905405_com.jinyu.kh.apk","name":"C113905405_com.jinyu.kh.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"a786e507-b9cb-4af7-9492-750597691800","skills":[{"name":"应用变脸","count":5}]},"knowledge_gaps":[],"application_info":[{"app_name":"金裕嘉业","package_name":"com.jinyu.kh","sha256":"7fc50a9cf6f17f706c3951201ea74b731b1e8f45c9070a64cd47c94612721ca1","developer":"包内未披露开发者主体（签名字段 CN/OU/O/L/ST/C 均为 Unknown）；业务品牌为北京金裕嘉业住房租赁有限公司（据协议与业务串推断）","version":"未在 Manifest/资源中解析出可读版本名（apksigner 未输出 versionName）；界面展示\"版本 2025-02-01\"为本地静态文本","notes":"Flutter 应用：Dart 业务代码位于 libapp.so（AOT，无导出符号），classes.dex 全为 Flutter 插件/框架类，无业务层动态加载；libentryexpro.so 为银联 UPMediaEngine NFC/PBOC 读卡支付 SDK（177KB，含 UPPayWapActivity）。高危权限面：REQUEST_INSTALL_PACKAGES、NFC(HCE)、READ_PHONE_STATE、ACCESS_BACKGROUND_LOCATION 等（均有包内权限说明文案逐项披露）。核心网络端点：https://www.jinyujiaye.com/api（自有域，后端在线，接口路径与包内一致）；协议托管域 tydc.top（在线）；libapp.so 中另出现 tydc.com 与百度 docid=5004223371 两个无代码引用的字符串常量。未发现加固/壳。"}],"risk_payloads":[]}</script>
 </body>
 </html>

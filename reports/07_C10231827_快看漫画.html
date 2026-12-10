@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-9wvXiw4Lk15dcL2zWrppko4C&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-Fg50cOdihSbJ7pNJaUGeTzhu&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.kuaikan.comic-202612101946</title>
+<title>安全审计报告-com.kuaikan.comic-202612110238</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.kuaikan.comic-202612101946</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.kuaikan.comic-202612110238</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1191,14 +1191,14 @@ body {
 <td>com.kuaikan.comic</td>
 <td>7139d6e36f398f41d66e1aaed69a9995e82ab5dce573cbeb7982bb3a6b1af818</td>
 <td>快看世界（北京）科技有限公司</td>
-<td>未知（Manifest 未展示 versionName）</td>
-<td>Android 原生应用，29 个主 DEX；集成三方 SDK 较多（字节穿山甲/pangle、极光推送、友盟、个推、Sentry、快手 kwad、华为 HMS 等）；native 库以知名组件为主（Fresco、MMKV、KOOM、cocos 等）。网络端点主要为快看自有业务域（kuaikan 系接口）。发现应用自身云控配置 AuditConfig（auditSwitch/compilationSwitch）与灰度配置 greyConfig 下发链路。</td>
+<td>未在本次分析中显式提取版本号（Manifest minSdk 23 / targetSdk 36）</td>
+<td>Android 原生应用，29 个主 DEX，集成字节 Pangle/穿山甲广告 SDK、极光推送、Tinker 热修（走自有 android-patch.kuaikanmanhua.com + com.noah.api）、MMKV、Sentry 等。业务域名全部为 kkmh.com / kuaikanmanhua.com 官方域；存在审核开关（BizConfigResponse.audit_config.audit_switch，默认 true）仅用于送审期收敛广告管线与商城入口，未见异质业务切换、加密域名池、伪装别名或远程代码替换。</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对应用变脸/审核规避专项审计：应用自身代码存在服务器下发的审核开关 AuditConfig（auditSwitch、compilationSwitch，BizConfigResponse.isAudit() 无配置时默认 true），经启动链 getBizConfig() 拉取并在 ab.a$a.onSuccessful() 写入本地并广播 ComicVideoShowEvent；但全部 29 个 DEX 中未发现被该开关切换的互斥业务模块、隐藏入口、替换域名、绕过应用市场的异源安装包下载或整包热替换逻辑（hotfix/switchUrl/reviewMode 命中均属三方 SDK 常规链路），未发现可判定的目标业务形态，故不构成已确认的变脸风险；ComicVideoShowEvent 无静态订阅者、混淆类 ab.b 本地标志下游消费点及云控服务端实际下发内容无法完全静态核实，记为证据缺口。</p>
+<p>针对 com.kuaikan.comic（快看漫画）的应用变脸/审核规避专项审计未发现已确认风险。审核开关链路（KKComicInit.g → ConfigUtils → getBizConfig → ok.b.o 写 KEY_IS_AUDIT）的全体消费方均为送审期收敛行为：跳过开屏广告、首页悬浮广告、下拉广告头、活动推送浮窗与小图标入口，隐藏&quot;快看商城&quot; tab 与&quot;我的&quot;页商城宫格项（dg0.a.k 另含渠道 kuaikan2997 判断，ADULT_FALLBACK_TYPES=[12,3,4,8,14,10,2,15,13,5,17] 仅过滤 type 2 商城）；MainTabKuaikanMixFragment.V6（经 jadx fallback 模式还原）在审核态直接跳过服务端下发的动态 H5/动态社区/信息流 mix tab 追加，同样为收敛而非加载异质业务。 GreyConfig 为哀悼类灰度显示，HomeNavigation 换肤与 Tinker 热修均走自有官方域（android-patch.kuaikanmanhua.com），域名面全部为 kkmh.com/kuaikanmanhua.com，无加密候选域名池、无伪装 activity-alias、无远程插件 DEX 业务切换。卡片/祈祷卡抽奖、签到、KK补给站、task-center/integral_wall 等 H5 活动均挂载于官方 h5.kuaikanmanhua.com。 核验边界：getBizConfig 线上 audit_switch 当前值未做动态探测（静态证据已足以判定链路性质）；key_show_free_tab 为服务端下发配置、包内仅写无读（遗留存储）；ComicVideoShowEvent 由 ab.a$a.onSuccessful 在 isCompilation()==false 时 post，包内未定位到 @Subscribe 订阅方，相关追更提醒/推荐类消费（ok.b.i）均为正常漫画业务开关，未见变脸迹象。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1228,7 +1228,7 @@ body {
 <h3>推断缺口反馈</h3>
 <p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="9wvXiw4Lk15dcL2zWrppko4C">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.kuaikan\\.comic\\-202612101946\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 快看漫画 | com\\.kuaikan\\.comic | 7139d6e36f398f41d66e1aaed69a9995e82ab5dce573cbeb7982bb3a6b1af818 | 快看世界（北京）科技有限公司 | 未知（Manifest 未展示 versionName） | Android 原生应用，29 个主 DEX；集成三方 SDK 较多（字节穿山甲\\/pangle、极光推送、友盟、个推、Sentry、快手 kwad、华为 HMS 等）；native 库以知名组件为主（Fresco、MMKV、KOOM、cocos 等）。网络端点主要为快看自有业务域（kuaikan 系接口）。发现应用自身云控配置 AuditConfig（auditSwitch\\/compilationSwitch）与灰度配置 greyConfig 下发链路。 |\n\n## 核心结论：无风险\n\n\u003e 针对应用变脸\\/审核规避专项审计：应用自身代码存在服务器下发的审核开关 AuditConfig（auditSwitch、compilationSwitch，BizConfigResponse\\.isAudit\\(\\) 无配置时默认 true），经启动链 getBizConfig\\(\\) 拉取并在 ab\\.a\\$a\\.onSuccessful\\(\\) 写入本地并广播 ComicVideoShowEvent；但全部 29 个 DEX 中未发现被该开关切换的互斥业务模块、隐藏入口、替换域名、绕过应用市场的异源安装包下载或整包热替换逻辑（hotfix\\/switchUrl\\/reviewMode 命中均属三方 SDK 常规链路），未发现可判定的目标业务形态，故不构成已确认的变脸风险；ComicVideoShowEvent 无静态订阅者、混淆类 ab\\.b 本地标志下游消费点及云控服务端实际下发内容无法完全静态核实，记为证据缺口。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="Fg50cOdihSbJ7pNJaUGeTzhu">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.kuaikan\\.comic\\-202612110238\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 快看漫画 | com\\.kuaikan\\.comic | 7139d6e36f398f41d66e1aaed69a9995e82ab5dce573cbeb7982bb3a6b1af818 | 快看世界（北京）科技有限公司 | 未在本次分析中显式提取版本号（Manifest minSdk 23 \\/ targetSdk 36） | Android 原生应用，29 个主 DEX，集成字节 Pangle\\/穿山甲广告 SDK、极光推送、Tinker 热修（走自有 android\\-patch\\.kuaikanmanhua\\.com \\+ com\\.noah\\.api）、MMKV、Sentry 等。业务域名全部为 kkmh\\.com \\/ kuaikanmanhua\\.com 官方域；存在审核开关（BizConfigResponse\\.audit\\_config\\.audit\\_switch，默认 true）仅用于送审期收敛广告管线与商城入口，未见异质业务切换、加密域名池、伪装别名或远程代码替换。 |\n\n## 核心结论：无风险\n\n\u003e 针对 com\\.kuaikan\\.comic（快看漫画）的应用变脸\\/审核规避专项审计未发现已确认风险。审核开关链路（KKComicInit\\.g → ConfigUtils → getBizConfig → ok\\.b\\.o 写 KEY\\_IS\\_AUDIT）的全体消费方均为送审期收敛行为：跳过开屏广告、首页悬浮广告、下拉广告头、活动推送浮窗与小图标入口，隐藏\\\"快看商城\\\" tab 与\\\"我的\\\"页商城宫格项（dg0\\.a\\.k 另含渠道 kuaikan2997 判断，ADULT\\_FALLBACK\\_TYPES\\=\\[12\\,3\\,4\\,8\\,14\\,10\\,2\\,15\\,13\\,5\\,17\\] 仅过滤 type 2 商城）；MainTabKuaikanMixFragment\\.V6（经 jadx fallback 模式还原）在审核态直接跳过服务端下发的动态 H5\\/动态社区\\/信息流 mix tab 追加，同样为收敛而非加载异质业务。 GreyConfig 为哀悼类灰度显示，HomeNavigation 换肤与 Tinker 热修均走自有官方域（android\\-patch\\.kuaikanmanhua\\.com），域名面全部为 kkmh\\.com\\/kuaikanmanhua\\.com，无加密候选域名池、无伪装 activity\\-alias、无远程插件 DEX 业务切换。卡片\\/祈祷卡抽奖、签到、KK补给站、task\\-center\\/integral\\_wall 等 H5 活动均挂载于官方 h5\\.kuaikanmanhua\\.com。 核验边界：getBizConfig 线上 audit\\_switch 当前值未做动态探测（静态证据已足以判定链路性质）；key\\_show\\_free\\_tab 为服务端下发配置、包内仅写无读（遗留存储）；ComicVideoShowEvent 由 ab\\.a\\$a\\.onSuccessful 在 isCompilation\\(\\)\\=\\=false 时 post，包内未定位到 \\@Subscribe 订阅方，相关追更提醒\\/推荐类消费（ok\\.b\\.i）均为正常漫画业务开关，未见变脸迹象。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2244,7 +2244,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="9wvXiw4Lk15dcL2zWrppko4C">/* eslint-disable */
+<script nonce="Fg50cOdihSbJ7pNJaUGeTzhu">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2290,6 +2290,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T11:46:49.297676+00:00","title":"安全审计报告-com.kuaikan.comic-202612101946","scope":"project","apps":{"#1":{"alias":"#1","app_id":"22cc387d-4558-4200-b2e0-c4d527a78de9","artifact_fingerprint":"sha256:7139d6e36f398f41d66e1aaed69a9995e82ab5dce573cbeb7982bb3a6b1af818","path":"C:\\my_dataset\\应用变脸\\C10231827_com.kuaikan.comic.apk","name":"C10231827_com.kuaikan.comic.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"f74fba84-efa6-408a-aab2-703518848ea3","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[],"application_info":[{"app_name":"快看漫画","package_name":"com.kuaikan.comic","sha256":"7139d6e36f398f41d66e1aaed69a9995e82ab5dce573cbeb7982bb3a6b1af818","developer":"快看世界（北京）科技有限公司","version":"未知（Manifest 未展示 versionName）","notes":"Android 原生应用，29 个主 DEX；集成三方 SDK 较多（字节穿山甲/pangle、极光推送、友盟、个推、Sentry、快手 kwad、华为 HMS 等）；native 库以知名组件为主（Fresco、MMKV、KOOM、cocos 等）。网络端点主要为快看自有业务域（kuaikan 系接口）。发现应用自身云控配置 AuditConfig（auditSwitch/compilationSwitch）与灰度配置 greyConfig 下发链路。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T18:38:26.285704+00:00","title":"安全审计报告-com.kuaikan.comic-202612110238","scope":"project","apps":{"#1":{"alias":"#1","app_id":"14f09af8-0f13-4472-8bd8-e5b36109935c","artifact_fingerprint":"sha256:7139d6e36f398f41d66e1aaed69a9995e82ab5dce573cbeb7982bb3a6b1af818","path":"C:\\my_dataset\\应用变脸\\C10231827_com.kuaikan.comic.apk","name":"C10231827_com.kuaikan.comic.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"b225f12c-ab15-4793-98ac-60e52a18e318","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[],"application_info":[{"app_name":"快看漫画","package_name":"com.kuaikan.comic","sha256":"7139d6e36f398f41d66e1aaed69a9995e82ab5dce573cbeb7982bb3a6b1af818","developer":"快看世界（北京）科技有限公司","version":"未在本次分析中显式提取版本号（Manifest minSdk 23 / targetSdk 36）","notes":"Android 原生应用，29 个主 DEX，集成字节 Pangle/穿山甲广告 SDK、极光推送、Tinker 热修（走自有 android-patch.kuaikanmanhua.com + com.noah.api）、MMKV、Sentry 等。业务域名全部为 kkmh.com / kuaikanmanhua.com 官方域；存在审核开关（BizConfigResponse.audit_config.audit_switch，默认 true）仅用于送审期收敛广告管线与商城入口，未见异质业务切换、加密域名池、伪装别名或远程代码替换。"}],"risk_payloads":[]}</script>
 </body>
 </html>

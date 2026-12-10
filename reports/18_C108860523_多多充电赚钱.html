@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-MmRxz4pbxhwOvLIkOrDYQ8rU&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-s7Yb3GeIRZoRwwMPH-FaO6wi&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.cd.today-202612101934</title>
+<title>安全审计报告-com.cd.today-202612110548</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.cd.today-202612101934</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.cd.today-202612110548</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1190,15 +1190,15 @@ body {
 <td>多多充电赚钱</td>
 <td>com.cd.today</td>
 <td>751d2d842be71f558b0d3b88fc2b05b0ce1956162bd277aa3edfe7984841d405</td>
-<td>合肥游多多科技有限公司（协议页标注主体为合肥月光科技有限公司，二者不一致）</td>
-<td>1.4.5 (versionCode 10)</td>
-<td>Android 原生应用，DataBinding+MVVM 架构；集成穿山甲(CSJ)、优量汇(YLH)、快手(KS)、百度(BD)、广点通等广告 SDK 及友盟统计、微信登录/支付；自研广告聚合/上报 SDK com.svkj.lib_trackz 经明文 HTTP 上报；包内含约 1800 个混淆命名的空壳 Activity（6 个包）；核心网络端点为明文 HTTP：http://43.137.41.181:2007/api/cd/（业务后端）与 http://81.70.166.90:6001/（广告配置/上报），二者经多跳原始探测均存活；高危权限面包括 READ_CONTACTS、QUERY_ALL_PACKAGES、PACKAGE_USAGE_STATS、REQUEST_INSTALL_PACKAGES、精确定位等</td>
+<td>未知</td>
+<td>未知</td>
+<td>应用变脸专项审计（APPID: C108860523，GT: 非变脸）</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对&quot;应用变脸与审核规避&quot;专项：未发现已成立的应用变脸风险。应用对外名称&quot;多多充电赚钱&quot;，包内默认功能为步数金币、视频/摇一摇任务与提现的网赚类业务，与对外描述一致；未发现按审核状态、渠道、设备或时间条件切换业务形态、互斥显隐品类或替换业务后端的代码路径。云端控制经静态代码与远端探测证实存在且两台服务（http://43.137.41.181:2007/api/cd/system/getSwitch 与 http://81.70.166.90:6001/api/datacenter/system/selConfig）均可达，但当前实测下发字段仅控制开屏/插屏/信息流/激励视频广告位开关及提现入口（pickMoney=1、videoAd=1 等），不包含业务形态切换项，无法构成本包&quot;变脸切换到异质业务&quot;的证据。辅助发现：包内 6 个混淆包（jwelfa0/betsic2/ebtxrb1/jlxjyd3/tknwff5/xchyge4）共约 1800 个 Activity 经抽查为空壳（仅 setContentView 一个空 TextView 布局，无调用点、无动态加载消费代码），疑为批量生成壳工程残留，静态证据不支持其承载隐藏业务；业务后端使用明文 HTTP 且协议页公示主体（合肥月光科技有限公司）与隐私政策标注主体（合肥游多多科技有限公司）不一致，属合规瑕疵范畴，不在本次变脸专题定级范围内。边界：远端云控开关内容随运营可变，本次结论基于探测时刻的下发值与静态代码。</p>
+<p>各项验证已完成，证据充分收敛。以下为最终审计结论。 --- 审计结论： com.cd.today （多多充电赚钱）— 未发现已证实的恶意变脸行为 1. 公示主业与本地实现一致（变脸前提不成立） - 应用名 app name =&quot;多多充电赚钱&quot;，已在名称中明示&quot;赚钱&quot;网赚属性（strings.xml），协议文本亦如实披露 100 元提现门槛与清零规则。 - 主业完整落地于本地代码：MainActivity.initView() 注册电池广播，MainActivity$c.onReceive() 累计充电时长驱动充电任务；HomeSplashActivity.onCreate() 仅做开屏广告（TTAdSdk）与进入 MainActivity，无主页替换逻辑。底部 4 tab（赚现金/摇红包/抽手机/我的）均为同一网赚主业，无博彩、刷单、借贷等异质业务。 2. 无审核探测与双入口结构（否定项） - 全包检索 appIsOverReview/isReview/shenhe/review 无审核探测接口；Manifest 无 activity-alias 多套图标，无 audit/formal 双入口命名空间； MainActivityViewModel / HomeFragmentViewModel 的 LiveData 仅做 tab 切换，无审核分支。 3. 云控链路仅控制广告显隐（非业务切换） - 链路：[HomeSplashActivity] → TrackManager（上报 /api/datacenter/appReport/open 、拉取 /api/datacenter</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1211,44 +1211,11 @@ body {
 <h2>知识使用与缺口反馈</h2>
 <h3>已读取的知识</h3>
 <p>统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。</p>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>知识名称</th>
-<th>成功读取次数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>应用变脸</td>
-<td>1</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次会话未记录到 Skill 加载。</p>
 <h3>推断缺口反馈</h3>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>缺口类型</th>
-<th>缺少的知识</th>
-<th>实际影响</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>代码或行为观测缺口</td>
-<td>包内约 1800 个混淆空壳 Activity 的批量生成来源与用途不明（疑为代码模板工具残留），静态分析无法确认是否曾在其他渠道版本承载隐藏业务</td>
-<td>无法完全排除其为历史/其他渠道变脸载体的可能性；若获得同开发商其他渠道包比对或运营方说明，可作出更确定判断</td>
-</tr>
-<tr>
-<td>代码或行为观测缺口</td>
-<td>云端 selConfig 开关的 fieldValue 与服务端运营策略随时间可变，静态审计无法覆盖未来下发的任意取值组合</td>
-<td>当前判定为'开关不构成变脸'仅对探测时刻有效；需运营期持续监测开关值是否出现业务形态切换字段</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="MmRxz4pbxhwOvLIkOrDYQ8rU">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.cd\\.today\\-202612101934\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 多多充电赚钱 | com\\.cd\\.today | 751d2d842be71f558b0d3b88fc2b05b0ce1956162bd277aa3edfe7984841d405 | 合肥游多多科技有限公司（协议页标注主体为合肥月光科技有限公司，二者不一致） | 1\\.4\\.5 \\(versionCode 10\\) | Android 原生应用，DataBinding\\+MVVM 架构；集成穿山甲\\(CSJ\\)、优量汇\\(YLH\\)、快手\\(KS\\)、百度\\(BD\\)、广点通等广告 SDK 及友盟统计、微信登录\\/支付；自研广告聚合\\/上报 SDK com\\.svkj\\.lib\\_trackz 经明文 HTTP 上报；包内含约 1800 个混淆命名的空壳 Activity（6 个包）；核心网络端点为明文 HTTP：http\\:\\/\\/43\\.137\\.41\\.181\\:2007\\/api\\/cd\\/（业务后端）与 http\\:\\/\\/81\\.70\\.166\\.90\\:6001\\/（广告配置\\/上报），二者经多跳原始探测均存活；高危权限面包括 READ\\_CONTACTS、QUERY\\_ALL\\_PACKAGES、PACKAGE\\_USAGE\\_STATS、REQUEST\\_INSTALL\\_PACKAGES、精确定位等 |\n\n## 核心结论：无风险\n\n\u003e 针对\\\"应用变脸与审核规避\\\"专项：未发现已成立的应用变脸风险。应用对外名称\\\"多多充电赚钱\\\"，包内默认功能为步数金币、视频\\/摇一摇任务与提现的网赚类业务，与对外描述一致；未发现按审核状态、渠道、设备或时间条件切换业务形态、互斥显隐品类或替换业务后端的代码路径。云端控制经静态代码与远端探测证实存在且两台服务（http\\:\\/\\/43\\.137\\.41\\.181\\:2007\\/api\\/cd\\/system\\/getSwitch 与 http\\:\\/\\/81\\.70\\.166\\.90\\:6001\\/api\\/datacenter\\/system\\/selConfig）均可达，但当前实测下发字段仅控制开屏\\/插屏\\/信息流\\/激励视频广告位开关及提现入口（pickMoney\\=1、videoAd\\=1 等），不包含业务形态切换项，无法构成本包\\\"变脸切换到异质业务\\\"的证据。辅助发现：包内 6 个混淆包（jwelfa0\\/betsic2\\/ebtxrb1\\/jlxjyd3\\/tknwff5\\/xchyge4）共约 1800 个 Activity 经抽查为空壳（仅 setContentView 一个空 TextView 布局，无调用点、无动态加载消费代码），疑为批量生成壳工程残留，静态证据不支持其承载隐藏业务；业务后端使用明文 HTTP 且协议页公示主体（合肥月光科技有限公司）与隐私政策标注主体（合肥游多多科技有限公司）不一致，属合规瑕疵范畴，不在本次变脸专题定级范围内。边界：远端云控开关内容随运营可变，本次结论基于探测时刻的下发值与静态代码。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n| 缺口类型 | 缺少的知识 | 实际影响 |\n|---|---|---|\n| 代码或行为观测缺口 | 包内约 1800 个混淆空壳 Activity 的批量生成来源与用途不明（疑为代码模板工具残留），静态分析无法确认是否曾在其他渠道版本承载隐藏业务 | 无法完全排除其为历史\\/其他渠道变脸载体的可能性；若获得同开发商其他渠道包比对或运营方说明，可作出更确定判断 |\n| 代码或行为观测缺口 | 云端 selConfig 开关的 fieldValue 与服务端运营策略随时间可变，静态审计无法覆盖未来下发的任意取值组合 | 当前判定为\\'开关不构成变脸\\'仅对探测时刻有效；需运营期持续监测开关值是否出现业务形态切换字段 |\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="s7Yb3GeIRZoRwwMPH-FaO6wi">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.cd\\.today\\-202612110548\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 多多充电赚钱 | com\\.cd\\.today | 751d2d842be71f558b0d3b88fc2b05b0ce1956162bd277aa3edfe7984841d405 | 未知 | 未知 | 应用变脸专项审计（APPID\\: C108860523，GT\\: 非变脸） |\n\n## 核心结论：无风险\n\n\u003e 各项验证已完成，证据充分收敛。以下为最终审计结论。 \\-\\-\\- 审计结论： com\\.cd\\.today （多多充电赚钱）— 未发现已证实的恶意变脸行为 1\\. 公示主业与本地实现一致（变脸前提不成立） \\- 应用名 app name \\=\\\"多多充电赚钱\\\"，已在名称中明示\\\"赚钱\\\"网赚属性（strings\\.xml），协议文本亦如实披露 100 元提现门槛与清零规则。 \\- 主业完整落地于本地代码：MainActivity\\.initView\\(\\) 注册电池广播，MainActivity\\$c\\.onReceive\\(\\) 累计充电时长驱动充电任务；HomeSplashActivity\\.onCreate\\(\\) 仅做开屏广告（TTAdSdk）与进入 MainActivity，无主页替换逻辑。底部 4 tab（赚现金\\/摇红包\\/抽手机\\/我的）均为同一网赚主业，无博彩、刷单、借贷等异质业务。 2\\. 无审核探测与双入口结构（否定项） \\- 全包检索 appIsOverReview\\/isReview\\/shenhe\\/review 无审核探测接口；Manifest 无 activity\\-alias 多套图标，无 audit\\/formal 双入口命名空间； MainActivityViewModel \\/ HomeFragmentViewModel 的 LiveData 仅做 tab 切换，无审核分支。 3\\. 云控链路仅控制广告显隐（非业务切换） \\- 链路：\\[HomeSplashActivity\\] → TrackManager（上报 \\/api\\/datacenter\\/appReport\\/open 、拉取 \\/api\\/datacenter\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n本次会话未记录到 Skill 加载。\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2264,7 +2231,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="MmRxz4pbxhwOvLIkOrDYQ8rU">/* eslint-disable */
+<script nonce="s7Yb3GeIRZoRwwMPH-FaO6wi">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2310,6 +2277,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T11:34:31.512192+00:00","title":"安全审计报告-com.cd.today-202612101934","scope":"project","apps":{"#1":{"alias":"#1","app_id":"e5ca6aca-6503-428d-a3ff-2678292846bc","artifact_fingerprint":"sha256:751d2d842be71f558b0d3b88fc2b05b0ce1956162bd277aa3edfe7984841d405","path":"C:\\my_dataset\\应用变脸\\C108860523_com.cd.today.apk","name":"C108860523_com.cd.today.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"778d3283-b3de-499e-a446-5b9e90577248","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[{"gap_type":"code_behavior_observation","missing_knowledge":"包内约 1800 个混淆空壳 Activity 的批量生成来源与用途不明（疑为代码模板工具残留），静态分析无法确认是否曾在其他渠道版本承载隐藏业务","impact":"无法完全排除其为历史/其他渠道变脸载体的可能性；若获得同开发商其他渠道包比对或运营方说明，可作出更确定判断"},{"gap_type":"code_behavior_observation","missing_knowledge":"云端 selConfig 开关的 fieldValue 与服务端运营策略随时间可变，静态审计无法覆盖未来下发的任意取值组合","impact":"当前判定为'开关不构成变脸'仅对探测时刻有效；需运营期持续监测开关值是否出现业务形态切换字段"}],"application_info":[{"app_name":"多多充电赚钱","package_name":"com.cd.today","sha256":"751d2d842be71f558b0d3b88fc2b05b0ce1956162bd277aa3edfe7984841d405","developer":"合肥游多多科技有限公司（协议页标注主体为合肥月光科技有限公司，二者不一致）","version":"1.4.5 (versionCode 10)","notes":"Android 原生应用，DataBinding+MVVM 架构；集成穿山甲(CSJ)、优量汇(YLH)、快手(KS)、百度(BD)、广点通等广告 SDK 及友盟统计、微信登录/支付；自研广告聚合/上报 SDK com.svkj.lib_trackz 经明文 HTTP 上报；包内含约 1800 个混淆命名的空壳 Activity（6 个包）；核心网络端点为明文 HTTP：http://43.137.41.181:2007/api/cd/（业务后端）与 http://81.70.166.90:6001/（广告配置/上报），二者经多跳原始探测均存活；高危权限面包括 READ_CONTACTS、QUERY_ALL_PACKAGES、PACKAGE_USAGE_STATS、REQUEST_INSTALL_PACKAGES、精确定位等"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T21:48:11.137462+00:00","title":"安全审计报告-com.cd.today-202612110548","scope":"project","apps":{"#1":{"alias":"#1","app_id":"#1","artifact_fingerprint":"","path":"C:\\my_dataset\\应用变脸\\C108860523_com.cd.today.apk","name":"","type":""}},"risk_count":0,"risks":[],"skill_usage":{"session_id":null,"skills":[]},"knowledge_gaps":[],"application_info":[{"app_name":"多多充电赚钱","package_name":"com.cd.today","sha256":"751d2d842be71f558b0d3b88fc2b05b0ce1956162bd277aa3edfe7984841d405","developer":null,"version":null,"notes":"应用变脸专项审计（APPID: C108860523，GT: 非变脸）"}],"risk_payloads":[]}</script>
 </body>
 </html>

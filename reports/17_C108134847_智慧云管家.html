@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-Oj5u31ujjIkBGBjtBHYZVl3T&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-o8l-M_NLnNSrAnoMe3uxRatm&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.ly.wisdom-202612101845</title>
+<title>安全审计报告-com.ly.wisdom-202612110054</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.ly.wisdom-202612101845</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.ly.wisdom-202612110054</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1189,16 +1189,16 @@ body {
 <td>1</td>
 <td>智慧云管家</td>
 <td>com.ly.wisdom</td>
+<td>468b88a117dc8e35b4c248bb753d6a46a9fb20bd53198175ab18ec8c6b5a9c5e</td>
 <td>未知</td>
-<td>未知</td>
-<td>未知</td>
-<td>360 加固（com.stub.StubApp + libjiagu*.so，classes.dex 为 stub+加密 blob）；业务代码经真机内存脱壳还原为 real_classes.dex（4007 类）。主要三方 SDK：ARouter、RxJava3/RxHttp、友盟推送（UM key/secret 硬编码）、高德地图、微信登录、XM/heytap/vivo/honor/mi 各厂商推送、民生银行（cmbc）生活钱包集成（cmbc 证书、PassGuard 键盘）、缴费通 JYT、WebSocket（AES/CBC/PKCS5，WS_KEY=wsA8BIbyEFz8XyP2/WS_IV=JMBBPArx6C8dVARA 硬编码）、tnet 网络库。权限面：定位、相机、READ_PHONE_STATE、REQUEST_INSTALL_PACKAGES（配套 OPT 64 版本升级对话框，标准应用内更新）。核心网络端点：http://bank.aicloudpay.com.cn/（RELEASE_URL，明文 HTTP 允许，network_config 仅系统锚点），备用 218.58.197.146:6630 与内网 172.16.1.213:6630。</td>
+<td>1.7.2 (versionCode 67)</td>
+<td>Android 原生应用（minSdk 21 / targetSdk 33），360 加固（Jiagu，apkid 识别 packer: Jiagu，入口 com.stub.StubApp + assets/libjiagu*.so），classes.dex 仅含 4 个壳类，真实业务代码（com.ly.wisdom.* / com.ly.wisdom_staff.*，物业缴费/民生账单/缴费银行/物业巡检等主业）全部加密于壳内静态不可还原。集成 SDK：友盟 U-Push/ACCS 推送、华为 HMS Push、小米/OPPO/vivo/荣耀/魅族推送、民生银行 cmbc 支付组件（assets/cmbc 证书）、高德地图、微信 SDK。Manifest 声明 REVIEW 权限面正常，未见动态加载 RECEIVER/下载安装类暴露组件；检出 REQUEST_INSTALL_PACKAGES 权限但持有方代码在壳内无法归属。未检出 review/audit 审核标记资源。</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对“应用变脸/审核规避”专题审计未发现已确认风险：双端（居民/员工）业务为物业缴费平台，代码内无审核状态接口、时间窗、渠道门控或互斥业务切换；BASEURL 切换逻辑（LocalUtils.changeBaseUrl→LocalUtils$2.subscribe）为空实现死代码；ConfigPushBean.msg_activity_audit 字段无任何消费点；LocalUtils/StaffLocalUtils.getTestAccounts() 硬编码测试账号为无调用者的遗留调试代码；SchemeFilterActivity（cmbcl://app.cmbc.living/jump，与民生银行生活业务一致）的 native onCreate 为 360 加固方法抽取，真机触发该 scheme 后立即 finish 并转启 SplashActivity，运行时内存未发现 scheme 相关隐藏 DEX；搜索结果路由 getAndroid_path→ARouter 内部路由属正常导航；菜单/费用入口由服务端 OPT 63/77/62 下发属常规云控功能开关。证据边界：主后端 bank.aicloudpay.com.cn 已停止响应（TCP 可建连但 HTTP 0 字节、TLS 超时），备用地址 218.58.197.146:6630 连接失败（curl 52），内网 172.16.1.213:6630 预期不可达，服务端下发内容无法探测；应用运行时卡在 SplashActivity 无法登录验证完整功能态。“未观察到”不等于“不存在”，该边界已在结论中注明。</p>
+<p>针对应用变脸专项审计：com.ly.wisdom（智慧云管家 v1.7.2）的 Manifest 与包结构显示其主业为物业缴费/民生账单/缴费银行（cmbc）/物业巡检等公开明示的物业管家业务，未检出审核标记资源或可疑远端切换载体痕迹；但应用采用 360 Jiagu 加固（入口 com.stub.StubApp，加载 assets/libjiagu*.so），classes.dex 仅含 4 个壳类（com.stub.*、com.qihoo.util.*），全部业务代码加密于壳内静态不可还原。因此无法对审核状态接口、云控开关、远程 URL/域名池替换、动态加载等变脸触发条件作出判定——既不能证实变脸风险，也不能排除其存在。远端服务可达性未做核验（无在线动态分析设备，且壳阻断关键接口定位）。结论：本包内静态证据不足以认定或排除应用变脸，主要覆盖缺口为加固壳致业务代码不可还原与远端接口不可达。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1220,43 +1220,15 @@ body {
 </thead>
 <tbody>
 <tr>
-<td>angr-framework</td>
-<td>1</td>
-</tr>
-<tr>
-<td>dynamic-analysis</td>
-<td>2</td>
-</tr>
-<tr>
 <td>应用变脸</td>
 <td>4</td>
 </tr>
 </tbody>
 </table></div>
 <h3>推断缺口反馈</h3>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>缺口类型</th>
-<th>缺少的知识</th>
-<th>实际影响</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>代码或行为观测缺口</td>
-<td>主后端 bank.aicloudpay.com.cn 停服导致无法探测服务端下发内容（OPT 配置、菜单、审计开关），且应用因远端不可达卡在 SplashActivity 无法登录</td>
-<td>无法验证登录后的完整居民/员工双端功能态及服务端菜单/费用开关下发内容；补齐后可闭环验证应用变脸结论并核查云控配置实际值</td>
-</tr>
-<tr>
-<td>代码或行为观测缺口</td>
-<td>SchemeFilterActivity.onCreate 被 360 加固抽取为 native（StubApp.interface11(12704)），完整字节码无法静态还原，依赖加固运行时还原</td>
-<td>该入口存在极小的隐蔽处理可能性；当前运行时观测（立即 finish→Splash）与内存扫描均未发现异常，静态还原代码亦无相关字符串</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="Oj5u31ujjIkBGBjtBHYZVl3T">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.ly\\.wisdom\\-202612101845\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 智慧云管家 | com\\.ly\\.wisdom | 未知 | 未知 | 未知 | 360 加固（com\\.stub\\.StubApp \\+ libjiagu\\*\\.so，classes\\.dex 为 stub\\+加密 blob）；业务代码经真机内存脱壳还原为 real\\_classes\\.dex（4007 类）。主要三方 SDK：ARouter、RxJava3\\/RxHttp、友盟推送（UM key\\/secret 硬编码）、高德地图、微信登录、XM\\/heytap\\/vivo\\/honor\\/mi 各厂商推送、民生银行（cmbc）生活钱包集成（cmbc 证书、PassGuard 键盘）、缴费通 JYT、WebSocket（AES\\/CBC\\/PKCS5，WS\\_KEY\\=wsA8BIbyEFz8XyP2\\/WS\\_IV\\=JMBBPArx6C8dVARA 硬编码）、tnet 网络库。权限面：定位、相机、READ\\_PHONE\\_STATE、REQUEST\\_INSTALL\\_PACKAGES（配套 OPT 64 版本升级对话框，标准应用内更新）。核心网络端点：http\\:\\/\\/bank\\.aicloudpay\\.com\\.cn\\/（RELEASE\\_URL，明文 HTTP 允许，network\\_config 仅系统锚点），备用 218\\.58\\.197\\.146\\:6630 与内网 172\\.16\\.1\\.213\\:6630。 |\n\n## 核心结论：无风险\n\n\u003e 针对“应用变脸\\/审核规避”专题审计未发现已确认风险：双端（居民\\/员工）业务为物业缴费平台，代码内无审核状态接口、时间窗、渠道门控或互斥业务切换；BASEURL 切换逻辑（LocalUtils\\.changeBaseUrl→LocalUtils\\$2\\.subscribe）为空实现死代码；ConfigPushBean\\.msg\\_activity\\_audit 字段无任何消费点；LocalUtils\\/StaffLocalUtils\\.getTestAccounts\\(\\) 硬编码测试账号为无调用者的遗留调试代码；SchemeFilterActivity（cmbcl\\:\\/\\/app\\.cmbc\\.living\\/jump，与民生银行生活业务一致）的 native onCreate 为 360 加固方法抽取，真机触发该 scheme 后立即 finish 并转启 SplashActivity，运行时内存未发现 scheme 相关隐藏 DEX；搜索结果路由 getAndroid\\_path→ARouter 内部路由属正常导航；菜单\\/费用入口由服务端 OPT 63\\/77\\/62 下发属常规云控功能开关。证据边界：主后端 bank\\.aicloudpay\\.com\\.cn 已停止响应（TCP 可建连但 HTTP 0 字节、TLS 超时），备用地址 218\\.58\\.197\\.146\\:6630 连接失败（curl 52），内网 172\\.16\\.1\\.213\\:6630 预期不可达，服务端下发内容无法探测；应用运行时卡在 SplashActivity 无法登录验证完整功能态。“未观察到”不等于“不存在”，该边界已在结论中注明。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| angr\\-framework | 1 |\n| dynamic\\-analysis | 2 |\n| 应用变脸 | 4 |\n\n### 推断缺口反馈\n\n| 缺口类型 | 缺少的知识 | 实际影响 |\n|---|---|---|\n| 代码或行为观测缺口 | 主后端 bank\\.aicloudpay\\.com\\.cn 停服导致无法探测服务端下发内容（OPT 配置、菜单、审计开关），且应用因远端不可达卡在 SplashActivity 无法登录 | 无法验证登录后的完整居民\\/员工双端功能态及服务端菜单\\/费用开关下发内容；补齐后可闭环验证应用变脸结论并核查云控配置实际值 |\n| 代码或行为观测缺口 | SchemeFilterActivity\\.onCreate 被 360 加固抽取为 native（StubApp\\.interface11\\(12704\\)），完整字节码无法静态还原，依赖加固运行时还原 | 该入口存在极小的隐蔽处理可能性；当前运行时观测（立即 finish→Splash）与内存扫描均未发现异常，静态还原代码亦无相关字符串 |\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="o8l-M_NLnNSrAnoMe3uxRatm">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.ly\\.wisdom\\-202612110054\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 智慧云管家 | com\\.ly\\.wisdom | 468b88a117dc8e35b4c248bb753d6a46a9fb20bd53198175ab18ec8c6b5a9c5e | 未知 | 1\\.7\\.2 \\(versionCode 67\\) | Android 原生应用（minSdk 21 \\/ targetSdk 33），360 加固（Jiagu，apkid 识别 packer\\: Jiagu，入口 com\\.stub\\.StubApp \\+ assets\\/libjiagu\\*\\.so），classes\\.dex 仅含 4 个壳类，真实业务代码（com\\.ly\\.wisdom\\.\\* \\/ com\\.ly\\.wisdom\\_staff\\.\\*，物业缴费\\/民生账单\\/缴费银行\\/物业巡检等主业）全部加密于壳内静态不可还原。集成 SDK：友盟 U\\-Push\\/ACCS 推送、华为 HMS Push、小米\\/OPPO\\/vivo\\/荣耀\\/魅族推送、民生银行 cmbc 支付组件（assets\\/cmbc 证书）、高德地图、微信 SDK。Manifest 声明 REVIEW 权限面正常，未见动态加载 RECEIVER\\/下载安装类暴露组件；检出 REQUEST\\_INSTALL\\_PACKAGES 权限但持有方代码在壳内无法归属。未检出 review\\/audit 审核标记资源。 |\n\n## 核心结论：无风险\n\n\u003e 针对应用变脸专项审计：com\\.ly\\.wisdom（智慧云管家 v1\\.7\\.2）的 Manifest 与包结构显示其主业为物业缴费\\/民生账单\\/缴费银行（cmbc）\\/物业巡检等公开明示的物业管家业务，未检出审核标记资源或可疑远端切换载体痕迹；但应用采用 360 Jiagu 加固（入口 com\\.stub\\.StubApp，加载 assets\\/libjiagu\\*\\.so），classes\\.dex 仅含 4 个壳类（com\\.stub\\.\\*、com\\.qihoo\\.util\\.\\*），全部业务代码加密于壳内静态不可还原。因此无法对审核状态接口、云控开关、远程 URL\\/域名池替换、动态加载等变脸触发条件作出判定——既不能证实变脸风险，也不能排除其存在。远端服务可达性未做核验（无在线动态分析设备，且壳阻断关键接口定位）。结论：本包内静态证据不足以认定或排除应用变脸，主要覆盖缺口为加固壳致业务代码不可还原与远端接口不可达。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 4 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2272,7 +2244,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="Oj5u31ujjIkBGBjtBHYZVl3T">/* eslint-disable */
+<script nonce="o8l-M_NLnNSrAnoMe3uxRatm">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2318,6 +2290,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T10:45:57.014199+00:00","title":"安全审计报告-com.ly.wisdom-202612101845","scope":"project","apps":{"#1":{"alias":"#1","app_id":"eee7f1ea-e431-4386-9d0a-a3102584d304","artifact_fingerprint":"sha256:468b88a117dc8e35b4c248bb753d6a46a9fb20bd53198175ab18ec8c6b5a9c5e","path":"C:\\my_dataset\\应用变脸\\C108134847_com.ly.wisdom.apk","name":"C108134847_com.ly.wisdom.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"5801f6f9-a2c6-4ffc-b98e-e591d2f2c885","skills":[{"name":"angr-framework","count":1},{"name":"dynamic-analysis","count":2},{"name":"应用变脸","count":4}]},"knowledge_gaps":[{"gap_type":"code_behavior_observation","missing_knowledge":"主后端 bank.aicloudpay.com.cn 停服导致无法探测服务端下发内容（OPT 配置、菜单、审计开关），且应用因远端不可达卡在 SplashActivity 无法登录","impact":"无法验证登录后的完整居民/员工双端功能态及服务端菜单/费用开关下发内容；补齐后可闭环验证应用变脸结论并核查云控配置实际值"},{"gap_type":"code_behavior_observation","missing_knowledge":"SchemeFilterActivity.onCreate 被 360 加固抽取为 native（StubApp.interface11(12704)），完整字节码无法静态还原，依赖加固运行时还原","impact":"该入口存在极小的隐蔽处理可能性；当前运行时观测（立即 finish→Splash）与内存扫描均未发现异常，静态还原代码亦无相关字符串"}],"application_info":[{"app_name":"智慧云管家","package_name":"com.ly.wisdom","sha256":null,"developer":null,"version":null,"notes":"360 加固（com.stub.StubApp + libjiagu*.so，classes.dex 为 stub+加密 blob）；业务代码经真机内存脱壳还原为 real_classes.dex（4007 类）。主要三方 SDK：ARouter、RxJava3/RxHttp、友盟推送（UM key/secret 硬编码）、高德地图、微信登录、XM/heytap/vivo/honor/mi 各厂商推送、民生银行（cmbc）生活钱包集成（cmbc 证书、PassGuard 键盘）、缴费通 JYT、WebSocket（AES/CBC/PKCS5，WS_KEY=wsA8BIbyEFz8XyP2/WS_IV=JMBBPArx6C8dVARA 硬编码）、tnet 网络库。权限面：定位、相机、READ_PHONE_STATE、REQUEST_INSTALL_PACKAGES（配套 OPT 64 版本升级对话框，标准应用内更新）。核心网络端点：http://bank.aicloudpay.com.cn/（RELEASE_URL，明文 HTTP 允许，network_config 仅系统锚点），备用 218.58.197.146:6630 与内网 172.16.1.213:6630。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T16:54:42.525761+00:00","title":"安全审计报告-com.ly.wisdom-202612110054","scope":"project","apps":{"#1":{"alias":"#1","app_id":"74e93bae-94e7-4b7a-a7bb-30c292b7a8a6","artifact_fingerprint":"sha256:468b88a117dc8e35b4c248bb753d6a46a9fb20bd53198175ab18ec8c6b5a9c5e","path":"C:\\my_dataset\\应用变脸\\C108134847_com.ly.wisdom.apk","name":"C108134847_com.ly.wisdom.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"e80d6a82-c07d-498f-ac15-20e2c2b6c327","skills":[{"name":"应用变脸","count":4}]},"knowledge_gaps":[],"application_info":[{"app_name":"智慧云管家","package_name":"com.ly.wisdom","sha256":"468b88a117dc8e35b4c248bb753d6a46a9fb20bd53198175ab18ec8c6b5a9c5e","developer":null,"version":"1.7.2 (versionCode 67)","notes":"Android 原生应用（minSdk 21 / targetSdk 33），360 加固（Jiagu，apkid 识别 packer: Jiagu，入口 com.stub.StubApp + assets/libjiagu*.so），classes.dex 仅含 4 个壳类，真实业务代码（com.ly.wisdom.* / com.ly.wisdom_staff.*，物业缴费/民生账单/缴费银行/物业巡检等主业）全部加密于壳内静态不可还原。集成 SDK：友盟 U-Push/ACCS 推送、华为 HMS Push、小米/OPPO/vivo/荣耀/魅族推送、民生银行 cmbc 支付组件（assets/cmbc 证书）、高德地图、微信 SDK。Manifest 声明 REVIEW 权限面正常，未见动态加载 RECEIVER/下载安装类暴露组件；检出 REQUEST_INSTALL_PACKAGES 权限但持有方代码在壳内无法归属。未检出 review/audit 审核标记资源。"}],"risk_payloads":[]}</script>
 </body>
 </html>

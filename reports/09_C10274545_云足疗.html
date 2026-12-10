@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-lxsk4BD2k78Od3P5BFaoF7sC&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-S0OMS4YjF7qK5Ae8x9qR8-fs&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.cth.shangdoor.client-202612101930</title>
+<title>安全审计报告-com.cth.shangdoor.client-202612110141</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.cth.shangdoor.client-202612101930</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.cth.shangdoor.client-202612110141</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1190,15 +1190,15 @@ body {
 <td>云足疗</td>
 <td>com.cth.shangdoor.client</td>
 <td>92eebaf1f4749b98ca73ed75d73c8f8740f4a67ce57ea1c771140ff05fe7f0a9</td>
-<td>上门帮电子商务(北京)有限公司（签名主体 CN=shangmb）</td>
-<td>包内版本名经 DownloadUtil 与服务端 5.0.7（yzlClient_5.0.7.apk）比对判断，商店版本早于 5.0.7</td>
-<td>Android 原生应用（targetSdk 26）。集成三方 SDK：极光推送 JPush 215、友盟 UMeng、高德地图、ShareSDK/Mob、支付宝/微信/百度支付 SDK；未加固无壳，libjpush215.so 为极光推送常规 SDK 原生库。核心业务后端为自有官方域名 https://yunzuliao.cn/shangmb/smb/（响应经 3DES 加密，密钥 liuyunqiang@lx100$#365#$ 硬编码于包内）；客服电话 010-82837717。应用内自更新指向 https://img-7niu.shangmb.com/yzlClient_5.0.7.apk。</td>
+<td>未知（包名 com.cth.shangdoor.client，UMENG_CHANNEL=Yunzuliao）</td>
+<td>未知（未读取 versionName，Manifest uses-sdk 26/26）</td>
+<td>Android 原生应用，未加壳；集成极光推送、友盟统计、高德地图、ShareSDK、支付宝/微信支付 SDK。核心业务后端固定为 https://yunzuliao.cn（云足疗上门足疗服务），全部 API 路径硬编码于 ApiType 枚举，无候选域名池。运行依赖后端目前不可达（停服状态）。</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对&quot;应用变脸与审核规避&quot;专项审计：未发现已确认的恶意变脸行为。应用&quot;云足疗&quot;（com.cth.shangdoor.client，开发主体&quot;上门帮电子商务(北京)有限公司&quot;）的启动页（Splash_NewActivity）→ 主页（HomeActivity/HomeFragment）全程为足疗上门预约业务，包内 100+ Activity 均围绕项目、技师、订单、会员卡、优惠券等同一业务域，未发现审核门控接口、环境/时间/渠道条件化的互斥业务切换、包内预置多套业务互斥显隐、DexClassLoader/热更包加载或壳层隐藏载荷。唯一远程功能载体是应用内升级链：HomeActivity.initData → DownloadUtil.update → GET_VERSION_CODE 接口 → 弹窗&quot;现在升级&quot;（用户显式确认，isForce 时无稍后按钮）→ 下载到本地后 installApk；经多跳远端探测，该升级接口当前可达（HTTPS 200），按包内硬编码密钥解密响应指向 https://img-7niu.shangmb.com/yzlClient_5.0.7.apk（HTTP 200，sha256 b46e0e1c…767f），二跳核验该 APK 包名同为 com.cth.shangdoor.client、签名证书与当前包完全一致（CN=shangmb, SHA-256 10098781e884a019aaa240276ad37677c24fe4c604496f5a1ba16de33246b757）、app_name 同为&quot;云足疗&quot;，属同包名同主体、需用户显式确认的官方应用内升级，非变脸/异包投递。次要观测：服务端可经推送 type=7 下发 URL 并在 HomeAdActivity WebView 打开（未校验域名白名单），及服务端可在广告/分类列表中通过含&quot;上门帮#&quot;标记的条目名做过滤下发，均属固定官方后端运营配置范畴，不构成主要业务切换；远端未下发任何违规制品，未观察到变脸触发态。本次审计范围内无已确认风险登记。</p>
+<p>针对恶意变脸（应用变脸与审核规避）专项审计：应用“云足疗”（com.cth.shangdoor.client，SHA256 92eebaf1…）为单一代码构建，未加壳，AndroidManifest 无双入口组件、无 activity-alias 伪装图标；DEX 代码中未发现审核状态探测字段（review/audit/isReview/reviewVersion/appIsOverReview/h5_url 等均无业务命中）、无云端 H5 主页整体替换逻辑、无动态加载远程 DEX/SO 或静默安装桥接；全部业务 API 硬编码指向自有固定后端 https://yunzuliao.cn/shangmb/smb/（ApiType 枚举无候选域名池），主要功能（门店/技师预约下单、支付、会员卡、优惠券）与应用名称一致披露。业务运行依赖的远端后端当前不可达（连接失败，判定为停服状态），因此远端配置/版本接口可下发内容的当前运行状态无法动态核验，属审计覆盖边界而非已证实风险；本次分析范围内未发现已确认的恶意变脸行为，未登记风险项。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1221,14 +1221,29 @@ body {
 <tbody>
 <tr>
 <td>应用变脸</td>
-<td>4</td>
+<td>1</td>
 </tr>
 </tbody>
 </table></div>
 <h3>推断缺口反馈</h3>
-<p>本次未发现影响恶意行为判定的知识缺口。</p>
+<div class="markdown-table-scroll"><table>
+<thead>
+<tr>
+<th>缺口类型</th>
+<th>缺少的知识</th>
+<th>实际影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码或行为观测缺口</td>
+<td>应用自有后端 https://yunzuliao.cn 当前停服不可达，其 limit/getLimit、versionUpdate/getVersionByPortAndType、red/getPacket 等接口的真实响应结构与下发字段无法核验；加密的 limit/getLimit 响应（服务端加密的 base64 文本）的解密方式与明文字段含义未知。</td>
+<td>无法动态验证云控接口是否曾在运行期下发异质业务配置（如菜单切换或跳转地址）；包内静态证据不足以支持变脸判定，若后端复活需动态核验 getLimit、checkActivity、versionUpdate 等接口的实际下发内容。</td>
+</tr>
+</tbody>
+</table></div>
 </article></main>
-<script nonce="lxsk4BD2k78Od3P5BFaoF7sC">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.cth\\.shangdoor\\.client\\-202612101930\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 云足疗 | com\\.cth\\.shangdoor\\.client | 92eebaf1f4749b98ca73ed75d73c8f8740f4a67ce57ea1c771140ff05fe7f0a9 | 上门帮电子商务\\(北京\\)有限公司（签名主体 CN\\=shangmb） | 包内版本名经 DownloadUtil 与服务端 5\\.0\\.7（yzlClient\\_5\\.0\\.7\\.apk）比对判断，商店版本早于 5\\.0\\.7 | Android 原生应用（targetSdk 26）。集成三方 SDK：极光推送 JPush 215、友盟 UMeng、高德地图、ShareSDK\\/Mob、支付宝\\/微信\\/百度支付 SDK；未加固无壳，libjpush215\\.so 为极光推送常规 SDK 原生库。核心业务后端为自有官方域名 https\\:\\/\\/yunzuliao\\.cn\\/shangmb\\/smb\\/（响应经 3DES 加密，密钥 liuyunqiang\\@lx100\\$\\#365\\#\\$ 硬编码于包内）；客服电话 010\\-82837717。应用内自更新指向 https\\:\\/\\/img\\-7niu\\.shangmb\\.com\\/yzlClient\\_5\\.0\\.7\\.apk。 |\n\n## 核心结论：无风险\n\n\u003e 针对\\\"应用变脸与审核规避\\\"专项审计：未发现已确认的恶意变脸行为。应用\\\"云足疗\\\"（com\\.cth\\.shangdoor\\.client，开发主体\\\"上门帮电子商务\\(北京\\)有限公司\\\"）的启动页（Splash\\_NewActivity）→ 主页（HomeActivity\\/HomeFragment）全程为足疗上门预约业务，包内 100\\+ Activity 均围绕项目、技师、订单、会员卡、优惠券等同一业务域，未发现审核门控接口、环境\\/时间\\/渠道条件化的互斥业务切换、包内预置多套业务互斥显隐、DexClassLoader\\/热更包加载或壳层隐藏载荷。唯一远程功能载体是应用内升级链：HomeActivity\\.initData → DownloadUtil\\.update → GET\\_VERSION\\_CODE 接口 → 弹窗\\\"现在升级\\\"（用户显式确认，isForce 时无稍后按钮）→ 下载到本地后 installApk；经多跳远端探测，该升级接口当前可达（HTTPS 200），按包内硬编码密钥解密响应指向 https\\:\\/\\/img\\-7niu\\.shangmb\\.com\\/yzlClient\\_5\\.0\\.7\\.apk（HTTP 200，sha256 b46e0e1c…767f），二跳核验该 APK 包名同为 com\\.cth\\.shangdoor\\.client、签名证书与当前包完全一致（CN\\=shangmb\\, SHA\\-256 10098781e884a019aaa240276ad37677c24fe4c604496f5a1ba16de33246b757）、app\\_name 同为\\\"云足疗\\\"，属同包名同主体、需用户显式确认的官方应用内升级，非变脸\\/异包投递。次要观测：服务端可经推送 type\\=7 下发 URL 并在 HomeAdActivity WebView 打开（未校验域名白名单），及服务端可在广告\\/分类列表中通过含\\\"上门帮\\#\\\"标记的条目名做过滤下发，均属固定官方后端运营配置范畴，不构成主要业务切换；远端未下发任何违规制品，未观察到变脸触发态。本次审计范围内无已确认风险登记。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 4 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="S0OMS4YjF7qK5Ae8x9qR8-fs">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.cth\\.shangdoor\\.client\\-202612110141\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 云足疗 | com\\.cth\\.shangdoor\\.client | 92eebaf1f4749b98ca73ed75d73c8f8740f4a67ce57ea1c771140ff05fe7f0a9 | 未知（包名 com\\.cth\\.shangdoor\\.client，UMENG\\_CHANNEL\\=Yunzuliao） | 未知（未读取 versionName，Manifest uses\\-sdk 26\\/26） | Android 原生应用，未加壳；集成极光推送、友盟统计、高德地图、ShareSDK、支付宝\\/微信支付 SDK。核心业务后端固定为 https\\:\\/\\/yunzuliao\\.cn（云足疗上门足疗服务），全部 API 路径硬编码于 ApiType 枚举，无候选域名池。运行依赖后端目前不可达（停服状态）。 |\n\n## 核心结论：无风险\n\n\u003e 针对恶意变脸（应用变脸与审核规避）专项审计：应用“云足疗”（com\\.cth\\.shangdoor\\.client，SHA256 92eebaf1…）为单一代码构建，未加壳，AndroidManifest 无双入口组件、无 activity\\-alias 伪装图标；DEX 代码中未发现审核状态探测字段（review\\/audit\\/isReview\\/reviewVersion\\/appIsOverReview\\/h5\\_url 等均无业务命中）、无云端 H5 主页整体替换逻辑、无动态加载远程 DEX\\/SO 或静默安装桥接；全部业务 API 硬编码指向自有固定后端 https\\:\\/\\/yunzuliao\\.cn\\/shangmb\\/smb\\/（ApiType 枚举无候选域名池），主要功能（门店\\/技师预约下单、支付、会员卡、优惠券）与应用名称一致披露。业务运行依赖的远端后端当前不可达（连接失败，判定为停服状态），因此远端配置\\/版本接口可下发内容的当前运行状态无法动态核验，属审计覆盖边界而非已证实风险；本次分析范围内未发现已确认的恶意变脸行为，未登记风险项。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n| 缺口类型 | 缺少的知识 | 实际影响 |\n|---|---|---|\n| 代码或行为观测缺口 | 应用自有后端 https\\:\\/\\/yunzuliao\\.cn 当前停服不可达，其 limit\\/getLimit、versionUpdate\\/getVersionByPortAndType、red\\/getPacket 等接口的真实响应结构与下发字段无法核验；加密的 limit\\/getLimit 响应（服务端加密的 base64 文本）的解密方式与明文字段含义未知。 | 无法动态验证云控接口是否曾在运行期下发异质业务配置（如菜单切换或跳转地址）；包内静态证据不足以支持变脸判定，若后端复活需动态核验 getLimit、checkActivity、versionUpdate 等接口的实际下发内容。 |\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2244,7 +2259,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="lxsk4BD2k78Od3P5BFaoF7sC">/* eslint-disable */
+<script nonce="S0OMS4YjF7qK5Ae8x9qR8-fs">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2290,6 +2305,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T11:30:24.056592+00:00","title":"安全审计报告-com.cth.shangdoor.client-202612101930","scope":"project","apps":{"#1":{"alias":"#1","app_id":"b865bf5a-5274-4c56-8dcc-e89803e055f4","artifact_fingerprint":"sha256:92eebaf1f4749b98ca73ed75d73c8f8740f4a67ce57ea1c771140ff05fe7f0a9","path":"C:\\my_dataset\\应用变脸\\C10274545_com.cth.shangdoor.client.apk","name":"C10274545_com.cth.shangdoor.client.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"23ba83d3-2da3-4684-bd44-ffbd1aa77f96","skills":[{"name":"应用变脸","count":4}]},"knowledge_gaps":[],"application_info":[{"app_name":"云足疗","package_name":"com.cth.shangdoor.client","sha256":"92eebaf1f4749b98ca73ed75d73c8f8740f4a67ce57ea1c771140ff05fe7f0a9","developer":"上门帮电子商务(北京)有限公司（签名主体 CN=shangmb）","version":"包内版本名经 DownloadUtil 与服务端 5.0.7（yzlClient_5.0.7.apk）比对判断，商店版本早于 5.0.7","notes":"Android 原生应用（targetSdk 26）。集成三方 SDK：极光推送 JPush 215、友盟 UMeng、高德地图、ShareSDK/Mob、支付宝/微信/百度支付 SDK；未加固无壳，libjpush215.so 为极光推送常规 SDK 原生库。核心业务后端为自有官方域名 https://yunzuliao.cn/shangmb/smb/（响应经 3DES 加密，密钥 liuyunqiang@lx100$#365#$ 硬编码于包内）；客服电话 010-82837717。应用内自更新指向 https://img-7niu.shangmb.com/yzlClient_5.0.7.apk。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T17:41:28.821382+00:00","title":"安全审计报告-com.cth.shangdoor.client-202612110141","scope":"project","apps":{"#1":{"alias":"#1","app_id":"a847b31b-4c9f-4265-bf48-d5161a19a51b","artifact_fingerprint":"sha256:92eebaf1f4749b98ca73ed75d73c8f8740f4a67ce57ea1c771140ff05fe7f0a9","path":"C:\\my_dataset\\应用变脸\\C10274545_com.cth.shangdoor.client.apk","name":"C10274545_com.cth.shangdoor.client.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"16a17724-60b3-4208-a52f-fd4fd0f22ff0","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[{"gap_type":"code_behavior_observation","missing_knowledge":"应用自有后端 https://yunzuliao.cn 当前停服不可达，其 limit/getLimit、versionUpdate/getVersionByPortAndType、red/getPacket 等接口的真实响应结构与下发字段无法核验；加密的 limit/getLimit 响应（服务端加密的 base64 文本）的解密方式与明文字段含义未知。","impact":"无法动态验证云控接口是否曾在运行期下发异质业务配置（如菜单切换或跳转地址）；包内静态证据不足以支持变脸判定，若后端复活需动态核验 getLimit、checkActivity、versionUpdate 等接口的实际下发内容。"}],"application_info":[{"app_name":"云足疗","package_name":"com.cth.shangdoor.client","sha256":"92eebaf1f4749b98ca73ed75d73c8f8740f4a67ce57ea1c771140ff05fe7f0a9","developer":"未知（包名 com.cth.shangdoor.client，UMENG_CHANNEL=Yunzuliao）","version":"未知（未读取 versionName，Manifest uses-sdk 26/26）","notes":"Android 原生应用，未加壳；集成极光推送、友盟统计、高德地图、ShareSDK、支付宝/微信支付 SDK。核心业务后端固定为 https://yunzuliao.cn（云足疗上门足疗服务），全部 API 路径硬编码于 ApiType 枚举，无候选域名池。运行依赖后端目前不可达（停服状态）。"}],"risk_payloads":[]}</script>
 </body>
 </html>

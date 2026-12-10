@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-U_VzczjB2Oz5QgsB5Su9N47h&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-QsCIZS_9uV6mNU0QV5cJhFR0&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.kaitianwenhua.app-202612102231</title>
+<title>安全审计报告-com.kaitianwenhua.app-202612110548</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.kaitianwenhua.app-202612102231</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.kaitianwenhua.app-202612110548</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1198,7 +1198,7 @@ body {
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>审计结论：未发现已证实的恶意变脸（应用变脸与审核规避）行为 排查过程与已证实事实 1. 对外公示业务与实际功能一致 - 应用包名 com.kaitianwenhua.app ，uni-app（DCloud）框架，manifest.json 显示应用名&quot;天开八字&quot;（v1.0.4），tabBar 为&quot;排盘/记录/我的&quot;。 - 前端 app-service.js 中仅含本地八字排盘业务（ pages/index 、 pages/pan 基本排盘/专业细盘、 pages/record 排盘记录本地存储），全文件除 uView 组件库 CDN 空态图标外 不含任何业务后端 URL / API 域名 / web-view 外链 ， uni.request 仅存在于 luch-request 通用库封装且业务层未调用。 2. 无远程代码/前端热替换与云控切换链路 - dcloud control.xml 仅声明本地应用 UNI E094D11 ，无远程 wgt/应用流地址；dcloud url.json 数据为空。 - DEX 层 installApp / downloadFile 调用点均为 DCloud/uni-ad SDK 框架自身能力，未发现业务层触发的整包或前端热更新链路。 3. 可疑载荷已排除 - assets/39285EFA.dex 与 lib39285EFA.so 经 JLibrary.SeriailizationString 确认为移动安全联盟 OAID SDK（miitmdid）的加固桩资源，非独立业务载荷。 4. 关键疑点核查（未构成变脸） - 前端存在一个密钥登录页</p>
+<p>审计结论：未发现已确认的恶意变脸（应用变脸/审核规避）行为 已核实事实 1. 应用身份与主业一致 - 包名 com.kaitianwenhua.app ，应用名「天开八字」，uni-app (DCloud) 框架，版本 1.0.4，开发者主体为「天开文化传媒（青岛）有限公司」（见隐私条款文本）。 - 本地前端全部页面为八字排盘工具： pages/index/index （排盘）、 pages/record/index （记录）、 pages/mine/index （我的）、 pages/pan/index （排盘结果）、 pages/setting/baseInfo proInfo （排盘设置），业务逻辑全部为本地四柱干支、神煞、纳音、大运流年计算与展示，与公示定位一致。 2. 无云控/远程替换/审核探测结构 - 网络层 baseURL:&quot;&quot; 为空，全包前端无任何业务 API 域名（仅 uView 组件库静态图 cdn.uviewui.com 与阿里图标字体），无 uni.request 实际业务调用点；无 h5 url 主页替换、无候选域名池、无云控开关解析。 - 无热更新载体：前端无 plus.runtime.install 、无 .wgt / .apk 下载安装逻辑；Manifest 虽声明 REQUEST INSTALL PACKAGES ，但系集成的 com.hjq.permissions.Permission 权限库常规声明，包内无调用安装的可达链路。 - 无审核标志（ review / audit / appIsOverReview 等）、无 activity-a</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1215,7 +1215,7 @@ body {
 <h3>推断缺口反馈</h3>
 <p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="U_VzczjB2Oz5QgsB5Su9N47h">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.kaitianwenhua\\.app\\-202612102231\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 天开八字 | com\\.kaitianwenhua\\.app | fd3ebdf790f01147b830eebfb243ae3865da7a3b8c4d26740a46d32f4cdec9cd | 未知 | 未知 | 应用变脸专项审计（APPID\\: C113910331，GT\\: 非变脸\\/非变脸） |\n\n## 核心结论：无风险\n\n\u003e 审计结论：未发现已证实的恶意变脸（应用变脸与审核规避）行为 排查过程与已证实事实 1\\. 对外公示业务与实际功能一致 \\- 应用包名 com\\.kaitianwenhua\\.app ，uni\\-app（DCloud）框架，manifest\\.json 显示应用名\\\"天开八字\\\"（v1\\.0\\.4），tabBar 为\\\"排盘\\/记录\\/我的\\\"。 \\- 前端 app\\-service\\.js 中仅含本地八字排盘业务（ pages\\/index 、 pages\\/pan 基本排盘\\/专业细盘、 pages\\/record 排盘记录本地存储），全文件除 uView 组件库 CDN 空态图标外 不含任何业务后端 URL \\/ API 域名 \\/ web\\-view 外链 ， uni\\.request 仅存在于 luch\\-request 通用库封装且业务层未调用。 2\\. 无远程代码\\/前端热替换与云控切换链路 \\- dcloud control\\.xml 仅声明本地应用 UNI E094D11 ，无远程 wgt\\/应用流地址；dcloud url\\.json 数据为空。 \\- DEX 层 installApp \\/ downloadFile 调用点均为 DCloud\\/uni\\-ad SDK 框架自身能力，未发现业务层触发的整包或前端热更新链路。 3\\. 可疑载荷已排除 \\- assets\\/39285EFA\\.dex 与 lib39285EFA\\.so 经 JLibrary\\.SeriailizationString 确认为移动安全联盟 OAID SDK（miitmdid）的加固桩资源，非独立业务载荷。 4\\. 关键疑点核查（未构成变脸） \\- 前端存在一个密钥登录页\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n本次会话未记录到 Skill 加载。\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="QsCIZS_9uV6mNU0QV5cJhFR0">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.kaitianwenhua\\.app\\-202612110548\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 天开八字 | com\\.kaitianwenhua\\.app | fd3ebdf790f01147b830eebfb243ae3865da7a3b8c4d26740a46d32f4cdec9cd | 未知 | 未知 | 应用变脸专项审计（APPID\\: C113910331，GT\\: 非变脸\\/非变脸） |\n\n## 核心结论：无风险\n\n\u003e 审计结论：未发现已确认的恶意变脸（应用变脸\\/审核规避）行为 已核实事实 1\\. 应用身份与主业一致 \\- 包名 com\\.kaitianwenhua\\.app ，应用名「天开八字」，uni\\-app \\(DCloud\\) 框架，版本 1\\.0\\.4，开发者主体为「天开文化传媒（青岛）有限公司」（见隐私条款文本）。 \\- 本地前端全部页面为八字排盘工具： pages\\/index\\/index （排盘）、 pages\\/record\\/index （记录）、 pages\\/mine\\/index （我的）、 pages\\/pan\\/index （排盘结果）、 pages\\/setting\\/baseInfo proInfo （排盘设置），业务逻辑全部为本地四柱干支、神煞、纳音、大运流年计算与展示，与公示定位一致。 2\\. 无云控\\/远程替换\\/审核探测结构 \\- 网络层 baseURL\\:\\\"\\\" 为空，全包前端无任何业务 API 域名（仅 uView 组件库静态图 cdn\\.uviewui\\.com 与阿里图标字体），无 uni\\.request 实际业务调用点；无 h5 url 主页替换、无候选域名池、无云控开关解析。 \\- 无热更新载体：前端无 plus\\.runtime\\.install 、无 \\.wgt \\/ \\.apk 下载安装逻辑；Manifest 虽声明 REQUEST INSTALL PACKAGES ，但系集成的 com\\.hjq\\.permissions\\.Permission 权限库常规声明，包内无调用安装的可达链路。 \\- 无审核标志（ review \\/ audit \\/ appIsOverReview 等）、无 activity\\-a\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n本次会话未记录到 Skill 加载。\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2231,7 +2231,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="U_VzczjB2Oz5QgsB5Su9N47h">/* eslint-disable */
+<script nonce="QsCIZS_9uV6mNU0QV5cJhFR0">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2277,6 +2277,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T14:31:27.402063+00:00","title":"安全审计报告-com.kaitianwenhua.app-202612102231","scope":"project","apps":{"#1":{"alias":"#1","app_id":"#1","artifact_fingerprint":"","path":"C:\\my_dataset\\应用变脸\\C113910331_com.kaitianwenhua.app.apk","name":"","type":""}},"risk_count":0,"risks":[],"skill_usage":{"session_id":null,"skills":[]},"knowledge_gaps":[],"application_info":[{"app_name":"天开八字","package_name":"com.kaitianwenhua.app","sha256":"fd3ebdf790f01147b830eebfb243ae3865da7a3b8c4d26740a46d32f4cdec9cd","developer":null,"version":null,"notes":"应用变脸专项审计（APPID: C113910331，GT: 非变脸/非变脸）"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T21:48:11.524884+00:00","title":"安全审计报告-com.kaitianwenhua.app-202612110548","scope":"project","apps":{"#1":{"alias":"#1","app_id":"#1","artifact_fingerprint":"","path":"C:\\my_dataset\\应用变脸\\C113910331_com.kaitianwenhua.app.apk","name":"","type":""}},"risk_count":0,"risks":[],"skill_usage":{"session_id":null,"skills":[]},"knowledge_gaps":[],"application_info":[{"app_name":"天开八字","package_name":"com.kaitianwenhua.app","sha256":"fd3ebdf790f01147b830eebfb243ae3865da7a3b8c4d26740a46d32f4cdec9cd","developer":null,"version":null,"notes":"应用变脸专项审计（APPID: C113910331，GT: 非变脸/非变脸）"}],"risk_payloads":[]}</script>
 </body>
 </html>

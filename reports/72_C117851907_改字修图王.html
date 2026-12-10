@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-uhK264O1hQbwvptYz8YPJGho&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-2pahQ-qb77E5iZ9Yr-_58B3L&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.daqidao.fonteditor-202612101917</title>
+<title>安全审计报告-com.daqidao.fonteditor-202612110227</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.daqidao.fonteditor-202612101917</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.daqidao.fonteditor-202612110227</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1190,15 +1190,15 @@ body {
 <td>改字修图王</td>
 <td>com.daqidao.fonteditor</td>
 <td>7e7d02a39ebf0c63f7d0010bde4d7c3249716b716a27936dc57acab3b0d5e67b</td>
-<td>daqidao（签名 CN=daqidao fonteditor, O=daqidao, Shanghai）</td>
+<td>大旗道（后端资产 daqizhao.com / daqidao 域名族）</td>
 <td>1.1.2</td>
-<td>React Native (Expo SDK 54, Hermes) 新架构应用；无加固壳（APKiD 仅 Resources Confusion 提示）。集成三方 SDK：ByteDance 转化归因 SDK（com.bytedance.ads.convert，上报 analytics.oceanengine.com）、友盟统计、微信/支付宝/IAP 支付、7moor 客服、expo 模块。expo-updates 热更在 Manifest 中显式关闭（ENABLED=false）。网络端点：业务后端 https://restore.daqizhao.com/api（Spring，实测存活，返回 IMAGE_EDIT/BRAIN_TRAIN 套餐）、AI 处理服务 http://47.105.42.51:8100（FastAPI，实测存活，提供 painting/handwrite/cartoon/restore/segment/watermark 等图像接口）、任务 Socket 47.105.42.51:8090（Spring，服务器存活，/taskInfo HTTP 探测 404，WebSocket 具体路径未能静态还原）、OSS 图片资源 daqidaodoutu.oss-cn-qingdao.aliyuncs.com。权限面含 READ_PHONE_STATE、SYSTEM_ALERT_WINDOW，未发现包内使用这类权限的敏感代码。</td>
+<td>Expo SDK 54 / React Native 新架构（Hermes bytecode bundle），无加固壳。三方 SDK：Google Play Billing 8.3.0、react-native-iap(iapkit)、支付宝 SDK、微信 SDK(wxabe7a1b972553f9f)、字节转化 SDK（com.bytedance.ads.convert / hume_convert 2.0.4，上报 https://analytics.oceanengine.com/sdk/app/）、友盟(U-Share/Push)、Facebook Fresco、7moor 客服。核心网络端点：http://47.105.42.51:8100/（FastAPI 业务 API）、ws://47.105.42.51:8090/task（任务进度推送，8090 端口首页为「老照片修复」业务）、https://restore.daqizhao.com/api/（Spring 后端）、http://privacy.daqizhao.com/（隐私政策，在线）。usesCleartextTraffic=true、requestLegacyExternalStorage=true；权限含 RECORD_AUDIO、READ_MEDIA_*、USE_BIOMETRIC、READ_PHONE_STATE 等。app.config 声明 expo-updates 未启用，bundle 中无热更/远程代码加载链路。</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对应用变脸/审核规避专项核查未发现已确认风险：包内唯一 JS 载荷 index.android.bundle 与 4 个 DEX 中均未发现审核状态接口、时间窗、渠道/设备/账号门控、隐藏口令或互斥业务模块切换逻辑，未发现远程代码/热更包加载（expo-updates 在 Manifest 显式关闭，DEX 无 DexClassLoader），包内业务与对外名称&quot;改字修图王&quot;一致——全部业务串（改字/抠图/放大/修复/拼贴/消除笔 + 积分付费墙 + 微信/支付宝/IAP 支付 + 创建画作任务 Socket + 巨量转化归因）均指向同一自有后端体系（restore.daqizhao.com/api 实测存活返回 IMAGE_EDIT 套餐，47.105.42.51:8100 FastAPI 实测存活提供图像处理接口，47.105.42.51:8090 服务器存活但其 Socket 路径 /taskInfo HTTP 探测 404，精确 WebSocket 路径未能从 Hermes 字节码完全还原，属残留证据缺口）；JS 中文串与远端接口探测均未发现博彩/引流/网赚/造假等第二业务形态。覆盖边界：静态分析为主，未执行真机动态验证 8090 Socket 任务下发内容；47.105.42.51:8090 根路径呈现同主体&quot;老照片修复&quot;下载落地页，与包内&quot;老照片修复&quot;功能文案一致，未发现指向异质业务的证据。</p>
+<p>针对「应用变脸与审核规避」专项审计未发现已确认风险：应用名称「改字修图王」与 bundle 内业务（无痕改字 trace_rewrite、抠图 cutout、消除笔 erase、无损放大 upscale、拼图 CollageMaker、照片修复等图像编辑功能）一致；Manifest 无双入口/activity-alias/审核探测代码（isReview/isAudit 均为 0），expo-updates 禁用且无热更、远程 bundle/DEX 加载链路；远端控制面为常规 systemParams 云控开关（键名表 IMAGE_EDIT_*，控制续费弹窗/倒计时/工具可见性等 UI），BRAIN_TRAIN_* 前缀仅是 OnboardingPaywallScreen 模块内同构参数键的旧产品线命名残留，不构成第二业务形态；全部远端资产在线（API 47.105.42.51:8100 为 FastAPI、8090 端口为「老照片修复」任务服务、privacy.daqizhao.com 在线），未发现任何 .apk/.wgt 二跳载荷下发；DEX 侧仅集成标准商业化 SDK（字节转化 SDK 的 libn.so Nano.n() 仅返回文件指纹 int[24] 作 inode 归因字段，BDBridgeActivity 为 deeplink 归因桥接跳转，均无动态加载或隐藏业务入口），native .so 与 assets/dexopt（baseline.prof）无异常载荷。覆盖边界：JS 主体为 Hermes 字节码，经 hbc-disassembler 反汇编核验了参数键定义（Function #15167 SYSTEM_PARAM_KEYS）、消费点（PaymentScreen/OnboardingPaywallScreen/AppContent/FeatureMakerScreen/UtilityToolsScreen）与远端探测；systemParams 云控值本身（服务端下发的具体取值）未做动态抓包验证，其当前实际生效状态不可静态断言。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1221,34 +1221,14 @@ body {
 <tbody>
 <tr>
 <td>应用变脸</td>
-<td>3</td>
+<td>1</td>
 </tr>
 </tbody>
 </table></div>
 <h3>推断缺口反馈</h3>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>缺口类型</th>
-<th>缺少的知识</th>
-<th>实际影响</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>代码或行为观测缺口</td>
-<td>Hermes 字节码字符串表采用后缀共享存储，socket 端点 URL 的 scheme 段与相邻字符串重叠（视图中仅见 'views://47.105.42.51:8090/taskInfo'），无法从原始字节完全还原精确的 WebSocket 连接串与路径。</td>
-<td>无法静态确认该 Socket 建立后服务端可下发的任务指令集与数据内容；若下发内容含业务切换或违规载荷则可能改变结论，需真机抓包或 Hermes 反汇编交叉引用确认。</td>
-</tr>
-<tr>
-<td>代码或行为观测缺口</td>
-<td>远端 systemParams 的完整键值集（如 IS_IOS_WELCOME_PAYWALL_VISIBLE、IMAGE_EDIT_PAYMENT_PACKAGES 等）未动态抓取，无法枚举服务端实际下发的全部开关。</td>
-<td>不能排除服务端通过 systemParams 对可见功能做灰度调整；但当前静态证据显示可调项均为付费墙展示类键，未见业务品类切换键。</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="uhK264O1hQbwvptYz8YPJGho">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.daqidao\\.fonteditor\\-202612101917\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 改字修图王 | com\\.daqidao\\.fonteditor | 7e7d02a39ebf0c63f7d0010bde4d7c3249716b716a27936dc57acab3b0d5e67b | daqidao（签名 CN\\=daqidao fonteditor\\, O\\=daqidao\\, Shanghai） | 1\\.1\\.2 | React Native \\(Expo SDK 54\\, Hermes\\) 新架构应用；无加固壳（APKiD 仅 Resources Confusion 提示）。集成三方 SDK：ByteDance 转化归因 SDK（com\\.bytedance\\.ads\\.convert，上报 analytics\\.oceanengine\\.com）、友盟统计、微信\\/支付宝\\/IAP 支付、7moor 客服、expo 模块。expo\\-updates 热更在 Manifest 中显式关闭（ENABLED\\=false）。网络端点：业务后端 https\\:\\/\\/restore\\.daqizhao\\.com\\/api（Spring，实测存活，返回 IMAGE\\_EDIT\\/BRAIN\\_TRAIN 套餐）、AI 处理服务 http\\:\\/\\/47\\.105\\.42\\.51\\:8100（FastAPI，实测存活，提供 painting\\/handwrite\\/cartoon\\/restore\\/segment\\/watermark 等图像接口）、任务 Socket 47\\.105\\.42\\.51\\:8090（Spring，服务器存活，\\/taskInfo HTTP 探测 404，WebSocket 具体路径未能静态还原）、OSS 图片资源 daqidaodoutu\\.oss\\-cn\\-qingdao\\.aliyuncs\\.com。权限面含 READ\\_PHONE\\_STATE、SYSTEM\\_ALERT\\_WINDOW，未发现包内使用这类权限的敏感代码。 |\n\n## 核心结论：无风险\n\n\u003e 针对应用变脸\\/审核规避专项核查未发现已确认风险：包内唯一 JS 载荷 index\\.android\\.bundle 与 4 个 DEX 中均未发现审核状态接口、时间窗、渠道\\/设备\\/账号门控、隐藏口令或互斥业务模块切换逻辑，未发现远程代码\\/热更包加载（expo\\-updates 在 Manifest 显式关闭，DEX 无 DexClassLoader），包内业务与对外名称\\\"改字修图王\\\"一致——全部业务串（改字\\/抠图\\/放大\\/修复\\/拼贴\\/消除笔 \\+ 积分付费墙 \\+ 微信\\/支付宝\\/IAP 支付 \\+ 创建画作任务 Socket \\+ 巨量转化归因）均指向同一自有后端体系（restore\\.daqizhao\\.com\\/api 实测存活返回 IMAGE\\_EDIT 套餐，47\\.105\\.42\\.51\\:8100 FastAPI 实测存活提供图像处理接口，47\\.105\\.42\\.51\\:8090 服务器存活但其 Socket 路径 \\/taskInfo HTTP 探测 404，精确 WebSocket 路径未能从 Hermes 字节码完全还原，属残留证据缺口）；JS 中文串与远端接口探测均未发现博彩\\/引流\\/网赚\\/造假等第二业务形态。覆盖边界：静态分析为主，未执行真机动态验证 8090 Socket 任务下发内容；47\\.105\\.42\\.51\\:8090 根路径呈现同主体\\\"老照片修复\\\"下载落地页，与包内\\\"老照片修复\\\"功能文案一致，未发现指向异质业务的证据。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 3 |\n\n### 推断缺口反馈\n\n| 缺口类型 | 缺少的知识 | 实际影响 |\n|---|---|---|\n| 代码或行为观测缺口 | Hermes 字节码字符串表采用后缀共享存储，socket 端点 URL 的 scheme 段与相邻字符串重叠（视图中仅见 \\'views\\:\\/\\/47\\.105\\.42\\.51\\:8090\\/taskInfo\\'），无法从原始字节完全还原精确的 WebSocket 连接串与路径。 | 无法静态确认该 Socket 建立后服务端可下发的任务指令集与数据内容；若下发内容含业务切换或违规载荷则可能改变结论，需真机抓包或 Hermes 反汇编交叉引用确认。 |\n| 代码或行为观测缺口 | 远端 systemParams 的完整键值集（如 IS\\_IOS\\_WELCOME\\_PAYWALL\\_VISIBLE、IMAGE\\_EDIT\\_PAYMENT\\_PACKAGES 等）未动态抓取，无法枚举服务端实际下发的全部开关。 | 不能排除服务端通过 systemParams 对可见功能做灰度调整；但当前静态证据显示可调项均为付费墙展示类键，未见业务品类切换键。 |\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="2pahQ-qb77E5iZ9Yr-_58B3L">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.daqidao\\.fonteditor\\-202612110227\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 改字修图王 | com\\.daqidao\\.fonteditor | 7e7d02a39ebf0c63f7d0010bde4d7c3249716b716a27936dc57acab3b0d5e67b | 大旗道（后端资产 daqizhao\\.com \\/ daqidao 域名族） | 1\\.1\\.2 | Expo SDK 54 \\/ React Native 新架构（Hermes bytecode bundle），无加固壳。三方 SDK：Google Play Billing 8\\.3\\.0、react\\-native\\-iap\\(iapkit\\)、支付宝 SDK、微信 SDK\\(wxabe7a1b972553f9f\\)、字节转化 SDK（com\\.bytedance\\.ads\\.convert \\/ hume\\_convert 2\\.0\\.4，上报 https\\:\\/\\/analytics\\.oceanengine\\.com\\/sdk\\/app\\/）、友盟\\(U\\-Share\\/Push\\)、Facebook Fresco、7moor 客服。核心网络端点：http\\:\\/\\/47\\.105\\.42\\.51\\:8100\\/（FastAPI 业务 API）、ws\\:\\/\\/47\\.105\\.42\\.51\\:8090\\/task（任务进度推送，8090 端口首页为「老照片修复」业务）、https\\:\\/\\/restore\\.daqizhao\\.com\\/api\\/（Spring 后端）、http\\:\\/\\/privacy\\.daqizhao\\.com\\/（隐私政策，在线）。usesCleartextTraffic\\=true、requestLegacyExternalStorage\\=true；权限含 RECORD\\_AUDIO、READ\\_MEDIA\\_\\*、USE\\_BIOMETRIC、READ\\_PHONE\\_STATE 等。app\\.config 声明 expo\\-updates 未启用，bundle 中无热更\\/远程代码加载链路。 |\n\n## 核心结论：无风险\n\n\u003e 针对「应用变脸与审核规避」专项审计未发现已确认风险：应用名称「改字修图王」与 bundle 内业务（无痕改字 trace\\_rewrite、抠图 cutout、消除笔 erase、无损放大 upscale、拼图 CollageMaker、照片修复等图像编辑功能）一致；Manifest 无双入口\\/activity\\-alias\\/审核探测代码（isReview\\/isAudit 均为 0），expo\\-updates 禁用且无热更、远程 bundle\\/DEX 加载链路；远端控制面为常规 systemParams 云控开关（键名表 IMAGE\\_EDIT\\_\\*，控制续费弹窗\\/倒计时\\/工具可见性等 UI），BRAIN\\_TRAIN\\_\\* 前缀仅是 OnboardingPaywallScreen 模块内同构参数键的旧产品线命名残留，不构成第二业务形态；全部远端资产在线（API 47\\.105\\.42\\.51\\:8100 为 FastAPI、8090 端口为「老照片修复」任务服务、privacy\\.daqizhao\\.com 在线），未发现任何 \\.apk\\/\\.wgt 二跳载荷下发；DEX 侧仅集成标准商业化 SDK（字节转化 SDK 的 libn\\.so Nano\\.n\\(\\) 仅返回文件指纹 int\\[24\\] 作 inode 归因字段，BDBridgeActivity 为 deeplink 归因桥接跳转，均无动态加载或隐藏业务入口），native \\.so 与 assets\\/dexopt（baseline\\.prof）无异常载荷。覆盖边界：JS 主体为 Hermes 字节码，经 hbc\\-disassembler 反汇编核验了参数键定义（Function \\#15167 SYSTEM\\_PARAM\\_KEYS）、消费点（PaymentScreen\\/OnboardingPaywallScreen\\/AppContent\\/FeatureMakerScreen\\/UtilityToolsScreen）与远端探测；systemParams 云控值本身（服务端下发的具体取值）未做动态抓包验证，其当前实际生效状态不可静态断言。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2264,7 +2244,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="uhK264O1hQbwvptYz8YPJGho">/* eslint-disable */
+<script nonce="2pahQ-qb77E5iZ9Yr-_58B3L">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2310,6 +2290,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T11:17:30.379582+00:00","title":"安全审计报告-com.daqidao.fonteditor-202612101917","scope":"project","apps":{"#1":{"alias":"#1","app_id":"fd980507-178b-45d4-96c2-589e9695fde4","artifact_fingerprint":"sha256:7e7d02a39ebf0c63f7d0010bde4d7c3249716b716a27936dc57acab3b0d5e67b","path":"C:\\my_dataset\\应用变脸\\C117851907_com.daqidao.fonteditor.apk","name":"C117851907_com.daqidao.fonteditor.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"d00df0f2-02d6-40b6-9529-a279e0936972","skills":[{"name":"应用变脸","count":3}]},"knowledge_gaps":[{"gap_type":"code_behavior_observation","missing_knowledge":"Hermes 字节码字符串表采用后缀共享存储，socket 端点 URL 的 scheme 段与相邻字符串重叠（视图中仅见 'views://47.105.42.51:8090/taskInfo'），无法从原始字节完全还原精确的 WebSocket 连接串与路径。","impact":"无法静态确认该 Socket 建立后服务端可下发的任务指令集与数据内容；若下发内容含业务切换或违规载荷则可能改变结论，需真机抓包或 Hermes 反汇编交叉引用确认。"},{"gap_type":"code_behavior_observation","missing_knowledge":"远端 systemParams 的完整键值集（如 IS_IOS_WELCOME_PAYWALL_VISIBLE、IMAGE_EDIT_PAYMENT_PACKAGES 等）未动态抓取，无法枚举服务端实际下发的全部开关。","impact":"不能排除服务端通过 systemParams 对可见功能做灰度调整；但当前静态证据显示可调项均为付费墙展示类键，未见业务品类切换键。"}],"application_info":[{"app_name":"改字修图王","package_name":"com.daqidao.fonteditor","sha256":"7e7d02a39ebf0c63f7d0010bde4d7c3249716b716a27936dc57acab3b0d5e67b","developer":"daqidao（签名 CN=daqidao fonteditor, O=daqidao, Shanghai）","version":"1.1.2","notes":"React Native (Expo SDK 54, Hermes) 新架构应用；无加固壳（APKiD 仅 Resources Confusion 提示）。集成三方 SDK：ByteDance 转化归因 SDK（com.bytedance.ads.convert，上报 analytics.oceanengine.com）、友盟统计、微信/支付宝/IAP 支付、7moor 客服、expo 模块。expo-updates 热更在 Manifest 中显式关闭（ENABLED=false）。网络端点：业务后端 https://restore.daqizhao.com/api（Spring，实测存活，返回 IMAGE_EDIT/BRAIN_TRAIN 套餐）、AI 处理服务 http://47.105.42.51:8100（FastAPI，实测存活，提供 painting/handwrite/cartoon/restore/segment/watermark 等图像接口）、任务 Socket 47.105.42.51:8090（Spring，服务器存活，/taskInfo HTTP 探测 404，WebSocket 具体路径未能静态还原）、OSS 图片资源 daqidaodoutu.oss-cn-qingdao.aliyuncs.com。权限面含 READ_PHONE_STATE、SYSTEM_ALERT_WINDOW，未发现包内使用这类权限的敏感代码。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T18:27:19.703421+00:00","title":"安全审计报告-com.daqidao.fonteditor-202612110227","scope":"project","apps":{"#1":{"alias":"#1","app_id":"a75df1a2-397b-4a95-b56d-f58ddf8537f7","artifact_fingerprint":"sha256:7e7d02a39ebf0c63f7d0010bde4d7c3249716b716a27936dc57acab3b0d5e67b","path":"C:\\my_dataset\\应用变脸\\C117851907_com.daqidao.fonteditor.apk","name":"C117851907_com.daqidao.fonteditor.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"73149dcc-d91d-4842-ad6f-1076482bf5ac","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[],"application_info":[{"app_name":"改字修图王","package_name":"com.daqidao.fonteditor","sha256":"7e7d02a39ebf0c63f7d0010bde4d7c3249716b716a27936dc57acab3b0d5e67b","developer":"大旗道（后端资产 daqizhao.com / daqidao 域名族）","version":"1.1.2","notes":"Expo SDK 54 / React Native 新架构（Hermes bytecode bundle），无加固壳。三方 SDK：Google Play Billing 8.3.0、react-native-iap(iapkit)、支付宝 SDK、微信 SDK(wxabe7a1b972553f9f)、字节转化 SDK（com.bytedance.ads.convert / hume_convert 2.0.4，上报 https://analytics.oceanengine.com/sdk/app/）、友盟(U-Share/Push)、Facebook Fresco、7moor 客服。核心网络端点：http://47.105.42.51:8100/（FastAPI 业务 API）、ws://47.105.42.51:8090/task（任务进度推送，8090 端口首页为「老照片修复」业务）、https://restore.daqizhao.com/api/（Spring 后端）、http://privacy.daqizhao.com/（隐私政策，在线）。usesCleartextTraffic=true、requestLegacyExternalStorage=true；权限含 RECORD_AUDIO、READ_MEDIA_*、USE_BIOMETRIC、READ_PHONE_STATE 等。app.config 声明 expo-updates 未启用，bundle 中无热更/远程代码加载链路。"}],"risk_payloads":[]}</script>
 </body>
 </html>

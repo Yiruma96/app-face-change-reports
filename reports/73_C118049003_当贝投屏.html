@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-bwwtVoE88xri0PuMUy2zPzmB&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-BZg-_N1FbK-LJDojkbAncYj3&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.dangbei.screencast.mobile-202612101904</title>
+<title>安全审计报告-com.dangbei.screencast.mobile-202612110548</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.dangbei.screencast.mobile-202612101904</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.dangbei.screencast.mobile-202612110548</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1187,18 +1187,18 @@ body {
 <tbody>
 <tr>
 <td>1</td>
-<td>当贝投屏（手机端）</td>
+<td>当贝投屏</td>
 <td>com.dangbei.screencast.mobile</td>
 <td>ccdd8cb923d3dc2660cc6ccd2ddca726e076d6b46a04abd6aa6a1540f8cdf830</td>
-<td>当贝（dangbei）</td>
-<td>1.0.0 (versionCode 100)</td>
-<td>Android 原生应用（Kotlin），核心功能为手机投屏（MediaProjection 录屏服务 + USB 配对 + 扫码 deep link）。集成 SDK：友盟统计/崩溃（UMConfigure/UMCrash/efs）、腾讯 X5 浏览器内核（DexClassLoader 仅 X5 内部使用）、Glide、Retrofit、QRCode 扫码。无加固/壳。云控接口 https://tyapi.qun7.com/castapi/index/configInfo 仅返回 5 个 URL（帮助教程/隐私协议/首页图片），无功能开关字段。网络配置允许明文流量（cleartextTrafficPermitted=true）。</td>
+<td>未知</td>
+<td>未知</td>
+<td>应用变脸专项审计（APPID: C118049003，GT: 非变脸）</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对「应用变脸与审核规避」专题对 com.dangbei.screencast.mobile v1.0.0 的静态审计未发现已确认风险：启动链路（SplashActivity → MainActivity）无审核态、时间窗、渠道或环境条件分支；唯一云控接口 POST https://tyapi.qun7.com/castapi/index/configInfo 响应模型仅含 5 个 URL 字段（帮助中心、安装帮助、扫码教程、隐私协议、首页图片），无功能开关、域名替换或代码载荷字段；经多跳远端探测，全部下发 URL 当前可达且内容为投屏帮助教程页与隐私协议页（HTTPS 200 已具象核验），无涉赌、涉黄、网赚或造假业务；包内唯一 DexClassLoader 使用为腾讯 X5 浏览器内核标准机制，无热更新包、异源 APK 安装或互斥显隐模块；终态业务（CastScreenActivity + RecordScreenService 媒体投影投屏）与 Manifest 权限面及公开描述一致。次要观测：network_security_config 允许明文 HTTP 流量（cleartextTrafficPermitted=true）、集成友盟统计/崩溃 SDK，均属常规配置与 SDK 边界，未构成变脸或审核规避行为。核查边界：应用自身 native 库为友盟崩溃 SDK 组件（libcrashsdk/ucrash/umeng-spy/umonitor），未作全量反编译，但上层无加载入口指向自定义载荷。</p>
+<p>远端配置接口可达且下发内容为投屏教程/隐私政策页，与公示主业一致，不存在业务替换字段。检查完毕，形成结论。 审计结论：未发现恶意变脸（应用变脸/审核规避）行为 针对 com.dangbei.screencast.mobile （当贝投屏）按「应用变脸」Skill 的行为链模型逐环节核查，证据如下： 1. 公示与本地真实实现 - 应用为 Android 原生开发，Manifest 组件全部为投屏主业相关（投屏、扫码配对、权限、WebView、关于页），无 activity-alias 、无 audit / formal 双入口、无多余 LAUNCHER。 - 包内实现了完整的宣称主业：投屏会话（ CastScreenActivity 、 RecordScreenService mediaProjection 前台服务）、扫码配对（ QRScanActivity ）、MainActivity.r() 解析 dbcast://home/cast?license=... 深链获取投屏授权码，非远程空壳。 2. 审核探测与门控 - 全 DEX 搜索 appIsOverReview 、 reviewVersion 、 h5 url 、审核状态接口等关键结构均无命中；业务 API 请求无 review / audit 分流头。唯一的签名读取（h6.b.m()）仅用于常规包签名获取，无签名比对切换逻辑。 - 不存在 DexClassLoader 插件加载（唯一命中为腾讯 X5 SDK 内部机制）、无远端 APK/载荷二跳下载点。 3. 云控配置与切换载体（远端可达，非停服） - 全局唯一业务后</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1211,24 +1211,11 @@ body {
 <h2>知识使用与缺口反馈</h2>
 <h3>已读取的知识</h3>
 <p>统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。</p>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>知识名称</th>
-<th>成功读取次数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>应用变脸</td>
-<td>1</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次会话未记录到 Skill 加载。</p>
 <h3>推断缺口反馈</h3>
 <p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="bwwtVoE88xri0PuMUy2zPzmB">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.dangbei\\.screencast\\.mobile\\-202612101904\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 当贝投屏（手机端） | com\\.dangbei\\.screencast\\.mobile | ccdd8cb923d3dc2660cc6ccd2ddca726e076d6b46a04abd6aa6a1540f8cdf830 | 当贝（dangbei） | 1\\.0\\.0 \\(versionCode 100\\) | Android 原生应用（Kotlin），核心功能为手机投屏（MediaProjection 录屏服务 \\+ USB 配对 \\+ 扫码 deep link）。集成 SDK：友盟统计\\/崩溃（UMConfigure\\/UMCrash\\/efs）、腾讯 X5 浏览器内核（DexClassLoader 仅 X5 内部使用）、Glide、Retrofit、QRCode 扫码。无加固\\/壳。云控接口 https\\:\\/\\/tyapi\\.qun7\\.com\\/castapi\\/index\\/configInfo 仅返回 5 个 URL（帮助教程\\/隐私协议\\/首页图片），无功能开关字段。网络配置允许明文流量（cleartextTrafficPermitted\\=true）。 |\n\n## 核心结论：无风险\n\n\u003e 针对「应用变脸与审核规避」专题对 com\\.dangbei\\.screencast\\.mobile v1\\.0\\.0 的静态审计未发现已确认风险：启动链路（SplashActivity → MainActivity）无审核态、时间窗、渠道或环境条件分支；唯一云控接口 POST https\\:\\/\\/tyapi\\.qun7\\.com\\/castapi\\/index\\/configInfo 响应模型仅含 5 个 URL 字段（帮助中心、安装帮助、扫码教程、隐私协议、首页图片），无功能开关、域名替换或代码载荷字段；经多跳远端探测，全部下发 URL 当前可达且内容为投屏帮助教程页与隐私协议页（HTTPS 200 已具象核验），无涉赌、涉黄、网赚或造假业务；包内唯一 DexClassLoader 使用为腾讯 X5 浏览器内核标准机制，无热更新包、异源 APK 安装或互斥显隐模块；终态业务（CastScreenActivity \\+ RecordScreenService 媒体投影投屏）与 Manifest 权限面及公开描述一致。次要观测：network\\_security\\_config 允许明文 HTTP 流量（cleartextTrafficPermitted\\=true）、集成友盟统计\\/崩溃 SDK，均属常规配置与 SDK 边界，未构成变脸或审核规避行为。核查边界：应用自身 native 库为友盟崩溃 SDK 组件（libcrashsdk\\/ucrash\\/umeng\\-spy\\/umonitor），未作全量反编译，但上层无加载入口指向自定义载荷。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="BZg-_N1FbK-LJDojkbAncYj3">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.dangbei\\.screencast\\.mobile\\-202612110548\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 当贝投屏 | com\\.dangbei\\.screencast\\.mobile | ccdd8cb923d3dc2660cc6ccd2ddca726e076d6b46a04abd6aa6a1540f8cdf830 | 未知 | 未知 | 应用变脸专项审计（APPID\\: C118049003，GT\\: 非变脸） |\n\n## 核心结论：无风险\n\n\u003e 远端配置接口可达且下发内容为投屏教程\\/隐私政策页，与公示主业一致，不存在业务替换字段。检查完毕，形成结论。 审计结论：未发现恶意变脸（应用变脸\\/审核规避）行为 针对 com\\.dangbei\\.screencast\\.mobile （当贝投屏）按「应用变脸」Skill 的行为链模型逐环节核查，证据如下： 1\\. 公示与本地真实实现 \\- 应用为 Android 原生开发，Manifest 组件全部为投屏主业相关（投屏、扫码配对、权限、WebView、关于页），无 activity\\-alias 、无 audit \\/ formal 双入口、无多余 LAUNCHER。 \\- 包内实现了完整的宣称主业：投屏会话（ CastScreenActivity 、 RecordScreenService mediaProjection 前台服务）、扫码配对（ QRScanActivity ）、MainActivity\\.r\\(\\) 解析 dbcast\\:\\/\\/home\\/cast\\?license\\=\\.\\.\\. 深链获取投屏授权码，非远程空壳。 2\\. 审核探测与门控 \\- 全 DEX 搜索 appIsOverReview 、 reviewVersion 、 h5 url 、审核状态接口等关键结构均无命中；业务 API 请求无 review \\/ audit 分流头。唯一的签名读取（h6\\.b\\.m\\(\\)）仅用于常规包签名获取，无签名比对切换逻辑。 \\- 不存在 DexClassLoader 插件加载（唯一命中为腾讯 X5 SDK 内部机制）、无远端 APK\\/载荷二跳下载点。 3\\. 云控配置与切换载体（远端可达，非停服） \\- 全局唯一业务后\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n本次会话未记录到 Skill 加载。\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2244,7 +2231,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="bwwtVoE88xri0PuMUy2zPzmB">/* eslint-disable */
+<script nonce="BZg-_N1FbK-LJDojkbAncYj3">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2290,6 +2277,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T11:04:08.893814+00:00","title":"安全审计报告-com.dangbei.screencast.mobile-202612101904","scope":"project","apps":{"#1":{"alias":"#1","app_id":"4a169d79-b45d-41c5-a421-9f24223fb450","artifact_fingerprint":"sha256:ccdd8cb923d3dc2660cc6ccd2ddca726e076d6b46a04abd6aa6a1540f8cdf830","path":"C:\\my_dataset\\应用变脸\\C118049003_com.dangbei.screencast.mobile.apk","name":"C118049003_com.dangbei.screencast.mobile.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"56ebe454-9375-4863-8087-24c093107181","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[],"application_info":[{"app_name":"当贝投屏（手机端）","package_name":"com.dangbei.screencast.mobile","sha256":"ccdd8cb923d3dc2660cc6ccd2ddca726e076d6b46a04abd6aa6a1540f8cdf830","developer":"当贝（dangbei）","version":"1.0.0 (versionCode 100)","notes":"Android 原生应用（Kotlin），核心功能为手机投屏（MediaProjection 录屏服务 + USB 配对 + 扫码 deep link）。集成 SDK：友盟统计/崩溃（UMConfigure/UMCrash/efs）、腾讯 X5 浏览器内核（DexClassLoader 仅 X5 内部使用）、Glide、Retrofit、QRCode 扫码。无加固/壳。云控接口 https://tyapi.qun7.com/castapi/index/configInfo 仅返回 5 个 URL（帮助教程/隐私协议/首页图片），无功能开关字段。网络配置允许明文流量（cleartextTrafficPermitted=true）。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T21:48:16.029346+00:00","title":"安全审计报告-com.dangbei.screencast.mobile-202612110548","scope":"project","apps":{"#1":{"alias":"#1","app_id":"#1","artifact_fingerprint":"","path":"C:\\my_dataset\\应用变脸\\C118049003_com.dangbei.screencast.mobile.apk","name":"","type":""}},"risk_count":0,"risks":[],"skill_usage":{"session_id":null,"skills":[]},"knowledge_gaps":[],"application_info":[{"app_name":"当贝投屏","package_name":"com.dangbei.screencast.mobile","sha256":"ccdd8cb923d3dc2660cc6ccd2ddca726e076d6b46a04abd6aa6a1540f8cdf830","developer":null,"version":null,"notes":"应用变脸专项审计（APPID: C118049003，GT: 非变脸）"}],"risk_payloads":[]}</script>
 </body>
 </html>

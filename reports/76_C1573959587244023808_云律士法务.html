@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-Jt3NLZ_oyfvqcIaYHjV_GFKG&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-U_12FehTePmKHYQMYAJzrhc6&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.ylsqf.yls-202612101910</title>
+<title>安全审计报告-com.ylsqf.yls-202612110047</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.ylsqf.yls-202612101910</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.ylsqf.yls-202612110047</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1191,14 +1191,14 @@ body {
 <td>com.ylsqf.yls</td>
 <td>未知</td>
 <td>未知</td>
-<td>未知</td>
-<td>Android 原生应用，基于环信（Hyphenate EaseUI，AppKey 1140240618150409#yunlvshi）IM 框架构建的群聊/任务回复类社交应用，集成百度地图、声网 Agora 音视频、微信登录/支付、Bugly、XUpdate、华为 HMS/推送等 SDK。全部业务后端硬编码指向 http://www.ylsqf.com/front/（ApiClient.requestNetGet/requestNetPost），资讯/反馈/收藏页为同域名 uni-app H5（http://www.ylsqf.com/h5）。未发现动态代码加载（DexClassLoader/loadLibrary 无应用侧调用点）、无审核状态接口、无渠道/时间/地域门控、无加密二阶段载荷；XUpdate 更新组件已初始化但应用侧未配置 updateUrl，无实际更新检查入口。usesCleartextTraffic=true。远端 www.ylsqf.com 当前 DNS 解析至 198.18.1.163（保留网段）且 80/443 连接失败，业务后端与 H5 均不可达。</td>
+<td>1.0.0</td>
+<td>Android 原生应用，集成环信 IM（EASEMOB_APPKEY=1140240618150409#yunlvshi）、微信登录/支付、百度地图、Bugly、XUpdate 自更新、华为/小米/OPPO/魅族推送等 SDK；业务后端硬编码为 http://www.ylsqf.com/front/（H5 页面 http://www.ylsqf.com/h5/，图片 OSS https://yunlvshi.oss-cn-hangzhou.aliyuncs.com/），usesCleartextTraffic=true；Manifest 声明 INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES 用于 XUpdate 应用内升级，无加固/壳特征；未发现审核标志、双业务互斥显隐、云控 URL 替换或远程插件加载结构</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对“恶意变脸（应用变脸与审核规避）”专项：在 com.ylsqf.yls（云律士法务）全部 3 个主 DEX 与包内资源范围内，未发现成立的条件化状态切换、远程代码/功能替换或上架信息与真实功能不一致证据链。应用为基于环信 IM 的群聊+任务回复（任务提醒/待回复/已回复，app/chat/replyTask 等）+资讯 H5（同域名 www.ylsqf.com/h5）业务形态，对外名称“云律士法务”与该业务形态一致；唯一服务端下发开关 /getRegisterOpen 的 is_register_open 仅控制登录页“注册账号”入口显隐，属常规注册开放配置，不构成主要业务品类或变现模式切换；XUpdate 更新组件虽初始化（含静默安装能力）但应用侧从未配置 updateUrl、无任何调用入口，属休眠 SDK 能力而非应用行为；未发现 DexClassLoader/System.loadLibrary 等动态加载点与加密载荷。核验边界：远端业务后端 http://www.ylsqf.com/front/ 与 H5 域名当前不可达（DNS 解析 198.18.1.163，连接失败），无法验证运行时服务端是否下发额外门控或内容，此缺口不影响“包内代码未实现变脸机制”的结论。</p>
+<p>针对恶意变脸（应用变脸与审核规避）的专项静态审计未发现已确认风险：应用公示名称为&quot;云律士法务&quot;，包内实现为环信 IM 群聊/单聊 + 资讯 H5 + 任务提醒回复（app/chat/loginUserTaskList、app/chat/replyTask）的单一法律服务平台形态，主入口链路为 SplashActivity→LoginActivity/MainActivity（群聊/资讯/我的三 Tab），未发现审核标志（review/audit/审核字样无业务侧命中）、本地双业务互斥显隐、云控下发任意 URL 全屏替换主页、候选域名池动态切换后端或绕过市场动态加载远程插件/DEX 的结构；自更新仅 XUpdate 常规版本升级（下载 URL 固定指向自有 OSS https://yunlvshi.oss-cn-hangzhou.aliyuncs.com/，服务端下发的 updateAddress 仅拼接文件名），属固定自有后端的常规升级通道，不构成变脸载体。证据边界与缺口：业务后端 www.ylsqf.com 及 ylsqf.com 协议页经多协议探测均连接失败（HTTP RemoteDisconnected / SSL EOF，DNS 解析为保留网段地址 198.18.x.x，疑似本地网络代理拦截或远端停服），资讯 H5（http://www.ylsqf.com/h5/#/pages/news/news）等远端页面的实际内容、以及服务端是否可下发隐藏配置无法远程核验；已排除项：BuildConfig 中残留的 apptest.ylsqf.com 仅为未引用的测试环境常量，非运行时切换逻辑。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1221,14 +1221,14 @@ body {
 <tbody>
 <tr>
 <td>应用变脸</td>
-<td>2</td>
+<td>1</td>
 </tr>
 </tbody>
 </table></div>
 <h3>推断缺口反馈</h3>
 <p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="Jt3NLZ_oyfvqcIaYHjV_GFKG">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.ylsqf\\.yls\\-202612101910\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 云律士法务 | com\\.ylsqf\\.yls | 未知 | 未知 | 未知 | Android 原生应用，基于环信（Hyphenate EaseUI，AppKey 1140240618150409\\#yunlvshi）IM 框架构建的群聊\\/任务回复类社交应用，集成百度地图、声网 Agora 音视频、微信登录\\/支付、Bugly、XUpdate、华为 HMS\\/推送等 SDK。全部业务后端硬编码指向 http\\:\\/\\/www\\.ylsqf\\.com\\/front\\/（ApiClient\\.requestNetGet\\/requestNetPost），资讯\\/反馈\\/收藏页为同域名 uni\\-app H5（http\\:\\/\\/www\\.ylsqf\\.com\\/h5）。未发现动态代码加载（DexClassLoader\\/loadLibrary 无应用侧调用点）、无审核状态接口、无渠道\\/时间\\/地域门控、无加密二阶段载荷；XUpdate 更新组件已初始化但应用侧未配置 updateUrl，无实际更新检查入口。usesCleartextTraffic\\=true。远端 www\\.ylsqf\\.com 当前 DNS 解析至 198\\.18\\.1\\.163（保留网段）且 80\\/443 连接失败，业务后端与 H5 均不可达。 |\n\n## 核心结论：无风险\n\n\u003e 针对“恶意变脸（应用变脸与审核规避）”专项：在 com\\.ylsqf\\.yls（云律士法务）全部 3 个主 DEX 与包内资源范围内，未发现成立的条件化状态切换、远程代码\\/功能替换或上架信息与真实功能不一致证据链。应用为基于环信 IM 的群聊\\+任务回复（任务提醒\\/待回复\\/已回复，app\\/chat\\/replyTask 等）\\+资讯 H5（同域名 www\\.ylsqf\\.com\\/h5）业务形态，对外名称“云律士法务”与该业务形态一致；唯一服务端下发开关 \\/getRegisterOpen 的 is\\_register\\_open 仅控制登录页“注册账号”入口显隐，属常规注册开放配置，不构成主要业务品类或变现模式切换；XUpdate 更新组件虽初始化（含静默安装能力）但应用侧从未配置 updateUrl、无任何调用入口，属休眠 SDK 能力而非应用行为；未发现 DexClassLoader\\/System\\.loadLibrary 等动态加载点与加密载荷。核验边界：远端业务后端 http\\:\\/\\/www\\.ylsqf\\.com\\/front\\/ 与 H5 域名当前不可达（DNS 解析 198\\.18\\.1\\.163，连接失败），无法验证运行时服务端是否下发额外门控或内容，此缺口不影响“包内代码未实现变脸机制”的结论。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 2 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="U_12FehTePmKHYQMYAJzrhc6">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.ylsqf\\.yls\\-202612110047\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 云律士法务 | com\\.ylsqf\\.yls | 未知 | 未知 | 1\\.0\\.0 | Android 原生应用，集成环信 IM（EASEMOB\\_APPKEY\\=1140240618150409\\#yunlvshi）、微信登录\\/支付、百度地图、Bugly、XUpdate 自更新、华为\\/小米\\/OPPO\\/魅族推送等 SDK；业务后端硬编码为 http\\:\\/\\/www\\.ylsqf\\.com\\/front\\/（H5 页面 http\\:\\/\\/www\\.ylsqf\\.com\\/h5\\/，图片 OSS https\\:\\/\\/yunlvshi\\.oss\\-cn\\-hangzhou\\.aliyuncs\\.com\\/），usesCleartextTraffic\\=true；Manifest 声明 INSTALL\\_PACKAGES\\/REQUEST\\_INSTALL\\_PACKAGES 用于 XUpdate 应用内升级，无加固\\/壳特征；未发现审核标志、双业务互斥显隐、云控 URL 替换或远程插件加载结构 |\n\n## 核心结论：无风险\n\n\u003e 针对恶意变脸（应用变脸与审核规避）的专项静态审计未发现已确认风险：应用公示名称为\\\"云律士法务\\\"，包内实现为环信 IM 群聊\\/单聊 \\+ 资讯 H5 \\+ 任务提醒回复（app\\/chat\\/loginUserTaskList、app\\/chat\\/replyTask）的单一法律服务平台形态，主入口链路为 SplashActivity→LoginActivity\\/MainActivity（群聊\\/资讯\\/我的三 Tab），未发现审核标志（review\\/audit\\/审核字样无业务侧命中）、本地双业务互斥显隐、云控下发任意 URL 全屏替换主页、候选域名池动态切换后端或绕过市场动态加载远程插件\\/DEX 的结构；自更新仅 XUpdate 常规版本升级（下载 URL 固定指向自有 OSS https\\:\\/\\/yunlvshi\\.oss\\-cn\\-hangzhou\\.aliyuncs\\.com\\/，服务端下发的 updateAddress 仅拼接文件名），属固定自有后端的常规升级通道，不构成变脸载体。证据边界与缺口：业务后端 www\\.ylsqf\\.com 及 ylsqf\\.com 协议页经多协议探测均连接失败（HTTP RemoteDisconnected \\/ SSL EOF，DNS 解析为保留网段地址 198\\.18\\.x\\.x，疑似本地网络代理拦截或远端停服），资讯 H5（http\\:\\/\\/www\\.ylsqf\\.com\\/h5\\/\\#\\/pages\\/news\\/news）等远端页面的实际内容、以及服务端是否可下发隐藏配置无法远程核验；已排除项：BuildConfig 中残留的 apptest\\.ylsqf\\.com 仅为未引用的测试环境常量，非运行时切换逻辑。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2244,7 +2244,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="Jt3NLZ_oyfvqcIaYHjV_GFKG">/* eslint-disable */
+<script nonce="U_12FehTePmKHYQMYAJzrhc6">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2290,6 +2290,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T11:10:43.206127+00:00","title":"安全审计报告-com.ylsqf.yls-202612101910","scope":"project","apps":{"#1":{"alias":"#1","app_id":"bbc2a4f1-c2f6-4c17-be97-544023206733","artifact_fingerprint":"sha256:e0a43c8b63f4b920a2ff057543cd0ded5220ac74252523a9766cedd31f2c9f0b","path":"C:\\my_dataset\\应用变脸\\C1573959587244023808_com.ylsqf.yls.apk","name":"C1573959587244023808_com.ylsqf.yls.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"8967568a-8317-47e2-904c-ad0d819fb45c","skills":[{"name":"应用变脸","count":2}]},"knowledge_gaps":[],"application_info":[{"app_name":"云律士法务","package_name":"com.ylsqf.yls","sha256":null,"developer":null,"version":null,"notes":"Android 原生应用，基于环信（Hyphenate EaseUI，AppKey 1140240618150409#yunlvshi）IM 框架构建的群聊/任务回复类社交应用，集成百度地图、声网 Agora 音视频、微信登录/支付、Bugly、XUpdate、华为 HMS/推送等 SDK。全部业务后端硬编码指向 http://www.ylsqf.com/front/（ApiClient.requestNetGet/requestNetPost），资讯/反馈/收藏页为同域名 uni-app H5（http://www.ylsqf.com/h5）。未发现动态代码加载（DexClassLoader/loadLibrary 无应用侧调用点）、无审核状态接口、无渠道/时间/地域门控、无加密二阶段载荷；XUpdate 更新组件已初始化但应用侧未配置 updateUrl，无实际更新检查入口。usesCleartextTraffic=true。远端 www.ylsqf.com 当前 DNS 解析至 198.18.1.163（保留网段）且 80/443 连接失败，业务后端与 H5 均不可达。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T16:47:57.353932+00:00","title":"安全审计报告-com.ylsqf.yls-202612110047","scope":"project","apps":{"#1":{"alias":"#1","app_id":"fb8c62f3-41f7-4440-9c11-8860c5e3115a","artifact_fingerprint":"sha256:e0a43c8b63f4b920a2ff057543cd0ded5220ac74252523a9766cedd31f2c9f0b","path":"C:\\my_dataset\\应用变脸\\C1573959587244023808_com.ylsqf.yls.apk","name":"C1573959587244023808_com.ylsqf.yls.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"e6da773e-d5ca-4cc9-8c40-1487fde0d4bc","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[],"application_info":[{"app_name":"云律士法务","package_name":"com.ylsqf.yls","sha256":null,"developer":null,"version":"1.0.0","notes":"Android 原生应用，集成环信 IM（EASEMOB_APPKEY=1140240618150409#yunlvshi）、微信登录/支付、百度地图、Bugly、XUpdate 自更新、华为/小米/OPPO/魅族推送等 SDK；业务后端硬编码为 http://www.ylsqf.com/front/（H5 页面 http://www.ylsqf.com/h5/，图片 OSS https://yunlvshi.oss-cn-hangzhou.aliyuncs.com/），usesCleartextTraffic=true；Manifest 声明 INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES 用于 XUpdate 应用内升级，无加固/壳特征；未发现审核标志、双业务互斥显隐、云控 URL 替换或远程插件加载结构"}],"risk_payloads":[]}</script>
 </body>
 </html>

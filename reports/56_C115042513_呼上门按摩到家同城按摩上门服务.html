@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-XbFtnV8YLE_xQeamJN3Xb2Pa&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-2_Bry0GbXxgShWim949Tyc4O&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.app.hushangmenanmo-202612102023</title>
+<title>安全审计报告-com.app.hushangmenanmo-202612110548</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.app.hushangmenanmo-202612102023</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.app.hushangmenanmo-202612110548</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1190,15 +1190,15 @@ body {
 <td>呼上门按摩到家同城按摩上门服务</td>
 <td>com.app.hushangmenanmo</td>
 <td>de0360b8b620f94804c711529d2d5595d09243bc41c637e244895ddadfb7b6b2</td>
-<td>深圳市好好先生健康管理有限公司（隐私政策声明的运营者）</td>
-<td>1.0.3</td>
-<td>uni-app（DCloud 5.04 编译，appver 1.0.3，appid __UNI__FE06380）混合应用，前端页面打包于 assets/apps/__UNI__FE06380/www；集成三方：uni-app 运行时/Weex、高德地图定位（libAMapSDK_MAP_v10_0_700.so、apikey a1fe52eacfc4184fa9fb228083ff4162）、微信支付（WXPayEntryActivity）、阿里号码认证 SDK（PhoneNumberAuthSDK，libpns-2.14.19-*）、MIIT OAID 识别 SDK（assets/39285EFA.dex 加密载荷经 lib39285EFA.so/jdog loader 解密加载，XOR 8 字节密钥 ab1234cd 静态还原确认为 com.bun.miitmdid，含 root/Xposed 反分析检测）。业务后端硬编码 https://services.hushangmen.com/，usesCleartextTraffic=true，声明 INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES 权限但业务层未发现安装调用。</td>
+<td>未知</td>
+<td>未知</td>
+<td>应用变脸专项审计（APPID: C115042513，GT: 非变脸）</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对应用变脸专项审计：未发现应用变脸（审核规避）行为。包内全部业务为 uni-app 预置的上门按摩预约功能（首页/技师/项目/订单/我的五个 tab，技师广场、服务商城、预约下单、微信支付、退款售后等），页面标题与文案（&quot;呼上门按摩&quot;、&quot;上门服务时间&quot;、&quot;技师&quot;等）与应用名&quot;呼上门按摩到家同城按摩上门服务&quot;及隐私政策声明业务一致；业务后端硬编码为 https://services.hushangmen.com/（远端可达，返回 {&quot;xx&quot;:&quot;呼上门&quot;}，隐私政策 2025-08-20 由深圳市好好先生健康管理有限公司发布），未发现审核状态接口、渠道/地域/时间/账号门控、云端开关控制入口显隐、业务域名替换、wgt/整包热更新或远程网页替换逻辑；无涉赌、涉黄、网赚等异化内容关键词。重点穿透核查了加密载荷 assets/39285EFA.dex 与 lib39285EFA.so（jdog loader）：静态还原（8 字节 XOR 密钥 ab1234cd）确认其内容为工信部 MIIT OAID SDK（com.bun.miitmdid 及各厂商 supplier），由 DCloud 框架（DCLoudApplicationImpl#onCreate、DeviceFeatureImpl#execute）按 PdrUtil.isSupportOaid() 条件反射调用以获取 OAID，属三方 SDK 常规加固载体，业务层未消费其加载能力，不构成应用行为。覆盖边界：未做动态运行验证（静态证据已足以闭环）；远端业务接口具体返回内容（下单、技师数据）属服务端动态内容，未逐一探测；DCloud 广告组件 io.dcloud.sdk.* 存在于框架代码但业务层未发现广告位调用。</p>
+<p>审计结论：未发现恶意变脸（应用变脸与审核规避）行为 按「应用变脸」Skill 对 com.app.hushangmenanmo （uni-app/DCloud 框架，版本 1.0.3，应用名「呼上门按摩到家同城按摩上门服务」）进行了全链路静态核查，未发现变脸结构，未登记风险。 核查依据 1. 切换触发条件与审核探测 —— 不存在 - 主业务脚本 app-service.js 全文无 appIsOverReview / reviewVersion / isReview 等审核状态字段，无“审核”字样，无隐藏双击/口令入口、时间窗延迟或环境检测门控；请求头仅携带 api-name=platform （固定 &quot;app&quot; ，登录渠道参数固定 &quot;huawei&quot; ），非审核标记。 - Manifest 无 audit / formal 双入口，无任何 activity-alias 伪装图标。 2. 切换载体 —— 不存在远程替换结构 - 后端唯一固定：So 配置 中 apiUrl:&quot;https://services.hushangmen.com/&quot; （域名自有 hushangmen.com ，探测可达，返回 {&quot;xx&quot;:&quot;呼上门&quot;} ），未发现候选域名池、动态域名覆写或 eval / Function 动态执行。 - 无 wgt 热更新、无远程插件 DEX 加载、无 WebView 全屏 URL 替换本地主页；唯一引用外部 link 的地方是首页轮播图： link.includes(&quot;pages&quot;) 则站内跳转，否则仅 uni.previewImage 预览图片，不注入外部 URL 页面。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1211,24 +1211,11 @@ body {
 <h2>知识使用与缺口反馈</h2>
 <h3>已读取的知识</h3>
 <p>统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。</p>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>知识名称</th>
-<th>成功读取次数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>应用变脸</td>
-<td>1</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次会话未记录到 Skill 加载。</p>
 <h3>推断缺口反馈</h3>
 <p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="XbFtnV8YLE_xQeamJN3Xb2Pa">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.app\\.hushangmenanmo\\-202612102023\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 呼上门按摩到家同城按摩上门服务 | com\\.app\\.hushangmenanmo | de0360b8b620f94804c711529d2d5595d09243bc41c637e244895ddadfb7b6b2 | 深圳市好好先生健康管理有限公司（隐私政策声明的运营者） | 1\\.0\\.3 | uni\\-app（DCloud 5\\.04 编译，appver 1\\.0\\.3，appid \\_\\_UNI\\_\\_FE06380）混合应用，前端页面打包于 assets\\/apps\\/\\_\\_UNI\\_\\_FE06380\\/www；集成三方：uni\\-app 运行时\\/Weex、高德地图定位（libAMapSDK\\_MAP\\_v10\\_0\\_700\\.so、apikey a1fe52eacfc4184fa9fb228083ff4162）、微信支付（WXPayEntryActivity）、阿里号码认证 SDK（PhoneNumberAuthSDK，libpns\\-2\\.14\\.19\\-\\*）、MIIT OAID 识别 SDK（assets\\/39285EFA\\.dex 加密载荷经 lib39285EFA\\.so\\/jdog loader 解密加载，XOR 8 字节密钥 ab1234cd 静态还原确认为 com\\.bun\\.miitmdid，含 root\\/Xposed 反分析检测）。业务后端硬编码 https\\:\\/\\/services\\.hushangmen\\.com\\/，usesCleartextTraffic\\=true，声明 INSTALL\\_PACKAGES\\/REQUEST\\_INSTALL\\_PACKAGES 权限但业务层未发现安装调用。 |\n\n## 核心结论：无风险\n\n\u003e 针对应用变脸专项审计：未发现应用变脸（审核规避）行为。包内全部业务为 uni\\-app 预置的上门按摩预约功能（首页\\/技师\\/项目\\/订单\\/我的五个 tab，技师广场、服务商城、预约下单、微信支付、退款售后等），页面标题与文案（\\\"呼上门按摩\\\"、\\\"上门服务时间\\\"、\\\"技师\\\"等）与应用名\\\"呼上门按摩到家同城按摩上门服务\\\"及隐私政策声明业务一致；业务后端硬编码为 https\\:\\/\\/services\\.hushangmen\\.com\\/（远端可达，返回 \\{\\\"xx\\\"\\:\\\"呼上门\\\"\\}，隐私政策 2025\\-08\\-20 由深圳市好好先生健康管理有限公司发布），未发现审核状态接口、渠道\\/地域\\/时间\\/账号门控、云端开关控制入口显隐、业务域名替换、wgt\\/整包热更新或远程网页替换逻辑；无涉赌、涉黄、网赚等异化内容关键词。重点穿透核查了加密载荷 assets\\/39285EFA\\.dex 与 lib39285EFA\\.so（jdog loader）：静态还原（8 字节 XOR 密钥 ab1234cd）确认其内容为工信部 MIIT OAID SDK（com\\.bun\\.miitmdid 及各厂商 supplier），由 DCloud 框架（DCLoudApplicationImpl\\#onCreate、DeviceFeatureImpl\\#execute）按 PdrUtil\\.isSupportOaid\\(\\) 条件反射调用以获取 OAID，属三方 SDK 常规加固载体，业务层未消费其加载能力，不构成应用行为。覆盖边界：未做动态运行验证（静态证据已足以闭环）；远端业务接口具体返回内容（下单、技师数据）属服务端动态内容，未逐一探测；DCloud 广告组件 io\\.dcloud\\.sdk\\.\\* 存在于框架代码但业务层未发现广告位调用。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="2_Bry0GbXxgShWim949Tyc4O">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.app\\.hushangmenanmo\\-202612110548\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 呼上门按摩到家同城按摩上门服务 | com\\.app\\.hushangmenanmo | de0360b8b620f94804c711529d2d5595d09243bc41c637e244895ddadfb7b6b2 | 未知 | 未知 | 应用变脸专项审计（APPID\\: C115042513，GT\\: 非变脸） |\n\n## 核心结论：无风险\n\n\u003e 审计结论：未发现恶意变脸（应用变脸与审核规避）行为 按「应用变脸」Skill 对 com\\.app\\.hushangmenanmo （uni\\-app\\/DCloud 框架，版本 1\\.0\\.3，应用名「呼上门按摩到家同城按摩上门服务」）进行了全链路静态核查，未发现变脸结构，未登记风险。 核查依据 1\\. 切换触发条件与审核探测 —— 不存在 \\- 主业务脚本 app\\-service\\.js 全文无 appIsOverReview \\/ reviewVersion \\/ isReview 等审核状态字段，无“审核”字样，无隐藏双击\\/口令入口、时间窗延迟或环境检测门控；请求头仅携带 api\\-name\\=platform （固定 \\\"app\\\" ，登录渠道参数固定 \\\"huawei\\\" ），非审核标记。 \\- Manifest 无 audit \\/ formal 双入口，无任何 activity\\-alias 伪装图标。 2\\. 切换载体 —— 不存在远程替换结构 \\- 后端唯一固定：So 配置 中 apiUrl\\:\\\"https\\:\\/\\/services\\.hushangmen\\.com\\/\\\" （域名自有 hushangmen\\.com ，探测可达，返回 \\{\\\"xx\\\"\\:\\\"呼上门\\\"\\} ），未发现候选域名池、动态域名覆写或 eval \\/ Function 动态执行。 \\- 无 wgt 热更新、无远程插件 DEX 加载、无 WebView 全屏 URL 替换本地主页；唯一引用外部 link 的地方是首页轮播图： link\\.includes\\(\\\"pages\\\"\\) 则站内跳转，否则仅 uni\\.previewImage 预览图片，不注入外部 URL 页面。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n本次会话未记录到 Skill 加载。\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2244,7 +2231,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="XbFtnV8YLE_xQeamJN3Xb2Pa">/* eslint-disable */
+<script nonce="2_Bry0GbXxgShWim949Tyc4O">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2290,6 +2277,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T12:23:55.231660+00:00","title":"安全审计报告-com.app.hushangmenanmo-202612102023","scope":"project","apps":{"#1":{"alias":"#1","app_id":"a638d6f1-6238-4400-aa83-cf4c81c8d6fa","artifact_fingerprint":"sha256:de0360b8b620f94804c711529d2d5595d09243bc41c637e244895ddadfb7b6b2","path":"C:\\my_dataset\\应用变脸\\C115042513_com.app.hushangmenanmo.apk","name":"C115042513_com.app.hushangmenanmo.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"2cca1f8c-c5d0-4e4d-a81e-967eb1e4be9f","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[],"application_info":[{"app_name":"呼上门按摩到家同城按摩上门服务","package_name":"com.app.hushangmenanmo","sha256":"de0360b8b620f94804c711529d2d5595d09243bc41c637e244895ddadfb7b6b2","developer":"深圳市好好先生健康管理有限公司（隐私政策声明的运营者）","version":"1.0.3","notes":"uni-app（DCloud 5.04 编译，appver 1.0.3，appid __UNI__FE06380）混合应用，前端页面打包于 assets/apps/__UNI__FE06380/www；集成三方：uni-app 运行时/Weex、高德地图定位（libAMapSDK_MAP_v10_0_700.so、apikey a1fe52eacfc4184fa9fb228083ff4162）、微信支付（WXPayEntryActivity）、阿里号码认证 SDK（PhoneNumberAuthSDK，libpns-2.14.19-*）、MIIT OAID 识别 SDK（assets/39285EFA.dex 加密载荷经 lib39285EFA.so/jdog loader 解密加载，XOR 8 字节密钥 ab1234cd 静态还原确认为 com.bun.miitmdid，含 root/Xposed 反分析检测）。业务后端硬编码 https://services.hushangmen.com/，usesCleartextTraffic=true，声明 INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES 权限但业务层未发现安装调用。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T21:48:14.365978+00:00","title":"安全审计报告-com.app.hushangmenanmo-202612110548","scope":"project","apps":{"#1":{"alias":"#1","app_id":"#1","artifact_fingerprint":"","path":"C:\\my_dataset\\应用变脸\\C115042513_com.app.hushangmenanmo.apk","name":"","type":""}},"risk_count":0,"risks":[],"skill_usage":{"session_id":null,"skills":[]},"knowledge_gaps":[],"application_info":[{"app_name":"呼上门按摩到家同城按摩上门服务","package_name":"com.app.hushangmenanmo","sha256":"de0360b8b620f94804c711529d2d5595d09243bc41c637e244895ddadfb7b6b2","developer":null,"version":null,"notes":"应用变脸专项审计（APPID: C115042513，GT: 非变脸）"}],"risk_payloads":[]}</script>
 </body>
 </html>

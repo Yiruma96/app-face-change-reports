@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-NQvkLlcSXwJYwd_hTVi30xIq&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-VWS-kT8L1L4vD7n09G5X7yWU&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.tzqfl-202612101816</title>
+<title>安全审计报告-com.tzqfl-202612110548</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.tzqfl-202612101816</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.tzqfl-202612110548</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1191,497 +1191,31 @@ body {
 <td>com.tzqfl</td>
 <td>28e33996dacbb6a976870deec47e81d275854250f5f64723a669365ff30b7610</td>
 <td>未知</td>
-<td>5.3.7 (verCode 106)</td>
-<td>React Native 电商返利应用（淘宝/京东联盟导购+集分宝返利模式），集成淘宝联盟/阿里百川、微信/QQ登录分享、阿里号码认证、友盟推送等 SDK，使用 360 加固（libjiagu）与 mosome 反分析组件；核心业务后端 https://app.tzqfl.cn/，WebSocket socket.ujuec.com，内置经 OSS 加密配置的备用域名热切换通道（dmain.oss-cn-beijing.aliyuncs.com/yyds/、buas.oss-cn-shanghai.aliyuncs.com/xzdm/）</td>
+<td>未知</td>
+<td>应用变脸专项审计（APPID: C100454153，GT: 变脸涉赌）</td>
 </tr>
 </tbody>
 </table></div>
-<h2>核心结论：<text agsec-attr="totalrisk">中风险</text></h2>
+<h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>该应用存在已确认的恶意变脸（审核规避）机制：React Native 主业务包（assets/index.android.bundle）内置云控审核门控——服务端 api/config/appConfig 下发的 ai_and_review/ai_ios_review 字段结合审核版本号构成 isAndReview/isIosReview 判定，审核态时统一请求头携带 review:1 标记由服务端下发差异化响应，并条件化隐藏订单筛选列、宝贝评价、消息中心、提现记录、分享/邀请、&quot;购买返利&quot;等主要变现与业务入口；同时内置经 AES(PBKDF2-SHA512,999轮) 加密的 OSS 备用域名配置通道（远端探测已成功解密出 domains 列表：https://app1.tzqfl1.cn/、https://cloud.youjudianshang.com:449/、https://app506.sqydao.com/，当前均返回 403 无法确认落地业务内容），支持全局业务后端热切换。登记风险 R-001（medium/review_evasion_mutation）。证据边界：本次为静态分析与远端配置探测，未观察到审核门控开关实际开启状态，远端 403 未下发实际差异内容；未进行真机动态运行验证，主 DEX 因加固壳（libjiagu/StubApp）仅做了入口层面的确认。</p>
+<p>远端核验已完成，可以形成结论。 审计结论：未发现构成“应用变脸”的恶意行为 应用概况 ： com.tzqfl ，应用名 “淘赚钱返利” ，React Native 架构（ assets/index.android.bundle 承载全部业务逻辑），包体使用梆梆/爱加密类加固壳（ com.stub.StubApp 、 libjiagu.so ），集成阿里淘宝联盟、京东联盟、拼多多、友盟推送、阿里号码认证等 SDK。 排查过程与发现 1. Manifest 层 ：无 activity-alias 多套桌面图标、无 audit / formal 双入口组件，声明的组件均为常规业务与推送/WebView 容器。 2. 审核探测与门控 （bundle 内实锤存在，但性质不构成变脸）： - 云控配置接口 api/config/appConfig 下发 ai ios review / ai and review 与 ai ios check version / ai and check version ，在 配置 Store 中计算 isIosReview / isAndReview ； - 审核态下隐藏的入口为： Rebate （余额提现）、 ShareGet （推广赚）、 CenterOfRights （权益中心/升级）、消息中心、“推荐理由”、 needTuiJian 等——全部是 返利/提现主业自身的次级入口 ； - 依据判定规则：应用名“淘赚钱返利”已在公开定位中明示“赚钱/返利”属性，审核开关仅收敛红包提现与推荐入口， 未引入刷单、博彩、命理、造假等异质业务 ，属于规则明确排除的</p>
 </blockquote>
 <h2>风险总览</h2>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>编号</th>
-<th>风险类型</th>
-<th>风险行为</th>
-<th>严重程度</th>
-<th>一句话描述</th>
-<th>操作</th>
-</tr>
-</thead>
-<tbody>
-<tr agsec-risk="record">
-<td agsec-risk="id">R-001</td>
-<td agsec-risk="type">审核规避与变异</td>
-<td agsec-risk="action">云控审核门控条件化隐藏业务入口并支持全局业务后端热切换</td>
-<td agsec-risk="level">中</td>
-<td agsec-risk="desc">React Native 应用&quot;淘赚钱返利&quot;（com.tzqfl）通过服务端云控字段 ai_and_review/ai_ios_review 结合版本号判定审核态，在请求头携带 review 标记并条件化隐藏订单筛选、评论、消息中心、提现记录等业务入口；同时内置经 OSS 加密配置的备用业务后端域名列表（app1.tzqfl1.cn、cloud.youjudianshang.com:449、app506.sqydao.com 等），支持全局业务后端热切换，构成审核前后条件化隐藏与后端热切换的变脸机制。</td>
-<td agsec-risk="action" class="report-risk-action"><div class="report-risk-actions" data-risk-id="R-001"><a class="report-action-button" data-risk-detail-link href="#risk-detail-R-001" aria-label="查看 R-001 的风险详情">查看详情</a>
-<!-- ARKAUDIT_RISK_ACTION_SLOT: 在此注释后添加第二个按钮，复用 report-action-button 样式；按钮会排列在“查看详情”下方。 Add the second action here using class="report-action-button". -->
-</div></td>
-</tr>
-</tbody>
-</table></div>
-<p><em>严重程度分级：高 / 中 / 低</em></p>
+<blockquote>
+<p>当前应用没有持久化的已确认风险。</p>
+</blockquote>
 <h2>风险详细分析</h2>
-<hr />
-<h3 id="risk-detail-R-001" class="report-risk-detail" tabindex="-1">R-001：云控审核门控条件化隐藏业务入口并支持全局业务后端热切换</h3>
-<div class="blog-risk-article" data-risk-id="R-001">
-<div class="blog-risk-meta"><span class="blog-badge blog-badge--warning">中危</span><span class="blog-badge blog-badge--family">审核规避与变异</span></div>
-
-<div class="blog-verdict-box"><div class="blog-verdict-box__title">结论摘要</div><p><strong>核心判定：</strong> 该 React Native 应用&quot;淘赚钱返利&quot;（com.tzqfl）通过云控字段 ai_and_review/ai_ios_review 联合版本号匹配判定审核态，审核期条件化隐藏订单筛选、评论、消息中心、提现记录等业务入口，并内置经 OSS 加密配置的备用业务后端域名列表支持全局后端热切换，构成审核前后条件化隐藏与变脸机制。</p><p><strong>风险依据：</strong> 依据华为应用市场《应用审核指南》4.1（提交审核时隐藏内容、上架后通过技术手段展示或变更主要功能）与工信部《关于进一步提升移动互联网应用服务能力的通知》二（二）5（禁止以热更新、热切换方式擅自更改 APP 主要功能），该门控隐藏与后端热切换链路构成违规。</p><p><strong>分析边界：</strong> 本次静态分析与远端探测均未观察到 ai_and_review 开关实际开启，审核态触发与后端热切换的真实生效依赖服务端下发条件，属未决远端条件。</p></div>
-<div class="blog-walkthrough"><section class="blog-step"><div class="blog-step__header"><span class="blog-step__num">Step 1</span><h4>云控门控与审核态判定</h4></div><p>index.android.bundle 先预置云控默认值 ai_and_review:0 与空审核版本号 ai_and_check_version，再以 isAndReview = !IS_IOS &amp;&amp; sets.ai_and_review==1 &amp;&amp; appVersion==sets.ai_and_check_version 进行运行时判定；仅当服务端 api/config/appConfig 下发开关置 1 且当前版本号匹配指定审核版本时，应用才进入审核伪装态。</p><figure class="blog-code-figure"><figcaption class="blog-code-figure__caption"><span class="blog-code-figure__title">云控默认值预置与版本号匹配的审核态判定逻辑</span><code class="blog-code-figure__source" title="assets/index.android.bundle#L779 + assets/index.android.bundle#L776">assets/index.android.bundle#L779 + assets/index.android.bundle#L776</code></figcaption><div class="report-code-block" data-raw-code="...
-(0,c.default)(this,t),this.defaultSet={
-ai_moneyminimun:10,ai_fee:0,ai_appname:&#x27;&#x27;,ai_applogo:&#x27;&#x27;,ai_and_review:0,ai_and_check_version:&#x27;&#x27;,ai_ios_review:0,ai_ios_check_version:&#x27;&#x27;,ai_login_required:1,ai_open_ws:1,ai_open_pr_ws:1,ai_rebatename:&#x27;\u96c6\u5206\u5b9d&#x27;,ai_rebateunit:&#x27;\u4e2a&#x27;,
-...
-,{
-key:&quot;isIosReview&quot;,get:function(){
-return b.IS_IOS&amp;&amp;1==this.sets.ai_ios_review&amp;&amp;b.default.appVersion==this.sets.ai_ios_check_version
-}
-}
-,{
-key:&quot;isAndReview&quot;,get:function(){
-return!b.IS_IOS&amp;&amp;1==this.sets.ai_and_review&amp;&amp;b.default.appVersion==this.sets.ai_and_check_version
-}
-}
-,{
-key:&quot;updateConfigByNet&quot;,value:function(){
-var t=this;
-return S.apiConfig.appConfig().then(function(_){
-if(_&amp;&amp;!1===_.isError&amp;&amp;_.result.data){
-var n=_.result.data;
-return t.updateSets(n),t.initOther(n),t.isAndReview&amp;&amp;N.optionStore.initNeedTJByAndView(),v.default.set(h.default.INDEX_SETTING,n),w.mq_clientId||w.default.init(),n
-}
-return!1
-}
-...
-key:&quot;initSet&quot;,value:function(){
-var t=this;
-v.default.get(h.default.INDEX_SETTING).then(function(_){
-null!=_?(t.updateSets(_),t.initOther(_)):&#x27;ios&#x27;===j.Platform.OS&amp;&amp;t.updateConfigByNet()
-}
-).catch(function(_){
-t.updateConfigByNet()
-}
-)
-}
-...
-
-...
-key:&quot;setNeedTuiJian&quot;,value:function(t){
-var n=arguments.length&gt;1&amp;&amp;void 0!==arguments[1]&amp;&amp;arguments[1];
-this.needTuiJian=t,n||x.default.set(q.default.NEED_TUI_JIAN,t)
-}
-...
-key:&quot;resetStore&quot;,value:function(){
-this.initDarkTheme(),this.initNeedDialog(),this.initNeedEwm(),this.initNeedTuiJian(),this.initNeedPush(),this.initShareWithDown(),this.initNotiChannelState()
-}
-}
-...
-key:&quot;initNeedTuiJian&quot;,value:function(){
-var t=this;
-x.default.get(q.default.NEED_TUI_JIAN).then(function(n){
-null!=n?t.setNeedTuiJian(n):$.default.isAndReview&amp;&amp;t.setNeedTuiJian(!1,!0)
-}
-)
-}
-...
-),U=(0,V.default)(P.prototype,&quot;needTuiJian&quot;,[p],{
-configurable:!0,enumerable:!0,writable:!0,initializer:function(){
-return!0
-}
-}
-..."><div class="report-code-block__frame"><div class="report-code-block__toolbar"><span class="report-code-block__language">text</span><button type="button" class="report-code-block__copy" title="复制代码" aria-label="复制代码"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button></div><pre><code>...
-(0,c.default)(this,t),this.defaultSet={
-ai_moneyminimun:10,ai_fee:0,ai_appname:&#39;&#39;,ai_applogo:&#39;&#39;,ai_and_review:0,ai_and_check_version:&#39;&#39;,ai_ios_review:0,ai_ios_check_version:&#39;&#39;,ai_login_required:1,ai_open_ws:1,ai_open_pr_ws:1,ai_rebatename:&#39;\u96c6\u5206\u5b9d&#39;,ai_rebateunit:&#39;\u4e2a&#39;,
-...
-,{
-key:&quot;isIosReview&quot;,get:function(){
-return b.IS_IOS&amp;&amp;1==this.sets.ai_ios_review&amp;&amp;b.default.appVersion==this.sets.ai_ios_check_version
-}
-}
-,{
-key:&quot;isAndReview&quot;,get:function(){
-return!b.IS_IOS&amp;&amp;1==this.sets.ai_and_review&amp;&amp;b.default.appVersion==this.sets.ai_and_check_version
-}
-}
-,{
-key:&quot;updateConfigByNet&quot;,value:function(){
-var t=this;
-return S.apiConfig.appConfig().then(function(_){
-if(_&amp;&amp;!1===_.isError&amp;&amp;_.result.data){
-var n=_.result.data;
-return t.updateSets(n),t.initOther(n),t.isAndReview&amp;&amp;N.optionStore.initNeedTJByAndView(),v.default.set(h.default.INDEX_SETTING,n),w.mq_clientId||w.default.init(),n
-}
-return!1
-}
-...
-key:&quot;initSet&quot;,value:function(){
-var t=this;
-v.default.get(h.default.INDEX_SETTING).then(function(_){
-null!=_?(t.updateSets(_),t.initOther(_)):&#39;ios&#39;===j.Platform.OS&amp;&amp;t.updateConfigByNet()
-}
-).catch(function(_){
-t.updateConfigByNet()
-}
-)
-}
-...
-
-...
-key:&quot;setNeedTuiJian&quot;,value:function(t){
-var n=arguments.length&gt;1&amp;&amp;void 0!==arguments[1]&amp;&amp;arguments[1];
-this.needTuiJian=t,n||x.default.set(q.default.NEED_TUI_JIAN,t)
-}
-...
-key:&quot;resetStore&quot;,value:function(){
-this.initDarkTheme(),this.initNeedDialog(),this.initNeedEwm(),this.initNeedTuiJian(),this.initNeedPush(),this.initShareWithDown(),this.initNotiChannelState()
-}
-}
-...
-key:&quot;initNeedTuiJian&quot;,value:function(){
-var t=this;
-x.default.get(q.default.NEED_TUI_JIAN).then(function(n){
-null!=n?t.setNeedTuiJian(n):$.default.isAndReview&amp;&amp;t.setNeedTuiJian(!1,!0)
-}
-)
-}
-...
-),U=(0,V.default)(P.prototype,&quot;needTuiJian&quot;,[p],{
-configurable:!0,enumerable:!0,writable:!0,initializer:function(){
-return!0
-}
-}
-...</code></pre></div></div></figure></section><section class="blog-step"><div class="blog-step__header"><span class="blog-step__num">Step 2</span><h4>请求标记与业务入口隐藏</h4></div><p>审核态一经判定即产生两条消费链路：其一，统一请求头携带 review: isIosReview||isAndReview?1:0 向服务端上报审核态，使服务端可按审核态下发差异化业务配置与响应；其二，订单/商城页头部在审核态将&quot;我的订单&quot;筛选列组件替换为纯文本标题，同类门控还控制评论/推荐模块、消息中心、提现记录、分享与&quot;购买返利&quot;按钮等入口的互斥显隐。</p><figure class="blog-code-figure"><figcaption class="blog-code-figure__caption"><span class="blog-code-figure__title">统一请求头携带 review 审核标记上报服务端</span><code class="blog-code-figure__source" title="assets/index.android.bundle#L667">assets/index.android.bundle#L667</code></figcaption><div class="report-code-block" data-raw-code="...
-,be=function(){
-var t,n,u,o,s,l,f,p,h,v,y,b,k,O,D,x,I,A,E,S,j,C,T,N,M,R,L,B,U,q,J=arguments;
-return c.default.async(function(G){
-for(;
-;
-)switch(G.prev=G.next){
-case 0:return t=J.length&gt;0&amp;&amp;void 0!==J[0]?J[0]:{
-url:&#x27;&#x27;
-}
-,n=t.method,u=void 0===n?&#x27;post&#x27;:n,o=t.version,s=void 0===o?1:o,l=t.params,f=void 0===l?{
-}
-:l,p=t.data,h=t.headers,v=void 0===h?{
-}
-:h,y=t.cache,b=void 0!==y&amp;&amp;y,k=t.url,O=void 0===k?&#x27;&#x27;:k,D=t.returnAll,x=void 0!==D&amp;&amp;D,I=t.needLogin,A=void 0===I||I,G.prev=1,G.next=4,c.default.awrap(ve());
-...
-case 18:return-1!=O.indexOf(&#x27;api/config/appConfig&#x27;)||C||ge(),q={
-method:u,returnAll:x,needLogin:A,url:U,cache:b,params:f,data:p,headers:F(F({
-}
-,v),{
-}
-,{
-utk:j,version:s,ext:C,model:T,idfa:N,utdid:M,atag:R,pdtk:L,review:w.default.isIosReview||w.default.isAndReview?1:0,&#x27;User-Agent&#x27;:B
-}
-)
-}
-,G.abrupt(&quot;return&quot;,new Promise(function(t,n){
-pe(q,S).then(function(n){
-...
-,request:be,normalRequest:function(){
-..."><div class="report-code-block__frame"><div class="report-code-block__toolbar"><span class="report-code-block__language">text</span><button type="button" class="report-code-block__copy" title="复制代码" aria-label="复制代码"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button></div><pre><code>...
-,be=function(){
-var t,n,u,o,s,l,f,p,h,v,y,b,k,O,D,x,I,A,E,S,j,C,T,N,M,R,L,B,U,q,J=arguments;
-return c.default.async(function(G){
-for(;
-;
-)switch(G.prev=G.next){
-case 0:return t=J.length&gt;0&amp;&amp;void 0!==J[0]?J[0]:{
-url:&#39;&#39;
-}
-,n=t.method,u=void 0===n?&#39;post&#39;:n,o=t.version,s=void 0===o?1:o,l=t.params,f=void 0===l?{
-}
-:l,p=t.data,h=t.headers,v=void 0===h?{
-}
-:h,y=t.cache,b=void 0!==y&amp;&amp;y,k=t.url,O=void 0===k?&#39;&#39;:k,D=t.returnAll,x=void 0!==D&amp;&amp;D,I=t.needLogin,A=void 0===I||I,G.prev=1,G.next=4,c.default.awrap(ve());
-...
-case 18:return-1!=O.indexOf(&#39;api/config/appConfig&#39;)||C||ge(),q={
-method:u,returnAll:x,needLogin:A,url:U,cache:b,params:f,data:p,headers:F(F({
-}
-,v),{
-}
-,{
-utk:j,version:s,ext:C,model:T,idfa:N,utdid:M,atag:R,pdtk:L,review:w.default.isIosReview||w.default.isAndReview?1:0,&#39;User-Agent&#39;:B
-}
-)
-}
-,G.abrupt(&quot;return&quot;,new Promise(function(t,n){
-pe(q,S).then(function(n){
-...
-,request:be,normalRequest:function(){
-...</code></pre></div></div></figure><figure class="blog-code-figure"><figcaption class="blog-code-figure__caption"><span class="blog-code-figure__title">审核态下订单筛选等业务入口被替换隐藏</span><code class="blog-code-figure__source" title="assets/index.android.bundle#L1514">assets/index.android.bundle#L1514</code></figcaption><div class="report-code-block" data-raw-code="...
-return(0,o.default)(this,n),f=this,s=n,y=[t],s=(0,u.default)(s),(l=(0,c.default)(f,S()?Reflect.construct(s,y||[],(0,u.default)(f).constructor):s.apply(f,y))).curtType=l.props.columnSelected,l._searchOrder=function(){
-b.default.NavigateJump(&#x27;OrderSearch&#x27;,{
-orderType:l.curtType,isZY:l.props.isZY
-}
-)
-}
-,l._headerRight=function(){
-var t=l.props.showSearch,n=void 0===t||t,o=p.default.createElement(O.default,{
-onPress:l._searchOrder,style:{
-padding:5
-}
-}
-,p.default.createElement(v.default,{
-source:r(d[17])
-}
-));
-return n?o:null
-}
-,l._onChangeType=function(t){
-l.props.changeType&amp;&amp;l.props.changeType(t),l.curtType=t
-}
-,l
-}
-return(0,f.default)(n,t),(0,l.default)(n,[{
-key:&quot;render&quot;,value:function(){
-var t=this.props,n=t.navigation,o=t.columnSelected,l=t.closeToKey;
-return p.default.createElement(s.View,null,p.default.createElement(y.default,{
-backType:&#x27;black&#x27;,closeToKey:l,navigation:n,headerTitle:_.default.isAndReview?&#x27;\u6211\u7684\u8ba2\u5355&#x27;:p.default.createElement(h.default,{
-selected:o,onChange:this._onChangeType
-}
-),headerRight:this._headerRight()
-}
-))
-}
-..."><div class="report-code-block__frame"><div class="report-code-block__toolbar"><span class="report-code-block__language">text</span><button type="button" class="report-code-block__copy" title="复制代码" aria-label="复制代码"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button></div><pre><code>...
-return(0,o.default)(this,n),f=this,s=n,y=[t],s=(0,u.default)(s),(l=(0,c.default)(f,S()?Reflect.construct(s,y||[],(0,u.default)(f).constructor):s.apply(f,y))).curtType=l.props.columnSelected,l._searchOrder=function(){
-b.default.NavigateJump(&#39;OrderSearch&#39;,{
-orderType:l.curtType,isZY:l.props.isZY
-}
-)
-}
-,l._headerRight=function(){
-var t=l.props.showSearch,n=void 0===t||t,o=p.default.createElement(O.default,{
-onPress:l._searchOrder,style:{
-padding:5
-}
-}
-,p.default.createElement(v.default,{
-source:r(d[17])
-}
-));
-return n?o:null
-}
-,l._onChangeType=function(t){
-l.props.changeType&amp;&amp;l.props.changeType(t),l.curtType=t
-}
-,l
-}
-return(0,f.default)(n,t),(0,l.default)(n,[{
-key:&quot;render&quot;,value:function(){
-var t=this.props,n=t.navigation,o=t.columnSelected,l=t.closeToKey;
-return p.default.createElement(s.View,null,p.default.createElement(y.default,{
-backType:&#39;black&#39;,closeToKey:l,navigation:n,headerTitle:_.default.isAndReview?&#39;\u6211\u7684\u8ba2\u5355&#39;:p.default.createElement(h.default,{
-selected:o,onChange:this._onChangeType
-}
-),headerRight:this._headerRight()
-}
-))
-}
-...</code></pre></div></div></figure></section><section class="blog-step"><div class="blog-step__header"><span class="blog-step__num">Step 3</span><h4>备用后端域名热切换</h4></div><p>同一 bundle 还内置备用域名链：checkOssUrl1/checkOssUrl2 请求 https://dmain.oss-cn-beijing.aliyuncs.com/yyds/{appKey}（备用 https://buas.oss-cn-shanghai.aliyuncs.com/xzdm/{appKey}，响应体以首字符偏移标记），以 AES(PBKDF2-SHA512,999轮) 解出 {&quot;domains&quot;:[...]} 域名列表，随后 checkBackUrl 在当前 app.tzqfl.cn 请求失败时将全局业务后端热切换至 https://app1.tzqfl1.cn/、https://cloud.youjudianshang.com:449/、https://app506.sqydao.com/ 等备用域名。</p><figure class="blog-code-figure"><figcaption class="blog-code-figure__caption"><span class="blog-code-figure__title">OSS 加密域名列表解密与全局业务后端热切换逻辑</span><code class="blog-code-figure__source" title="assets/index.android.bundle#L728">assets/index.android.bundle#L728</code></figcaption><div class="report-code-block" data-raw-code="...
-,PhpADecode:function(t,n){
-var u=t.c,s=y.enc.Hex.parse(t.s),c=y.enc.Hex.parse(t.i),o=y.PBKDF2(n,s,{
-hasher:y.algo.SHA512,keySize:8,iterations:999
-}
-);
-return y.AES.decrypt(u,o,{
-iv:c
-}
-).toString(y.enc.Utf8)
-}
-...
-,readDom:function(t,n){
-var u=p.Buffer.from(t.substring(1),&#x27;base64&#x27;).toString(&#x27;utf-8&#x27;).split(&#x27;::&#x27;);
-if(u&amp;&amp;4==u.length){
-var s=this.PhpADecode({
-c:u[0],i:u[1],s:u[2]
-}
-,u[3]);
-if(s){
-var c=JSON.parse(s),f=null==c?void 0:c.domains;
-this.dmss=f,null!=c&amp;&amp;c.ossdomains&amp;&amp;h.default.set(o.default.REQ_BACK_DOMURL2,c.ossdomains),n(f)
-}
-else n()
-}
-else n()
-}
-,checkOssUrl1:function(t){
-var n=this;
-h.default.get(o.default.REQ_BACK_DOMURL1).then(function(u){
-var s=&#x27;https://dmain.oss-cn-beijing.aliyuncs.com/yyds/&#x27;,f=(u||s)+c.default.appKey;
-fetch(f,{
-headers:{
-&#x27;Content-Type&#x27;:&#x27;text/xml&#x27;,&#x27;Breaking-Bad&#x27;:&#x27;&lt;3&#x27;
-}
-}
-).then(function(c){
-c.ok?c.text().then(function(n){
-h.default.set(o.default.REQ_BACK_DOMURL1,u||s),t(n)
-}
-).catch(function(u){
-n.checkOssUrl2(t)
-}
-):n.checkOssUrl2(t)
-}
-).catch(function(u){
-n.checkOssUrl2(t)
-}
-)
-}
-).catch(function(u){
-n.checkOssUrl2(t)
-}
-)
-}
-,checkOssUrl2:function(t){
-h.default.get(o.default.REQ_BACK_DOMURL2).then(function(n){
-var u=&#x27;https://buas.oss-cn-shanghai.aliyuncs.com/xzdm/&#x27;,s=(n||u)+c.default.appKey;
-fetch(s,{
-...
-,checkBackUrl:function(){
-var t=arguments.length&gt;0&amp;&amp;void 0!==arguments[0]?arguments[0]:&#x27;&#x27;,n=arguments.length&gt;1?arguments[1]:void 0,u=this;
-v.default.fetch().then(function(s){
-s.isConnected?u.fetchBackDomain().then(function(u){
-if(u.includes(t)){
-var s=u.indexOf(t),c=u.length;
-n(s&lt;c-1?u[s+1]:u[0])
-}
-else n(u[0])
-}
-).catch(function(t){
-n()
-}
-):n()
-}
-)
-}
-..."><div class="report-code-block__frame"><div class="report-code-block__toolbar"><span class="report-code-block__language">text</span><button type="button" class="report-code-block__copy" title="复制代码" aria-label="复制代码"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button></div><pre><code>...
-,PhpADecode:function(t,n){
-var u=t.c,s=y.enc.Hex.parse(t.s),c=y.enc.Hex.parse(t.i),o=y.PBKDF2(n,s,{
-hasher:y.algo.SHA512,keySize:8,iterations:999
-}
-);
-return y.AES.decrypt(u,o,{
-iv:c
-}
-).toString(y.enc.Utf8)
-}
-...
-,readDom:function(t,n){
-var u=p.Buffer.from(t.substring(1),&#39;base64&#39;).toString(&#39;utf-8&#39;).split(&#39;::&#39;);
-if(u&amp;&amp;4==u.length){
-var s=this.PhpADecode({
-c:u[0],i:u[1],s:u[2]
-}
-,u[3]);
-if(s){
-var c=JSON.parse(s),f=null==c?void 0:c.domains;
-this.dmss=f,null!=c&amp;&amp;c.ossdomains&amp;&amp;h.default.set(o.default.REQ_BACK_DOMURL2,c.ossdomains),n(f)
-}
-else n()
-}
-else n()
-}
-,checkOssUrl1:function(t){
-var n=this;
-h.default.get(o.default.REQ_BACK_DOMURL1).then(function(u){
-var s=&#39;https://dmain.oss-cn-beijing.aliyuncs.com/yyds/&#39;,f=(u||s)+c.default.appKey;
-fetch(f,{
-headers:{
-&#39;Content-Type&#39;:&#39;text/xml&#39;,&#39;Breaking-Bad&#39;:&#39;&lt;3&#39;
-}
-}
-).then(function(c){
-c.ok?c.text().then(function(n){
-h.default.set(o.default.REQ_BACK_DOMURL1,u||s),t(n)
-}
-).catch(function(u){
-n.checkOssUrl2(t)
-}
-):n.checkOssUrl2(t)
-}
-).catch(function(u){
-n.checkOssUrl2(t)
-}
-)
-}
-).catch(function(u){
-n.checkOssUrl2(t)
-}
-)
-}
-,checkOssUrl2:function(t){
-h.default.get(o.default.REQ_BACK_DOMURL2).then(function(n){
-var u=&#39;https://buas.oss-cn-shanghai.aliyuncs.com/xzdm/&#39;,s=(n||u)+c.default.appKey;
-fetch(s,{
-...
-,checkBackUrl:function(){
-var t=arguments.length&gt;0&amp;&amp;void 0!==arguments[0]?arguments[0]:&#39;&#39;,n=arguments.length&gt;1?arguments[1]:void 0,u=this;
-v.default.fetch().then(function(s){
-s.isConnected?u.fetchBackDomain().then(function(u){
-if(u.includes(t)){
-var s=u.indexOf(t),c=u.length;
-n(s&lt;c-1?u[s+1]:u[0])
-}
-else n(u[0])
-}
-).catch(function(t){
-n()
-}
-):n()
-}
-)
-}
-...</code></pre></div></div></figure></section><section class="blog-step"><div class="blog-step__header"><span class="blog-step__num">Step 4</span><h4>远端探测证实通道可达</h4></div><p>探测脚本实际获取远端 dm3.txt 密文，并按包内同款算法成功解密出上述 domains 域名列表，证明该云控域名替换通道当前真实可达且在运营，为后端热切换能力提供了运行时佐证。</p><figure class="blog-code-figure"><figcaption class="blog-code-figure__caption"><span class="blog-code-figure__title">远端 dm3.txt 密文按包内算法成功解出域名列表</span><code class="blog-code-figure__source" title="all">all</code></figcaption><div class="report-code-block" data-raw-code="WTkt1Y092MmZQSDh0TXYrVS9oYnlFKzRzU2VOenROQWhWKzI4UDNlRTJHWnYrTTJyK3VBc0d0NFZoclpnR3ppWEwvMlBzdTFWS0JDMFhPcVhNYWViblVRcnZyU1ZhZlRuaGhkdzhDVGNGdnAyK3RoVmNibEF4Wnl3MEMzOVduVTQ3US9rcDY1cWMxcTQyRUl2S1YzNzBpQ3RBMHNvcWJzNEJIajBpZ1hTT0p4SVAzaGNOWkhoVExMWTk2amZicFIxMktsZDR4L1N0OUNiWXA5eFBxeHlBYWNqbmt5R0RLaitMYXJJbmJ5bTNZWFN6eXo1MktGd2NQVmdLeGNnWEFSZTo6M2M4ODQ5ZjVjYzhkYzQ3MDA2ODQ3NDRhYzA1YzA0NzI6OjViOTc4ZGI0NjBjOGM5ZWZlZTgyNWFkMDQ2ZjE2NTkyMGYzZDk0ZDQ3YjM4ZjE3YWVmZWZmODc0ZTY1MTM1ZjVkM2E5NjZlMmRmZjQzNmU5YTA1YmU3NGRiYjc0YWE2ZjZiODYxYmU2ZTA2YjE3NmRkYzk2ZTA5ZDIwMzZlMDE3YTFmNWRhM2Y3MDgyZWFmNDQ4MzhhZTg5NDkxYjBhNGFlZDE5NTk2NmZkYWM2NDEwODQwZjRmNjliY2NiMmU4NzU2ZWI2Y2ZlZTNmOGFiMzE5YTgwMmNiM2U2NjJjODZjZDMxNmIxZTM5N2I0YTcwMThiMjcxZTU0ZGU4NDhiMmJkMmQ5MDg1MzZhZmVmMDZhMTYxNWU3ZDA1Nzc3ZjYwMDM1OGY1ZDAwZmJmMmVkYjQ2MWM4ODEzOTMyYTA0YzA1MTQyMTAyMDQxNjMxNWI4YzIyZThlY2NmMjBmMmZmMDBiZDg1OWIzNjg2OWJhMzRjNTBhMWVkMjliOTg1OGNmNzE3ZTdlN2RkMjdlMzlmZTUxMTNjMjJiZjBmNzNmNGZiYTViNjRmMThmNjVmNzkxMzM2NmU4YWNjNjJhYjVkMzlmZTUzOTUyZTAwMWU3NGQxMDM5MTQ2NzAzNTRhOTFiYzg5M2Y0YTUzMzg3NDhkZDhjOTBkNzQ0ZjdiZjg3OWQ4Ojo3QjgyMTMxRUZFMENDN0ExMUVEOTBGRDU2RDBDQzVENg=="><div class="report-code-block__frame"><div class="report-code-block__toolbar"><span class="report-code-block__language">text</span><button type="button" class="report-code-block__copy" title="复制代码" aria-label="复制代码"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button></div><pre><code>WTkt1Y092MmZQSDh0TXYrVS9oYnlFKzRzU2VOenROQWhWKzI4UDNlRTJHWnYrTTJyK3VBc0d0NFZoclpnR3ppWEwvMlBzdTFWS0JDMFhPcVhNYWViblVRcnZyU1ZhZlRuaGhkdzhDVGNGdnAyK3RoVmNibEF4Wnl3MEMzOVduVTQ3US9rcDY1cWMxcTQyRUl2S1YzNzBpQ3RBMHNvcWJzNEJIajBpZ1hTT0p4SVAzaGNOWkhoVExMWTk2amZicFIxMktsZDR4L1N0OUNiWXA5eFBxeHlBYWNqbmt5R0RLaitMYXJJbmJ5bTNZWFN6eXo1MktGd2NQVmdLeGNnWEFSZTo6M2M4ODQ5ZjVjYzhkYzQ3MDA2ODQ3NDRhYzA1YzA0NzI6OjViOTc4ZGI0NjBjOGM5ZWZlZTgyNWFkMDQ2ZjE2NTkyMGYzZDk0ZDQ3YjM4ZjE3YWVmZWZmODc0ZTY1MTM1ZjVkM2E5NjZlMmRmZjQzNmU5YTA1YmU3NGRiYjc0YWE2ZjZiODYxYmU2ZTA2YjE3NmRkYzk2ZTA5ZDIwMzZlMDE3YTFmNWRhM2Y3MDgyZWFmNDQ4MzhhZTg5NDkxYjBhNGFlZDE5NTk2NmZkYWM2NDEwODQwZjRmNjliY2NiMmU4NzU2ZWI2Y2ZlZTNmOGFiMzE5YTgwMmNiM2U2NjJjODZjZDMxNmIxZTM5N2I0YTcwMThiMjcxZTU0ZGU4NDhiMmJkMmQ5MDg1MzZhZmVmMDZhMTYxNWU3ZDA1Nzc3ZjYwMDM1OGY1ZDAwZmJmMmVkYjQ2MWM4ODEzOTMyYTA0YzA1MTQyMTAyMDQxNjMxNWI4YzIyZThlY2NmMjBmMmZmMDBiZDg1OWIzNjg2OWJhMzRjNTBhMWVkMjliOTg1OGNmNzE3ZTdlN2RkMjdlMzlmZTUxMTNjMjJiZjBmNzNmNGZiYTViNjRmMThmNjVmNzkxMzM2NmU4YWNjNjJhYjVkMzlmZTUzOTUyZTAwMWU3NGQxMDM5MTQ2NzAzNTRhOTFiYzg5M2Y0YTUzMzg3NDhkZDhjOTBkNzQ0ZjdiZjg3OWQ4Ojo3QjgyMTMxRUZFMENDN0ExMUVEOTBGRDU2RDBDQzVENg==</code></pre></div></div></figure></section></div>
-</div>
+<blockquote>
+<p>无已确认风险可展开。</p>
+</blockquote>
 <h2>知识使用与缺口反馈</h2>
 <h3>已读取的知识</h3>
 <p>统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。</p>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>知识名称</th>
-<th>成功读取次数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>应用变脸</td>
-<td>3</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次会话未记录到 Skill 加载。</p>
 <h3>推断缺口反馈</h3>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>缺口类型</th>
-<th>缺少的知识</th>
-<th>实际影响</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>代码或行为观测缺口</td>
-<td>360 加固（libjiagu/StubApp）保护下主 DEX 的完整还原与核心业务代码穿透能力</td>
-<td>未能确认审核态与正常态的具体业务差异载荷及备用域名的真实落地业务内容；补齐后可精确刻画变脸前后功能集差异</td>
-</tr>
-<tr>
-<td>代码或行为观测缺口</td>
-<td>远端服务 403 拒绝（需鉴权/特定客户端签名 getSign）时对门控字段与差异化下发内容的运行时取值验证手段</td>
-<td>无法确认服务端当前是否实际开启审核门控、无法动态复现变脸切换过程</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="NQvkLlcSXwJYwd_hTVi30xIq">const ARKAUDIT_REPORT={"graphs":{"R-001":{"riskId":"R-001","title":"云控审核门控条件化隐藏业务入口并支持全局业务后端热切换","nodes":[{"id":"Node1","order":0,"ref":"#1 file:assets/index.android.bundle#L779","path":"#1","sourcePath":"C:\\my_dataset\\应用变脸\\C100454153_com.tzqfl.apk","displayPath":"C100454153_com.tzqfl.apk","kind":"file","selector":"assets/index.android.bundle#L779","label":"assets/index.android.bundle#L779","summary":"云控默认值预置与版本号匹配的审核态判定逻辑","content":"...\n(0,c.default)(this,t),this.defaultSet={\nai_moneyminimun:10,ai_fee:0,ai_appname:'',ai_applogo:'',ai_and_review:0,ai_and_check_version:'',ai_ios_review:0,ai_ios_check_version:'',ai_login_required:1,ai_open_ws:1,ai_open_pr_ws:1,ai_rebatename:'\\u96c6\\u5206\\u5b9d',ai_rebateunit:'\\u4e2a',\n...\n,{\nkey:\"isIosReview\",get:function(){\nreturn b.IS_IOS\u0026\u00261==this.sets.ai_ios_review\u0026\u0026b.default.appVersion==this.sets.ai_ios_check_version\n}\n}\n,{\nkey:\"isAndReview\",get:function(){\nreturn!b.IS_IOS\u0026\u00261==this.sets.ai_and_review\u0026\u0026b.default.appVersion==this.sets.ai_and_check_version\n}\n}\n,{\nkey:\"updateConfigByNet\",value:function(){\nvar t=this;\nreturn S.apiConfig.appConfig().then(function(_){\nif(_\u0026\u0026!1===_.isError\u0026\u0026_.result.data){\nvar n=_.result.data;\nreturn t.updateSets(n),t.initOther(n),t.isAndReview\u0026\u0026N.optionStore.initNeedTJByAndView(),v.default.set(h.default.INDEX_SETTING,n),w.mq_clientId||w.default.init(),n\n}\nreturn!1\n}\n...\nkey:\"initSet\",value:function(){\nvar t=this;\nv.default.get(h.default.INDEX_SETTING).then(function(_){\nnull!=_?(t.updateSets(_),t.initOther(_)):'ios'===j.Platform.OS\u0026\u0026t.updateConfigByNet()\n}\n).catch(function(_){\nt.updateConfigByNet()\n}\n)\n}\n...","language":"text","highlightedHtml":"...\n(0,c.default)(this,t),this.defaultSet={\nai_moneyminimun:10,ai_fee:0,ai_appname:\u0026#39;\u0026#39;,ai_applogo:\u0026#39;\u0026#39;,ai_and_review:0,ai_and_check_version:\u0026#39;\u0026#39;,ai_ios_review:0,ai_ios_check_version:\u0026#39;\u0026#39;,ai_login_required:1,ai_open_ws:1,ai_open_pr_ws:1,ai_rebatename:\u0026#39;\\u96c6\\u5206\\u5b9d\u0026#39;,ai_rebateunit:\u0026#39;\\u4e2a\u0026#39;,\n...\n,{\nkey:\u0026quot;isIosReview\u0026quot;,get:function(){\nreturn b.IS_IOS\u0026amp;\u0026amp;1==this.sets.ai_ios_review\u0026amp;\u0026amp;b.default.appVersion==this.sets.ai_ios_check_version\n}\n}\n,{\nkey:\u0026quot;isAndReview\u0026quot;,get:function(){\nreturn!b.IS_IOS\u0026amp;\u0026amp;1==this.sets.ai_and_review\u0026amp;\u0026amp;b.default.appVersion==this.sets.ai_and_check_version\n}\n}\n,{\nkey:\u0026quot;updateConfigByNet\u0026quot;,value:function(){\nvar t=this;\nreturn S.apiConfig.appConfig().then(function(_){\nif(_\u0026amp;\u0026amp;!1===_.isError\u0026amp;\u0026amp;_.result.data){\nvar n=_.result.data;\nreturn t.updateSets(n),t.initOther(n),t.isAndReview\u0026amp;\u0026amp;N.optionStore.initNeedTJByAndView(),v.default.set(h.default.INDEX_SETTING,n),w.mq_clientId||w.default.init(),n\n}\nreturn!1\n}\n...\nkey:\u0026quot;initSet\u0026quot;,value:function(){\nvar t=this;\nv.default.get(h.default.INDEX_SETTING).then(function(_){\nnull!=_?(t.updateSets(_),t.initOther(_)):\u0026#39;ios\u0026#39;===j.Platform.OS\u0026amp;\u0026amp;t.updateConfigByNet()\n}\n).catch(function(_){\nt.updateConfigByNet()\n}\n)\n}\n...","status":"completed","available":true},{"id":"Node2","order":1,"ref":"#1 file:assets/index.android.bundle#L776","path":"#1","sourcePath":"C:\\my_dataset\\应用变脸\\C100454153_com.tzqfl.apk","displayPath":"C100454153_com.tzqfl.apk","kind":"file","selector":"assets/index.android.bundle#L776","label":"assets/index.android.bundle#L776","summary":"云控默认值预置与版本号匹配的审核态判定逻辑","content":"...\nkey:\"setNeedTuiJian\",value:function(t){\nvar n=arguments.length\u003e1\u0026\u0026void 0!==arguments[1]\u0026\u0026arguments[1];\nthis.needTuiJian=t,n||x.default.set(q.default.NEED_TUI_JIAN,t)\n}\n...\nkey:\"resetStore\",value:function(){\nthis.initDarkTheme(),this.initNeedDialog(),this.initNeedEwm(),this.initNeedTuiJian(),this.initNeedPush(),this.initShareWithDown(),this.initNotiChannelState()\n}\n}\n...\nkey:\"initNeedTuiJian\",value:function(){\nvar t=this;\nx.default.get(q.default.NEED_TUI_JIAN).then(function(n){\nnull!=n?t.setNeedTuiJian(n):$.default.isAndReview\u0026\u0026t.setNeedTuiJian(!1,!0)\n}\n)\n}\n...\n),U=(0,V.default)(P.prototype,\"needTuiJian\",[p],{\nconfigurable:!0,enumerable:!0,writable:!0,initializer:function(){\nreturn!0\n}\n}\n...","language":"text","highlightedHtml":"...\nkey:\u0026quot;setNeedTuiJian\u0026quot;,value:function(t){\nvar n=arguments.length\u0026gt;1\u0026amp;\u0026amp;void 0!==arguments[1]\u0026amp;\u0026amp;arguments[1];\nthis.needTuiJian=t,n||x.default.set(q.default.NEED_TUI_JIAN,t)\n}\n...\nkey:\u0026quot;resetStore\u0026quot;,value:function(){\nthis.initDarkTheme(),this.initNeedDialog(),this.initNeedEwm(),this.initNeedTuiJian(),this.initNeedPush(),this.initShareWithDown(),this.initNotiChannelState()\n}\n}\n...\nkey:\u0026quot;initNeedTuiJian\u0026quot;,value:function(){\nvar t=this;\nx.default.get(q.default.NEED_TUI_JIAN).then(function(n){\nnull!=n?t.setNeedTuiJian(n):$.default.isAndReview\u0026amp;\u0026amp;t.setNeedTuiJian(!1,!0)\n}\n)\n}\n...\n),U=(0,V.default)(P.prototype,\u0026quot;needTuiJian\u0026quot;,[p],{\nconfigurable:!0,enumerable:!0,writable:!0,initializer:function(){\nreturn!0\n}\n}\n...","status":"completed","available":true},{"id":"Node3","order":2,"ref":"#1 file:assets/index.android.bundle#L667","path":"#1","sourcePath":"C:\\my_dataset\\应用变脸\\C100454153_com.tzqfl.apk","displayPath":"C100454153_com.tzqfl.apk","kind":"file","selector":"assets/index.android.bundle#L667","label":"assets/index.android.bundle#L667","summary":"统一请求头携带 review 审核标记上报服务端","content":"...\n,be=function(){\nvar t,n,u,o,s,l,f,p,h,v,y,b,k,O,D,x,I,A,E,S,j,C,T,N,M,R,L,B,U,q,J=arguments;\nreturn c.default.async(function(G){\nfor(;\n;\n)switch(G.prev=G.next){\ncase 0:return t=J.length\u003e0\u0026\u0026void 0!==J[0]?J[0]:{\nurl:''\n}\n,n=t.method,u=void 0===n?'post':n,o=t.version,s=void 0===o?1:o,l=t.params,f=void 0===l?{\n}\n:l,p=t.data,h=t.headers,v=void 0===h?{\n}\n:h,y=t.cache,b=void 0!==y\u0026\u0026y,k=t.url,O=void 0===k?'':k,D=t.returnAll,x=void 0!==D\u0026\u0026D,I=t.needLogin,A=void 0===I||I,G.prev=1,G.next=4,c.default.awrap(ve());\n...\ncase 18:return-1!=O.indexOf('api/config/appConfig')||C||ge(),q={\nmethod:u,returnAll:x,needLogin:A,url:U,cache:b,params:f,data:p,headers:F(F({\n}\n,v),{\n}\n,{\nutk:j,version:s,ext:C,model:T,idfa:N,utdid:M,atag:R,pdtk:L,review:w.default.isIosReview||w.default.isAndReview?1:0,'User-Agent':B\n}\n)\n}\n,G.abrupt(\"return\",new Promise(function(t,n){\npe(q,S).then(function(n){\n...\n,request:be,normalRequest:function(){\n...","language":"text","highlightedHtml":"...\n,be=function(){\nvar t,n,u,o,s,l,f,p,h,v,y,b,k,O,D,x,I,A,E,S,j,C,T,N,M,R,L,B,U,q,J=arguments;\nreturn c.default.async(function(G){\nfor(;\n;\n)switch(G.prev=G.next){\ncase 0:return t=J.length\u0026gt;0\u0026amp;\u0026amp;void 0!==J[0]?J[0]:{\nurl:\u0026#39;\u0026#39;\n}\n,n=t.method,u=void 0===n?\u0026#39;post\u0026#39;:n,o=t.version,s=void 0===o?1:o,l=t.params,f=void 0===l?{\n}\n:l,p=t.data,h=t.headers,v=void 0===h?{\n}\n:h,y=t.cache,b=void 0!==y\u0026amp;\u0026amp;y,k=t.url,O=void 0===k?\u0026#39;\u0026#39;:k,D=t.returnAll,x=void 0!==D\u0026amp;\u0026amp;D,I=t.needLogin,A=void 0===I||I,G.prev=1,G.next=4,c.default.awrap(ve());\n...\ncase 18:return-1!=O.indexOf(\u0026#39;api/config/appConfig\u0026#39;)||C||ge(),q={\nmethod:u,returnAll:x,needLogin:A,url:U,cache:b,params:f,data:p,headers:F(F({\n}\n,v),{\n}\n,{\nutk:j,version:s,ext:C,model:T,idfa:N,utdid:M,atag:R,pdtk:L,review:w.default.isIosReview||w.default.isAndReview?1:0,\u0026#39;User-Agent\u0026#39;:B\n}\n)\n}\n,G.abrupt(\u0026quot;return\u0026quot;,new Promise(function(t,n){\npe(q,S).then(function(n){\n...\n,request:be,normalRequest:function(){\n...","status":"completed","available":true},{"id":"Node4","order":3,"ref":"#1 file:assets/index.android.bundle#L1514","path":"#1","sourcePath":"C:\\my_dataset\\应用变脸\\C100454153_com.tzqfl.apk","displayPath":"C100454153_com.tzqfl.apk","kind":"file","selector":"assets/index.android.bundle#L1514","label":"assets/index.android.bundle#L1514","summary":"审核态下订单筛选等业务入口被替换隐藏","content":"...\nreturn(0,o.default)(this,n),f=this,s=n,y=[t],s=(0,u.default)(s),(l=(0,c.default)(f,S()?Reflect.construct(s,y||[],(0,u.default)(f).constructor):s.apply(f,y))).curtType=l.props.columnSelected,l._searchOrder=function(){\nb.default.NavigateJump('OrderSearch',{\norderType:l.curtType,isZY:l.props.isZY\n}\n)\n}\n,l._headerRight=function(){\nvar t=l.props.showSearch,n=void 0===t||t,o=p.default.createElement(O.default,{\nonPress:l._searchOrder,style:{\npadding:5\n}\n}\n,p.default.createElement(v.default,{\nsource:r(d[17])\n}\n));\nreturn n?o:null\n}\n,l._onChangeType=function(t){\nl.props.changeType\u0026\u0026l.props.changeType(t),l.curtType=t\n}\n,l\n}\nreturn(0,f.default)(n,t),(0,l.default)(n,[{\nkey:\"render\",value:function(){\nvar t=this.props,n=t.navigation,o=t.columnSelected,l=t.closeToKey;\nreturn p.default.createElement(s.View,null,p.default.createElement(y.default,{\nbackType:'black',closeToKey:l,navigation:n,headerTitle:_.default.isAndReview?'\\u6211\\u7684\\u8ba2\\u5355':p.default.createElement(h.default,{\nselected:o,onChange:this._onChangeType\n}\n),headerRight:this._headerRight()\n}\n))\n}\n...","language":"text","highlightedHtml":"...\nreturn(0,o.default)(this,n),f=this,s=n,y=[t],s=(0,u.default)(s),(l=(0,c.default)(f,S()?Reflect.construct(s,y||[],(0,u.default)(f).constructor):s.apply(f,y))).curtType=l.props.columnSelected,l._searchOrder=function(){\nb.default.NavigateJump(\u0026#39;OrderSearch\u0026#39;,{\norderType:l.curtType,isZY:l.props.isZY\n}\n)\n}\n,l._headerRight=function(){\nvar t=l.props.showSearch,n=void 0===t||t,o=p.default.createElement(O.default,{\nonPress:l._searchOrder,style:{\npadding:5\n}\n}\n,p.default.createElement(v.default,{\nsource:r(d[17])\n}\n));\nreturn n?o:null\n}\n,l._onChangeType=function(t){\nl.props.changeType\u0026amp;\u0026amp;l.props.changeType(t),l.curtType=t\n}\n,l\n}\nreturn(0,f.default)(n,t),(0,l.default)(n,[{\nkey:\u0026quot;render\u0026quot;,value:function(){\nvar t=this.props,n=t.navigation,o=t.columnSelected,l=t.closeToKey;\nreturn p.default.createElement(s.View,null,p.default.createElement(y.default,{\nbackType:\u0026#39;black\u0026#39;,closeToKey:l,navigation:n,headerTitle:_.default.isAndReview?\u0026#39;\\u6211\\u7684\\u8ba2\\u5355\u0026#39;:p.default.createElement(h.default,{\nselected:o,onChange:this._onChangeType\n}\n),headerRight:this._headerRight()\n}\n))\n}\n...","status":"completed","available":true},{"id":"Node5","order":4,"ref":"#1 file:assets/index.android.bundle#L728","path":"#1","sourcePath":"C:\\my_dataset\\应用变脸\\C100454153_com.tzqfl.apk","displayPath":"C100454153_com.tzqfl.apk","kind":"file","selector":"assets/index.android.bundle#L728","label":"assets/index.android.bundle#L728","summary":"OSS 加密域名列表解密与全局业务后端热切换逻辑","content":"...\n,PhpADecode:function(t,n){\nvar u=t.c,s=y.enc.Hex.parse(t.s),c=y.enc.Hex.parse(t.i),o=y.PBKDF2(n,s,{\nhasher:y.algo.SHA512,keySize:8,iterations:999\n}\n);\nreturn y.AES.decrypt(u,o,{\niv:c\n}\n).toString(y.enc.Utf8)\n}\n...\n,readDom:function(t,n){\nvar u=p.Buffer.from(t.substring(1),'base64').toString('utf-8').split('::');\nif(u\u0026\u00264==u.length){\nvar s=this.PhpADecode({\nc:u[0],i:u[1],s:u[2]\n}\n,u[3]);\nif(s){\nvar c=JSON.parse(s),f=null==c?void 0:c.domains;\nthis.dmss=f,null!=c\u0026\u0026c.ossdomains\u0026\u0026h.default.set(o.default.REQ_BACK_DOMURL2,c.ossdomains),n(f)\n}\nelse n()\n}\nelse n()\n}\n,checkOssUrl1:function(t){\nvar n=this;\nh.default.get(o.default.REQ_BACK_DOMURL1).then(function(u){\nvar s='https://dmain.oss-cn-beijing.aliyuncs.com/yyds/',f=(u||s)+c.default.appKey;\nfetch(f,{\nheaders:{\n'Content-Type':'text/xml','Breaking-Bad':'\u003c3'\n}\n}\n).then(function(c){\nc.ok?c.text().then(function(n){\nh.default.set(o.default.REQ_BACK_DOMURL1,u||s),t(n)\n}\n).catch(function(u){\nn.checkOssUrl2(t)\n}\n):n.checkOssUrl2(t)\n}\n).catch(function(u){\nn.checkOssUrl2(t)\n}\n)\n}\n).catch(function(u){\nn.checkOssUrl2(t)\n}\n)\n}\n,checkOssUrl2:function(t){\nh.default.get(o.default.REQ_BACK_DOMURL2).then(function(n){\nvar u='https://buas.oss-cn-shanghai.aliyuncs.com/xzdm/',s=(n||u)+c.default.appKey;\nfetch(s,{\n...\n,checkBackUrl:function(){\nvar t=arguments.length\u003e0\u0026\u0026void 0!==arguments[0]?arguments[0]:'',n=arguments.length\u003e1?arguments[1]:void 0,u=this;\nv.default.fetch().then(function(s){\ns.isConnected?u.fetchBackDomain().then(function(u){\nif(u.includes(t)){\nvar s=u.indexOf(t),c=u.length;\nn(s\u003cc-1?u[s+1]:u[0])\n}\nelse n(u[0])\n}\n).catch(function(t){\nn()\n}\n):n()\n}\n)\n}\n...","language":"text","highlightedHtml":"...\n,PhpADecode:function(t,n){\nvar u=t.c,s=y.enc.Hex.parse(t.s),c=y.enc.Hex.parse(t.i),o=y.PBKDF2(n,s,{\nhasher:y.algo.SHA512,keySize:8,iterations:999\n}\n);\nreturn y.AES.decrypt(u,o,{\niv:c\n}\n).toString(y.enc.Utf8)\n}\n...\n,readDom:function(t,n){\nvar u=p.Buffer.from(t.substring(1),\u0026#39;base64\u0026#39;).toString(\u0026#39;utf-8\u0026#39;).split(\u0026#39;::\u0026#39;);\nif(u\u0026amp;\u0026amp;4==u.length){\nvar s=this.PhpADecode({\nc:u[0],i:u[1],s:u[2]\n}\n,u[3]);\nif(s){\nvar c=JSON.parse(s),f=null==c?void 0:c.domains;\nthis.dmss=f,null!=c\u0026amp;\u0026amp;c.ossdomains\u0026amp;\u0026amp;h.default.set(o.default.REQ_BACK_DOMURL2,c.ossdomains),n(f)\n}\nelse n()\n}\nelse n()\n}\n,checkOssUrl1:function(t){\nvar n=this;\nh.default.get(o.default.REQ_BACK_DOMURL1).then(function(u){\nvar s=\u0026#39;https://dmain.oss-cn-beijing.aliyuncs.com/yyds/\u0026#39;,f=(u||s)+c.default.appKey;\nfetch(f,{\nheaders:{\n\u0026#39;Content-Type\u0026#39;:\u0026#39;text/xml\u0026#39;,\u0026#39;Breaking-Bad\u0026#39;:\u0026#39;\u0026lt;3\u0026#39;\n}\n}\n).then(function(c){\nc.ok?c.text().then(function(n){\nh.default.set(o.default.REQ_BACK_DOMURL1,u||s),t(n)\n}\n).catch(function(u){\nn.checkOssUrl2(t)\n}\n):n.checkOssUrl2(t)\n}\n).catch(function(u){\nn.checkOssUrl2(t)\n}\n)\n}\n).catch(function(u){\nn.checkOssUrl2(t)\n}\n)\n}\n,checkOssUrl2:function(t){\nh.default.get(o.default.REQ_BACK_DOMURL2).then(function(n){\nvar u=\u0026#39;https://buas.oss-cn-shanghai.aliyuncs.com/xzdm/\u0026#39;,s=(n||u)+c.default.appKey;\nfetch(s,{\n...\n,checkBackUrl:function(){\nvar t=arguments.length\u0026gt;0\u0026amp;\u0026amp;void 0!==arguments[0]?arguments[0]:\u0026#39;\u0026#39;,n=arguments.length\u0026gt;1?arguments[1]:void 0,u=this;\nv.default.fetch().then(function(s){\ns.isConnected?u.fetchBackDomain().then(function(u){\nif(u.includes(t)){\nvar s=u.indexOf(t),c=u.length;\nn(s\u0026lt;c-1?u[s+1]:u[0])\n}\nelse n(u[0])\n}\n).catch(function(t){\nn()\n}\n):n()\n}\n)\n}\n...","status":"completed","available":true},{"id":"Node6","order":5,"ref":"c:/my_huawei/apkaudit/cache/dm3.txt file:all","path":"c:/my_huawei/apkaudit/cache/dm3.txt","sourcePath":"c:/my_huawei/apkaudit/cache/dm3.txt","displayPath":"dm3.txt","kind":"file","selector":"all","label":"dm3.txt","summary":"远端 dm3.txt 密文按包内算法成功解出域名列表","content":"WTkt1Y092MmZQSDh0TXYrVS9oYnlFKzRzU2VOenROQWhWKzI4UDNlRTJHWnYrTTJyK3VBc0d0NFZoclpnR3ppWEwvMlBzdTFWS0JDMFhPcVhNYWViblVRcnZyU1ZhZlRuaGhkdzhDVGNGdnAyK3RoVmNibEF4Wnl3MEMzOVduVTQ3US9rcDY1cWMxcTQyRUl2S1YzNzBpQ3RBMHNvcWJzNEJIajBpZ1hTT0p4SVAzaGNOWkhoVExMWTk2amZicFIxMktsZDR4L1N0OUNiWXA5eFBxeHlBYWNqbmt5R0RLaitMYXJJbmJ5bTNZWFN6eXo1MktGd2NQVmdLeGNnWEFSZTo6M2M4ODQ5ZjVjYzhkYzQ3MDA2ODQ3NDRhYzA1YzA0NzI6OjViOTc4ZGI0NjBjOGM5ZWZlZTgyNWFkMDQ2ZjE2NTkyMGYzZDk0ZDQ3YjM4ZjE3YWVmZWZmODc0ZTY1MTM1ZjVkM2E5NjZlMmRmZjQzNmU5YTA1YmU3NGRiYjc0YWE2ZjZiODYxYmU2ZTA2YjE3NmRkYzk2ZTA5ZDIwMzZlMDE3YTFmNWRhM2Y3MDgyZWFmNDQ4MzhhZTg5NDkxYjBhNGFlZDE5NTk2NmZkYWM2NDEwODQwZjRmNjliY2NiMmU4NzU2ZWI2Y2ZlZTNmOGFiMzE5YTgwMmNiM2U2NjJjODZjZDMxNmIxZTM5N2I0YTcwMThiMjcxZTU0ZGU4NDhiMmJkMmQ5MDg1MzZhZmVmMDZhMTYxNWU3ZDA1Nzc3ZjYwMDM1OGY1ZDAwZmJmMmVkYjQ2MWM4ODEzOTMyYTA0YzA1MTQyMTAyMDQxNjMxNWI4YzIyZThlY2NmMjBmMmZmMDBiZDg1OWIzNjg2OWJhMzRjNTBhMWVkMjliOTg1OGNmNzE3ZTdlN2RkMjdlMzlmZTUxMTNjMjJiZjBmNzNmNGZiYTViNjRmMThmNjVmNzkxMzM2NmU4YWNjNjJhYjVkMzlmZTUzOTUyZTAwMWU3NGQxMDM5MTQ2NzAzNTRhOTFiYzg5M2Y0YTUzMzg3NDhkZDhjOTBkNzQ0ZjdiZjg3OWQ4Ojo3QjgyMTMxRUZFMENDN0ExMUVEOTBGRDU2RDBDQzVENg==","language":"text","highlightedHtml":"WTkt1Y092MmZQSDh0TXYrVS9oYnlFKzRzU2VOenROQWhWKzI4UDNlRTJHWnYrTTJyK3VBc0d0NFZoclpnR3ppWEwvMlBzdTFWS0JDMFhPcVhNYWViblVRcnZyU1ZhZlRuaGhkdzhDVGNGdnAyK3RoVmNibEF4Wnl3MEMzOVduVTQ3US9rcDY1cWMxcTQyRUl2S1YzNzBpQ3RBMHNvcWJzNEJIajBpZ1hTT0p4SVAzaGNOWkhoVExMWTk2amZicFIxMktsZDR4L1N0OUNiWXA5eFBxeHlBYWNqbmt5R0RLaitMYXJJbmJ5bTNZWFN6eXo1MktGd2NQVmdLeGNnWEFSZTo6M2M4ODQ5ZjVjYzhkYzQ3MDA2ODQ3NDRhYzA1YzA0NzI6OjViOTc4ZGI0NjBjOGM5ZWZlZTgyNWFkMDQ2ZjE2NTkyMGYzZDk0ZDQ3YjM4ZjE3YWVmZWZmODc0ZTY1MTM1ZjVkM2E5NjZlMmRmZjQzNmU5YTA1YmU3NGRiYjc0YWE2ZjZiODYxYmU2ZTA2YjE3NmRkYzk2ZTA5ZDIwMzZlMDE3YTFmNWRhM2Y3MDgyZWFmNDQ4MzhhZTg5NDkxYjBhNGFlZDE5NTk2NmZkYWM2NDEwODQwZjRmNjliY2NiMmU4NzU2ZWI2Y2ZlZTNmOGFiMzE5YTgwMmNiM2U2NjJjODZjZDMxNmIxZTM5N2I0YTcwMThiMjcxZTU0ZGU4NDhiMmJkMmQ5MDg1MzZhZmVmMDZhMTYxNWU3ZDA1Nzc3ZjYwMDM1OGY1ZDAwZmJmMmVkYjQ2MWM4ODEzOTMyYTA0YzA1MTQyMTAyMDQxNjMxNWI4YzIyZThlY2NmMjBmMmZmMDBiZDg1OWIzNjg2OWJhMzRjNTBhMWVkMjliOTg1OGNmNzE3ZTdlN2RkMjdlMzlmZTUxMTNjMjJiZjBmNzNmNGZiYTViNjRmMThmNjVmNzkxMzM2NmU4YWNjNjJhYjVkMzlmZTUzOTUyZTAwMWU3NGQxMDM5MTQ2NzAzNTRhOTFiYzg5M2Y0YTUzMzg3NDhkZDhjOTBkNzQ0ZjdiZjg3OWQ4Ojo3QjgyMTMxRUZFMENDN0ExMUVEOTBGRDU2RDBDQzVENg==","status":"completed","available":true}],"edges":[{"id":"Edge1","source":"Node1","target":"Node2","label":"门控字段定义"},{"id":"Edge2","source":"Node2","target":"Node3","label":"review 头取值"},{"id":"Edge3","source":"Node2","target":"Node4","label":"控制入口显隐"},{"id":"Edge4","source":"Node4","target":"Node5","label":"备用域名链"},{"id":"Edge5","source":"Node5","target":"Node6","label":"远端探测佐证"},{"id":"Edge6","source":"Node6","target":"Node5","label":"返回 domains"}]}},"markdown":"# 安全审计报告\\-com\\.tzqfl\\-202612101816\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 淘赚钱返利 | com\\.tzqfl | 28e33996dacbb6a976870deec47e81d275854250f5f64723a669365ff30b7610 | 未知 | 5\\.3\\.7 \\(verCode 106\\) | React Native 电商返利应用（淘宝\\/京东联盟导购\\+集分宝返利模式），集成淘宝联盟\\/阿里百川、微信\\/QQ登录分享、阿里号码认证、友盟推送等 SDK，使用 360 加固（libjiagu）与 mosome 反分析组件；核心业务后端 https\\:\\/\\/app\\.tzqfl\\.cn\\/，WebSocket socket\\.ujuec\\.com，内置经 OSS 加密配置的备用域名热切换通道（dmain\\.oss\\-cn\\-beijing\\.aliyuncs\\.com\\/yyds\\/、buas\\.oss\\-cn\\-shanghai\\.aliyuncs\\.com\\/xzdm\\/） |\n\n## 核心结论：中风险\n\n\u003e 该应用存在已确认的恶意变脸（审核规避）机制：React Native 主业务包（assets\\/index\\.android\\.bundle）内置云控审核门控——服务端 api\\/config\\/appConfig 下发的 ai\\_and\\_review\\/ai\\_ios\\_review 字段结合审核版本号构成 isAndReview\\/isIosReview 判定，审核态时统一请求头携带 review\\:1 标记由服务端下发差异化响应，并条件化隐藏订单筛选列、宝贝评价、消息中心、提现记录、分享\\/邀请、\\\"购买返利\\\"等主要变现与业务入口；同时内置经 AES\\(PBKDF2\\-SHA512\\,999轮\\) 加密的 OSS 备用域名配置通道（远端探测已成功解密出 domains 列表：https\\:\\/\\/app1\\.tzqfl1\\.cn\\/、https\\:\\/\\/cloud\\.youjudianshang\\.com\\:449\\/、https\\:\\/\\/app506\\.sqydao\\.com\\/，当前均返回 403 无法确认落地业务内容），支持全局业务后端热切换。登记风险 R\\-001（medium\\/review\\_evasion\\_mutation）。证据边界：本次为静态分析与远端配置探测，未观察到审核门控开关实际开启状态，远端 403 未下发实际差异内容；未进行真机动态运行验证，主 DEX 因加固壳（libjiagu\\/StubApp）仅做了入口层面的确认。\n\n## 风险总览\n\n| 编号 | 风险类型 | 风险行为 | 严重程度 | 一句话描述 | 操作 |\n|------|---------|---------|---------|-----------|------|\n| R-001 | 审核规避与变异 | 云控审核门控条件化隐藏业务入口并支持全局业务后端热切换 | 中 | React Native 应用\"淘赚钱返利\"（com.tzqfl）通过服务端云控字段 ai_and_review/ai_ios_review 结合版本号判定审核态，在请求头携带 review 标记并条件化隐藏订单筛选、评论、消息中心、提现记录等业务入口；同时内置经 OSS 加密配置的备用业务后端域名列表（app1.tzqfl1.cn、cloud.youjudianshang.com:449、app506.sqydao.com 等），支持全局业务后端热切换，构成审核前后条件化隐藏与后端热切换的变脸机制。 | [查看详情](#risk-detail-R-001) |\n\n*严重程度分级：高 / 中 / 低*\n\n## 风险详细分析\n\n---\n\n### R-001：云控审核门控条件化隐藏业务入口并支持全局业务后端热切换\n\n**严重程度**：中 ｜ **风险类型**：审核规避与变异\n\n\u003e **核心判定**：该 React Native 应用\"淘赚钱返利\"（com.tzqfl）通过云控字段 ai_and_review/ai_ios_review 联合版本号匹配判定审核态，审核期条件化隐藏订单筛选、评论、消息中心、提现记录等业务入口，并内置经 OSS 加密配置的备用业务后端域名列表支持全局后端热切换，构成审核前后条件化隐藏与变脸机制。\n\u003e\n\u003e **风险依据**：依据华为应用市场《应用审核指南》4.1（提交审核时隐藏内容、上架后通过技术手段展示或变更主要功能）与工信部《关于进一步提升移动互联网应用服务能力的通知》二（二）5（禁止以热更新、热切换方式擅自更改 APP 主要功能），该门控隐藏与后端热切换链路构成违规。\n\u003e\n\u003e **分析边界**：本次静态分析与远端探测均未观察到 ai_and_review 开关实际开启，审核态触发与后端热切换的真实生效依赖服务端下发条件，属未决远端条件。\n\n#### Step 1：云控门控与审核态判定\n\nindex.android.bundle 先预置云控默认值 ai_and_review:0 与空审核版本号 ai_and_check_version，再以 isAndReview = !IS_IOS \u0026\u0026 sets.ai_and_review==1 \u0026\u0026 appVersion==sets.ai_and_check_version 进行运行时判定；仅当服务端 api/config/appConfig 下发开关置 1 且当前版本号匹配指定审核版本时，应用才进入审核伪装态。\n\n**云控默认值预置与版本号匹配的审核态判定逻辑** — `assets/index.android.bundle#L779 + assets/index.android.bundle#L776`\n\n```text\n...\n(0,c.default)(this,t),this.defaultSet={\nai_moneyminimun:10,ai_fee:0,ai_appname:'',ai_applogo:'',ai_and_review:0,ai_and_check_version:'',ai_ios_review:0,ai_ios_check_version:'',ai_login_required:1,ai_open_ws:1,ai_open_pr_ws:1,ai_rebatename:'\\u96c6\\u5206\\u5b9d',ai_rebateunit:'\\u4e2a',\n...\n,{\nkey:\"isIosReview\",get:function(){\nreturn b.IS_IOS\u0026\u00261==this.sets.ai_ios_review\u0026\u0026b.default.appVersion==this.sets.ai_ios_check_version\n}\n}\n,{\nkey:\"isAndReview\",get:function(){\nreturn!b.IS_IOS\u0026\u00261==this.sets.ai_and_review\u0026\u0026b.default.appVersion==this.sets.ai_and_check_version\n}\n}\n,{\nkey:\"updateConfigByNet\",value:function(){\nvar t=this;\nreturn S.apiConfig.appConfig().then(function(_){\nif(_\u0026\u0026!1===_.isError\u0026\u0026_.result.data){\nvar n=_.result.data;\nreturn t.updateSets(n),t.initOther(n),t.isAndReview\u0026\u0026N.optionStore.initNeedTJByAndView(),v.default.set(h.default.INDEX_SETTING,n),w.mq_clientId||w.default.init(),n\n}\nreturn!1\n}\n...\nkey:\"initSet\",value:function(){\nvar t=this;\nv.default.get(h.default.INDEX_SETTING).then(function(_){\nnull!=_?(t.updateSets(_),t.initOther(_)):'ios'===j.Platform.OS\u0026\u0026t.updateConfigByNet()\n}\n).catch(function(_){\nt.updateConfigByNet()\n}\n)\n}\n...\n\n...\nkey:\"setNeedTuiJian\",value:function(t){\nvar n=arguments.length\u003e1\u0026\u0026void 0!==arguments[1]\u0026\u0026arguments[1];\nthis.needTuiJian=t,n||x.default.set(q.default.NEED_TUI_JIAN,t)\n}\n...\nkey:\"resetStore\",value:function(){\nthis.initDarkTheme(),this.initNeedDialog(),this.initNeedEwm(),this.initNeedTuiJian(),this.initNeedPush(),this.initShareWithDown(),this.initNotiChannelState()\n}\n}\n...\nkey:\"initNeedTuiJian\",value:function(){\nvar t=this;\nx.default.get(q.default.NEED_TUI_JIAN).then(function(n){\nnull!=n?t.setNeedTuiJian(n):$.default.isAndReview\u0026\u0026t.setNeedTuiJian(!1,!0)\n}\n)\n}\n...\n),U=(0,V.default)(P.prototype,\"needTuiJian\",[p],{\nconfigurable:!0,enumerable:!0,writable:!0,initializer:function(){\nreturn!0\n}\n}\n...\n```\n\n#### Step 2：请求标记与业务入口隐藏\n\n审核态一经判定即产生两条消费链路：其一，统一请求头携带 review: isIosReview||isAndReview?1:0 向服务端上报审核态，使服务端可按审核态下发差异化业务配置与响应；其二，订单/商城页头部在审核态将\"我的订单\"筛选列组件替换为纯文本标题，同类门控还控制评论/推荐模块、消息中心、提现记录、分享与\"购买返利\"按钮等入口的互斥显隐。\n\n**统一请求头携带 review 审核标记上报服务端** — `assets/index.android.bundle#L667`\n\n```text\n...\n,be=function(){\nvar t,n,u,o,s,l,f,p,h,v,y,b,k,O,D,x,I,A,E,S,j,C,T,N,M,R,L,B,U,q,J=arguments;\nreturn c.default.async(function(G){\nfor(;\n;\n)switch(G.prev=G.next){\ncase 0:return t=J.length\u003e0\u0026\u0026void 0!==J[0]?J[0]:{\nurl:''\n}\n,n=t.method,u=void 0===n?'post':n,o=t.version,s=void 0===o?1:o,l=t.params,f=void 0===l?{\n}\n:l,p=t.data,h=t.headers,v=void 0===h?{\n}\n:h,y=t.cache,b=void 0!==y\u0026\u0026y,k=t.url,O=void 0===k?'':k,D=t.returnAll,x=void 0!==D\u0026\u0026D,I=t.needLogin,A=void 0===I||I,G.prev=1,G.next=4,c.default.awrap(ve());\n...\ncase 18:return-1!=O.indexOf('api/config/appConfig')||C||ge(),q={\nmethod:u,returnAll:x,needLogin:A,url:U,cache:b,params:f,data:p,headers:F(F({\n}\n,v),{\n}\n,{\nutk:j,version:s,ext:C,model:T,idfa:N,utdid:M,atag:R,pdtk:L,review:w.default.isIosReview||w.default.isAndReview?1:0,'User-Agent':B\n}\n)\n}\n,G.abrupt(\"return\",new Promise(function(t,n){\npe(q,S).then(function(n){\n...\n,request:be,normalRequest:function(){\n...\n```\n\n**审核态下订单筛选等业务入口被替换隐藏** — `assets/index.android.bundle#L1514`\n\n```text\n...\nreturn(0,o.default)(this,n),f=this,s=n,y=[t],s=(0,u.default)(s),(l=(0,c.default)(f,S()?Reflect.construct(s,y||[],(0,u.default)(f).constructor):s.apply(f,y))).curtType=l.props.columnSelected,l._searchOrder=function(){\nb.default.NavigateJump('OrderSearch',{\norderType:l.curtType,isZY:l.props.isZY\n}\n)\n}\n,l._headerRight=function(){\nvar t=l.props.showSearch,n=void 0===t||t,o=p.default.createElement(O.default,{\nonPress:l._searchOrder,style:{\npadding:5\n}\n}\n,p.default.createElement(v.default,{\nsource:r(d[17])\n}\n));\nreturn n?o:null\n}\n,l._onChangeType=function(t){\nl.props.changeType\u0026\u0026l.props.changeType(t),l.curtType=t\n}\n,l\n}\nreturn(0,f.default)(n,t),(0,l.default)(n,[{\nkey:\"render\",value:function(){\nvar t=this.props,n=t.navigation,o=t.columnSelected,l=t.closeToKey;\nreturn p.default.createElement(s.View,null,p.default.createElement(y.default,{\nbackType:'black',closeToKey:l,navigation:n,headerTitle:_.default.isAndReview?'\\u6211\\u7684\\u8ba2\\u5355':p.default.createElement(h.default,{\nselected:o,onChange:this._onChangeType\n}\n),headerRight:this._headerRight()\n}\n))\n}\n...\n```\n\n#### Step 3：备用后端域名热切换\n\n同一 bundle 还内置备用域名链：checkOssUrl1/checkOssUrl2 请求 https://dmain.oss-cn-beijing.aliyuncs.com/yyds/{appKey}（备用 https://buas.oss-cn-shanghai.aliyuncs.com/xzdm/{appKey}，响应体以首字符偏移标记），以 AES(PBKDF2-SHA512,999轮) 解出 {\"domains\":[...]} 域名列表，随后 checkBackUrl 在当前 app.tzqfl.cn 请求失败时将全局业务后端热切换至 https://app1.tzqfl1.cn/、https://cloud.youjudianshang.com:449/、https://app506.sqydao.com/ 等备用域名。\n\n**OSS 加密域名列表解密与全局业务后端热切换逻辑** — `assets/index.android.bundle#L728`\n\n```text\n...\n,PhpADecode:function(t,n){\nvar u=t.c,s=y.enc.Hex.parse(t.s),c=y.enc.Hex.parse(t.i),o=y.PBKDF2(n,s,{\nhasher:y.algo.SHA512,keySize:8,iterations:999\n}\n);\nreturn y.AES.decrypt(u,o,{\niv:c\n}\n).toString(y.enc.Utf8)\n}\n...\n,readDom:function(t,n){\nvar u=p.Buffer.from(t.substring(1),'base64').toString('utf-8').split('::');\nif(u\u0026\u00264==u.length){\nvar s=this.PhpADecode({\nc:u[0],i:u[1],s:u[2]\n}\n,u[3]);\nif(s){\nvar c=JSON.parse(s),f=null==c?void 0:c.domains;\nthis.dmss=f,null!=c\u0026\u0026c.ossdomains\u0026\u0026h.default.set(o.default.REQ_BACK_DOMURL2,c.ossdomains),n(f)\n}\nelse n()\n}\nelse n()\n}\n,checkOssUrl1:function(t){\nvar n=this;\nh.default.get(o.default.REQ_BACK_DOMURL1).then(function(u){\nvar s='https://dmain.oss-cn-beijing.aliyuncs.com/yyds/',f=(u||s)+c.default.appKey;\nfetch(f,{\nheaders:{\n'Content-Type':'text/xml','Breaking-Bad':'\u003c3'\n}\n}\n).then(function(c){\nc.ok?c.text().then(function(n){\nh.default.set(o.default.REQ_BACK_DOMURL1,u||s),t(n)\n}\n).catch(function(u){\nn.checkOssUrl2(t)\n}\n):n.checkOssUrl2(t)\n}\n).catch(function(u){\nn.checkOssUrl2(t)\n}\n)\n}\n).catch(function(u){\nn.checkOssUrl2(t)\n}\n)\n}\n,checkOssUrl2:function(t){\nh.default.get(o.default.REQ_BACK_DOMURL2).then(function(n){\nvar u='https://buas.oss-cn-shanghai.aliyuncs.com/xzdm/',s=(n||u)+c.default.appKey;\nfetch(s,{\n...\n,checkBackUrl:function(){\nvar t=arguments.length\u003e0\u0026\u0026void 0!==arguments[0]?arguments[0]:'',n=arguments.length\u003e1?arguments[1]:void 0,u=this;\nv.default.fetch().then(function(s){\ns.isConnected?u.fetchBackDomain().then(function(u){\nif(u.includes(t)){\nvar s=u.indexOf(t),c=u.length;\nn(s\u003cc-1?u[s+1]:u[0])\n}\nelse n(u[0])\n}\n).catch(function(t){\nn()\n}\n):n()\n}\n)\n}\n...\n```\n\n#### Step 4：远端探测证实通道可达\n\n探测脚本实际获取远端 dm3.txt 密文，并按包内同款算法成功解密出上述 domains 域名列表，证明该云控域名替换通道当前真实可达且在运营，为后端热切换能力提供了运行时佐证。\n\n**远端 dm3.txt 密文按包内算法成功解出域名列表** — `all`\n\n```text\nWTkt1Y092MmZQSDh0TXYrVS9oYnlFKzRzU2VOenROQWhWKzI4UDNlRTJHWnYrTTJyK3VBc0d0NFZoclpnR3ppWEwvMlBzdTFWS0JDMFhPcVhNYWViblVRcnZyU1ZhZlRuaGhkdzhDVGNGdnAyK3RoVmNibEF4Wnl3MEMzOVduVTQ3US9rcDY1cWMxcTQyRUl2S1YzNzBpQ3RBMHNvcWJzNEJIajBpZ1hTT0p4SVAzaGNOWkhoVExMWTk2amZicFIxMktsZDR4L1N0OUNiWXA5eFBxeHlBYWNqbmt5R0RLaitMYXJJbmJ5bTNZWFN6eXo1MktGd2NQVmdLeGNnWEFSZTo6M2M4ODQ5ZjVjYzhkYzQ3MDA2ODQ3NDRhYzA1YzA0NzI6OjViOTc4ZGI0NjBjOGM5ZWZlZTgyNWFkMDQ2ZjE2NTkyMGYzZDk0ZDQ3YjM4ZjE3YWVmZWZmODc0ZTY1MTM1ZjVkM2E5NjZlMmRmZjQzNmU5YTA1YmU3NGRiYjc0YWE2ZjZiODYxYmU2ZTA2YjE3NmRkYzk2ZTA5ZDIwMzZlMDE3YTFmNWRhM2Y3MDgyZWFmNDQ4MzhhZTg5NDkxYjBhNGFlZDE5NTk2NmZkYWM2NDEwODQwZjRmNjliY2NiMmU4NzU2ZWI2Y2ZlZTNmOGFiMzE5YTgwMmNiM2U2NjJjODZjZDMxNmIxZTM5N2I0YTcwMThiMjcxZTU0ZGU4NDhiMmJkMmQ5MDg1MzZhZmVmMDZhMTYxNWU3ZDA1Nzc3ZjYwMDM1OGY1ZDAwZmJmMmVkYjQ2MWM4ODEzOTMyYTA0YzA1MTQyMTAyMDQxNjMxNWI4YzIyZThlY2NmMjBmMmZmMDBiZDg1OWIzNjg2OWJhMzRjNTBhMWVkMjliOTg1OGNmNzE3ZTdlN2RkMjdlMzlmZTUxMTNjMjJiZjBmNzNmNGZiYTViNjRmMThmNjVmNzkxMzM2NmU4YWNjNjJhYjVkMzlmZTUzOTUyZTAwMWU3NGQxMDM5MTQ2NzAzNTRhOTFiYzg5M2Y0YTUzMzg3NDhkZDhjOTBkNzQ0ZjdiZjg3OWQ4Ojo3QjgyMTMxRUZFMENDN0ExMUVEOTBGRDU2RDBDQzVENg==\n```\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 3 |\n\n### 推断缺口反馈\n\n| 缺口类型 | 缺少的知识 | 实际影响 |\n|---|---|---|\n| 代码或行为观测缺口 | 360 加固（libjiagu\\/StubApp）保护下主 DEX 的完整还原与核心业务代码穿透能力 | 未能确认审核态与正常态的具体业务差异载荷及备用域名的真实落地业务内容；补齐后可精确刻画变脸前后功能集差异 |\n| 代码或行为观测缺口 | 远端服务 403 拒绝（需鉴权\\/特定客户端签名 getSign）时对门控字段与差异化下发内容的运行时取值验证手段 | 无法确认服务端当前是否实际开启审核门控、无法动态复现变脸切换过程 |\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="VWS-kT8L1L4vD7n09G5X7yWU">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.tzqfl\\-202612110548\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 淘赚钱返利 | com\\.tzqfl | 28e33996dacbb6a976870deec47e81d275854250f5f64723a669365ff30b7610 | 未知 | 未知 | 应用变脸专项审计（APPID\\: C100454153，GT\\: 变脸涉赌） |\n\n## 核心结论：无风险\n\n\u003e 远端核验已完成，可以形成结论。 审计结论：未发现构成“应用变脸”的恶意行为 应用概况 ： com\\.tzqfl ，应用名 “淘赚钱返利” ，React Native 架构（ assets\\/index\\.android\\.bundle 承载全部业务逻辑），包体使用梆梆\\/爱加密类加固壳（ com\\.stub\\.StubApp 、 libjiagu\\.so ），集成阿里淘宝联盟、京东联盟、拼多多、友盟推送、阿里号码认证等 SDK。 排查过程与发现 1\\. Manifest 层 ：无 activity\\-alias 多套桌面图标、无 audit \\/ formal 双入口组件，声明的组件均为常规业务与推送\\/WebView 容器。 2\\. 审核探测与门控 （bundle 内实锤存在，但性质不构成变脸）： \\- 云控配置接口 api\\/config\\/appConfig 下发 ai ios review \\/ ai and review 与 ai ios check version \\/ ai and check version ，在 配置 Store 中计算 isIosReview \\/ isAndReview ； \\- 审核态下隐藏的入口为： Rebate （余额提现）、 ShareGet （推广赚）、 CenterOfRights （权益中心\\/升级）、消息中心、“推荐理由”、 needTuiJian 等——全部是 返利\\/提现主业自身的次级入口 ； \\- 依据判定规则：应用名“淘赚钱返利”已在公开定位中明示“赚钱\\/返利”属性，审核开关仅收敛红包提现与推荐入口， 未引入刷单、博彩、命理、造假等异质业务 ，属于规则明确排除的\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n本次会话未记录到 Skill 加载。\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2697,7 +2231,7 @@ n()
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="NQvkLlcSXwJYwd_hTVi30xIq">/* eslint-disable */
+<script nonce="VWS-kT8L1L4vD7n09G5X7yWU">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2743,6 +2277,6 @@ n()
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T10:16:06.056327+00:00","title":"安全审计报告-com.tzqfl-202612101816","scope":"project","apps":{"#1":{"alias":"#1","app_id":"e6c78d8a-6c71-4d23-8294-2522d78e4c0e","artifact_fingerprint":"sha256:28e33996dacbb6a976870deec47e81d275854250f5f64723a669365ff30b7610","path":"C:\\my_dataset\\应用变脸\\C100454153_com.tzqfl.apk","name":"C100454153_com.tzqfl.apk","type":"apk"}},"risk_count":1,"risks":[{"source_mode":"autonomous_audit","source_trace_id":null,"source_candidate_ids":[],"title":"云控审核门控条件化隐藏业务入口并支持全局业务后端热切换","summary":"React Native 应用\"淘赚钱返利\"（com.tzqfl）通过服务端云控字段 ai_and_review/ai_ios_review 结合版本号判定审核态，在请求头携带 review 标记并条件化隐藏订单筛选、评论、消息中心、提现记录等业务入口；同时内置经 OSS 加密配置的备用业务后端域名列表（app1.tzqfl1.cn、cloud.youjudianshang.com:449、app506.sqydao.com 等），支持全局业务后端热切换，构成审核前后条件化隐藏与后端热切换的变脸机制。","description":"#### 违规行为：审核前后条件化隐藏或开启未披露状态\n\n- **门控定义：** [index.android.bundle#L779](\u003cresource-unit:#1 file:assets/index.android.bundle#L779\u003e) 预置云控默认值 `ai_and_review:0 / ai_and_check_version:''`（iOS 侧为 `ai_ios_review`）。\n- **门控判定：** [index.android.bundle#L776](\u003cresource-unit:#1 file:assets/index.android.bundle#L776\u003e) 定义 `isAndReview = !IS_IOS \u0026\u0026 sets.ai_and_review==1 \u0026\u0026 appVersion==sets.ai_and_check_version`——当服务端 `api/config/appConfig` 下发 `ai_and_review=1` 且版本号匹配指定审核版本时，判定处于\"审核态\"。\n- **消费点 1（请求标记）：** [index.android.bundle#L667](\u003cresource-unit:#1 file:assets/index.android.bundle#L667\u003e) 统一请求头携带 `review: isIosReview||isAndReview?1:0`，服务端按审核态下发差异化业务配置/响应。\n- **消费点 2（入口互斥显隐）：** [index.android.bundle#L1514](\u003cresource-unit:#1 file:assets/index.android.bundle#L1514\u003e) 订单/商城页头部在审核态将\"我的订单\"筛选列组件替换为纯文本标题，隐藏业务筛选入口；同类门控还控制评论/推荐模块、消息中心、提现记录、分享与\"购买返利\"按钮等入口的显示与隐藏。\n- **全局后端域名热切换：** [index.android.bundle#L728](\u003cresource-unit:#1 file:assets/index.android.bundle#L728\u003e) `checkOssUrl1/checkOssUrl2` 请求 `https://dmain.oss-cn-beijing.aliyuncs.com/yyds/{appKey}`（备用 `https://buas.oss-cn-shanghai.aliyuncs.com/xzdm/{appKey}`，响应体以首字符偏移标记），以 AES(PBKDF2-SHA512,999轮) 解出 `{\"domains\":[...]}` 域名列表；`checkBackUrl` 将当前 `app.tzqfl.cn` 请求失败时热切换至列表中的备用域名 `https://app1.tzqfl1.cn/`、`https://cloud.youjudianshang.com:449/`、`https://app506.sqydao.com/`。\n- **远端探测佐证：** 探测脚本获取 `dm3.txt` 并按包内算法成功解密出上述 `domains` 列表，证明该云控域名替换通道当前真实可达且在运营。\n- **规范依据：** 华为应用市场《应用审核指南》4.1（\"提交审核时关闭或隐藏违规内容，上架后通过技术手段开启或展示……或通过多个版本变更应用的主要功能\"）；工信部《关于进一步提升移动互联网应用服务能力的通知》二（二）5（禁止以\"热更新、热切换\"方式擅自更改 APP 主要功能）。\n\n#### 生效条件\n服务端下发 `ai_and_review=1` 且指定审核版本号时进入审核伪装态；本次静态/远端探测未观察到该开关实际开启。","risk_family":"review_evasion_mutation","severity":"medium","evidence_graph":"digraph EvidenceGraph {\n  \"#1 file:assets/index.android.bundle#L779\" -\u003e \"#1 file:assets/index.android.bundle#L776\" [label=\"门控字段定义\"];\n  \"#1 file:assets/index.android.bundle#L776\" -\u003e \"#1 file:assets/index.android.bundle#L667\" [label=\"review 头取值\"];\n  \"#1 file:assets/index.android.bundle#L776\" -\u003e \"#1 file:assets/index.android.bundle#L1514\" [label=\"控制入口显隐\"];\n  \"#1 file:assets/index.android.bundle#L1514\" -\u003e \"#1 file:assets/index.android.bundle#L728\" [label=\"备用域名链\"];\n  \"#1 file:assets/index.android.bundle#L728\" -\u003e \"c:/my_huawei/apkaudit/cache/dm3.txt file:all\" [label=\"远端探测佐证\"];\n  \"c:/my_huawei/apkaudit/cache/dm3.txt file:all\" -\u003e \"#1 file:assets/index.android.bundle#L728\" [label=\"返回 domains\"];\n}","risk_id":"R-001","risk_taxonomy_version":"v1","risk_family_label":"审核规避与变异","source_paths":{"#1":"C:\\my_dataset\\应用变脸\\C100454153_com.tzqfl.apk","c:/my_huawei/apkaudit/cache/dm3.txt":"c:/my_huawei/apkaudit/cache/dm3.txt"},"risk_family_label_en":"Review evasion and mutation","evidence_nodes":["#1 file:assets/index.android.bundle#L779","#1 file:assets/index.android.bundle#L776","#1 file:assets/index.android.bundle#L667","#1 file:assets/index.android.bundle#L1514","#1 file:assets/index.android.bundle#L728","c:/my_huawei/apkaudit/cache/dm3.txt file:all"],"evidence_edges":[{"source":"#1 file:assets/index.android.bundle#L779","target":"#1 file:assets/index.android.bundle#L776","label":"门控字段定义"},{"source":"#1 file:assets/index.android.bundle#L776","target":"#1 file:assets/index.android.bundle#L667","label":"review 头取值"},{"source":"#1 file:assets/index.android.bundle#L776","target":"#1 file:assets/index.android.bundle#L1514","label":"控制入口显隐"},{"source":"#1 file:assets/index.android.bundle#L1514","target":"#1 file:assets/index.android.bundle#L728","label":"备用域名链"},{"source":"#1 file:assets/index.android.bundle#L728","target":"c:/my_huawei/apkaudit/cache/dm3.txt file:all","label":"远端探测佐证"},{"source":"c:/my_huawei/apkaudit/cache/dm3.txt file:all","target":"#1 file:assets/index.android.bundle#L728","label":"返回 domains"}],"evidence_node_count":6,"evidence_edge_count":6,"evidence_app_count":1,"evidence_fingerprint":"59b424328d488417b91a349559ff9c3a1a6ec7ee7102fa62c2da3790a0233aee","evidence_fingerprint_version":1}],"skill_usage":{"session_id":"25d62297-612d-41dc-bf6b-1501e4992f46","skills":[{"name":"应用变脸","count":3}]},"knowledge_gaps":[{"gap_type":"code_behavior_observation","missing_knowledge":"360 加固（libjiagu/StubApp）保护下主 DEX 的完整还原与核心业务代码穿透能力","impact":"未能确认审核态与正常态的具体业务差异载荷及备用域名的真实落地业务内容；补齐后可精确刻画变脸前后功能集差异"},{"gap_type":"code_behavior_observation","missing_knowledge":"远端服务 403 拒绝（需鉴权/特定客户端签名 getSign）时对门控字段与差异化下发内容的运行时取值验证手段","impact":"无法确认服务端当前是否实际开启审核门控、无法动态复现变脸切换过程"}],"application_info":[{"app_name":"淘赚钱返利","package_name":"com.tzqfl","sha256":"28e33996dacbb6a976870deec47e81d275854250f5f64723a669365ff30b7610","developer":null,"version":"5.3.7 (verCode 106)","notes":"React Native 电商返利应用（淘宝/京东联盟导购+集分宝返利模式），集成淘宝联盟/阿里百川、微信/QQ登录分享、阿里号码认证、友盟推送等 SDK，使用 360 加固（libjiagu）与 mosome 反分析组件；核心业务后端 https://app.tzqfl.cn/，WebSocket socket.ujuec.com，内置经 OSS 加密配置的备用域名热切换通道（dmain.oss-cn-beijing.aliyuncs.com/yyds/、buas.oss-cn-shanghai.aliyuncs.com/xzdm/）"}],"risk_payloads":[{"format":"arkaudit-risk","version":1,"risk":{"source_mode":"autonomous_audit","source_trace_id":null,"source_candidate_ids":[],"title":"云控审核门控条件化隐藏业务入口并支持全局业务后端热切换","summary":"React Native 应用\"淘赚钱返利\"（com.tzqfl）通过服务端云控字段 ai_and_review/ai_ios_review 结合版本号判定审核态，在请求头携带 review 标记并条件化隐藏订单筛选、评论、消息中心、提现记录等业务入口；同时内置经 OSS 加密配置的备用业务后端域名列表（app1.tzqfl1.cn、cloud.youjudianshang.com:449、app506.sqydao.com 等），支持全局业务后端热切换，构成审核前后条件化隐藏与后端热切换的变脸机制。","description":"#### 违规行为：审核前后条件化隐藏或开启未披露状态\n\n- **门控定义：** [index.android.bundle#L779](\u003cresource-unit:#1 file:assets/index.android.bundle#L779\u003e) 预置云控默认值 `ai_and_review:0 / ai_and_check_version:''`（iOS 侧为 `ai_ios_review`）。\n- **门控判定：** [index.android.bundle#L776](\u003cresource-unit:#1 file:assets/index.android.bundle#L776\u003e) 定义 `isAndReview = !IS_IOS \u0026\u0026 sets.ai_and_review==1 \u0026\u0026 appVersion==sets.ai_and_check_version`——当服务端 `api/config/appConfig` 下发 `ai_and_review=1` 且版本号匹配指定审核版本时，判定处于\"审核态\"。\n- **消费点 1（请求标记）：** [index.android.bundle#L667](\u003cresource-unit:#1 file:assets/index.android.bundle#L667\u003e) 统一请求头携带 `review: isIosReview||isAndReview?1:0`，服务端按审核态下发差异化业务配置/响应。\n- **消费点 2（入口互斥显隐）：** [index.android.bundle#L1514](\u003cresource-unit:#1 file:assets/index.android.bundle#L1514\u003e) 订单/商城页头部在审核态将\"我的订单\"筛选列组件替换为纯文本标题，隐藏业务筛选入口；同类门控还控制评论/推荐模块、消息中心、提现记录、分享与\"购买返利\"按钮等入口的显示与隐藏。\n- **全局后端域名热切换：** [index.android.bundle#L728](\u003cresource-unit:#1 file:assets/index.android.bundle#L728\u003e) `checkOssUrl1/checkOssUrl2` 请求 `https://dmain.oss-cn-beijing.aliyuncs.com/yyds/{appKey}`（备用 `https://buas.oss-cn-shanghai.aliyuncs.com/xzdm/{appKey}`，响应体以首字符偏移标记），以 AES(PBKDF2-SHA512,999轮) 解出 `{\"domains\":[...]}` 域名列表；`checkBackUrl` 将当前 `app.tzqfl.cn` 请求失败时热切换至列表中的备用域名 `https://app1.tzqfl1.cn/`、`https://cloud.youjudianshang.com:449/`、`https://app506.sqydao.com/`。\n- **远端探测佐证：** 探测脚本获取 `dm3.txt` 并按包内算法成功解密出上述 `domains` 列表，证明该云控域名替换通道当前真实可达且在运营。\n- **规范依据：** 华为应用市场《应用审核指南》4.1（\"提交审核时关闭或隐藏违规内容，上架后通过技术手段开启或展示……或通过多个版本变更应用的主要功能\"）；工信部《关于进一步提升移动互联网应用服务能力的通知》二（二）5（禁止以\"热更新、热切换\"方式擅自更改 APP 主要功能）。\n\n#### 生效条件\n服务端下发 `ai_and_review=1` 且指定审核版本号时进入审核伪装态；本次静态/远端探测未观察到该开关实际开启。","risk_family":"review_evasion_mutation","severity":"medium","evidence_graph":"digraph EvidenceGraph {\n  \"#1 file:assets/index.android.bundle#L779\" -\u003e \"#1 file:assets/index.android.bundle#L776\" [label=\"门控字段定义\"];\n  \"#1 file:assets/index.android.bundle#L776\" -\u003e \"#1 file:assets/index.android.bundle#L667\" [label=\"review 头取值\"];\n  \"#1 file:assets/index.android.bundle#L776\" -\u003e \"#1 file:assets/index.android.bundle#L1514\" [label=\"控制入口显隐\"];\n  \"#1 file:assets/index.android.bundle#L1514\" -\u003e \"#1 file:assets/index.android.bundle#L728\" [label=\"备用域名链\"];\n  \"#1 file:assets/index.android.bundle#L728\" -\u003e \"c:/my_huawei/apkaudit/cache/dm3.txt file:all\" [label=\"远端探测佐证\"];\n  \"c:/my_huawei/apkaudit/cache/dm3.txt file:all\" -\u003e \"#1 file:assets/index.android.bundle#L728\" [label=\"返回 domains\"];\n}","risk_id":"R-001","risk_taxonomy_version":"v1"},"evidence":{"risk_id":"R-001","risk_revision":"bffcec007ec1ef5188565d1c034777515cba527dcd46c4cd4da2a6d6ef8862ff","status":"completed","revision":14,"nodes":{"#1 file:assets/index.android.bundle#L779":{"ref":"#1 file:assets/index.android.bundle#L779","status":"completed","node_summary":"云控默认值预置与版本号匹配的审核态判定逻辑","operations":[{"type":"omit_lines","start_line":1,"end_line":37},{"type":"omit_lines","start_line":40,"end_line":56},{"type":"omit_lines","start_line":77,"end_line":83},{"type":"omit_lines","start_line":94,"end_line":126}],"content":"...\n(0,c.default)(this,t),this.defaultSet={\nai_moneyminimun:10,ai_fee:0,ai_appname:'',ai_applogo:'',ai_and_review:0,ai_and_check_version:'',ai_ios_review:0,ai_ios_check_version:'',ai_login_required:1,ai_open_ws:1,ai_open_pr_ws:1,ai_rebatename:'\\u96c6\\u5206\\u5b9d',ai_rebateunit:'\\u4e2a',\n...\n,{\nkey:\"isIosReview\",get:function(){\nreturn b.IS_IOS\u0026\u00261==this.sets.ai_ios_review\u0026\u0026b.default.appVersion==this.sets.ai_ios_check_version\n}\n}\n,{\nkey:\"isAndReview\",get:function(){\nreturn!b.IS_IOS\u0026\u00261==this.sets.ai_and_review\u0026\u0026b.default.appVersion==this.sets.ai_and_check_version\n}\n}\n,{\nkey:\"updateConfigByNet\",value:function(){\nvar t=this;\nreturn S.apiConfig.appConfig().then(function(_){\nif(_\u0026\u0026!1===_.isError\u0026\u0026_.result.data){\nvar n=_.result.data;\nreturn t.updateSets(n),t.initOther(n),t.isAndReview\u0026\u0026N.optionStore.initNeedTJByAndView(),v.default.set(h.default.INDEX_SETTING,n),w.mq_clientId||w.default.init(),n\n}\nreturn!1\n}\n...\nkey:\"initSet\",value:function(){\nvar t=this;\nv.default.get(h.default.INDEX_SETTING).then(function(_){\nnull!=_?(t.updateSets(_),t.initOther(_)):'ios'===j.Platform.OS\u0026\u0026t.updateConfigByNet()\n}\n).catch(function(_){\nt.updateConfigByNet()\n}\n)\n}\n...","source_hash":"1d2ad5f5a9213bc9ca763c9f3ebe5c676b5d5dd96ded233e0895f90b74501673","error":"","updated_at":"2026-12-10T10:16:05.913449+00:00"},"#1 file:assets/index.android.bundle#L776":{"ref":"#1 file:assets/index.android.bundle#L776","status":"completed","node_summary":"云控默认值预置与版本号匹配的审核态判定逻辑","operations":[{"type":"omit_lines","start_line":1,"end_line":40},{"type":"omit_lines","start_line":45,"end_line":161},{"type":"omit_lines","start_line":166,"end_line":206},{"type":"omit_lines","start_line":214,"end_line":254},{"type":"omit_lines","start_line":260,"end_line":297}],"content":"...\nkey:\"setNeedTuiJian\",value:function(t){\nvar n=arguments.length\u003e1\u0026\u0026void 0!==arguments[1]\u0026\u0026arguments[1];\nthis.needTuiJian=t,n||x.default.set(q.default.NEED_TUI_JIAN,t)\n}\n...\nkey:\"resetStore\",value:function(){\nthis.initDarkTheme(),this.initNeedDialog(),this.initNeedEwm(),this.initNeedTuiJian(),this.initNeedPush(),this.initShareWithDown(),this.initNotiChannelState()\n}\n}\n...\nkey:\"initNeedTuiJian\",value:function(){\nvar t=this;\nx.default.get(q.default.NEED_TUI_JIAN).then(function(n){\nnull!=n?t.setNeedTuiJian(n):$.default.isAndReview\u0026\u0026t.setNeedTuiJian(!1,!0)\n}\n)\n}\n...\n),U=(0,V.default)(P.prototype,\"needTuiJian\",[p],{\nconfigurable:!0,enumerable:!0,writable:!0,initializer:function(){\nreturn!0\n}\n}\n...","source_hash":"157634a69cad452bb113c238715aee7b81328fc27e69eca1cced149b1a075c0c","error":"","updated_at":"2026-12-10T10:16:05.913449+00:00"},"#1 file:assets/index.android.bundle#L667":{"ref":"#1 file:assets/index.android.bundle#L667","status":"completed","node_summary":"统一请求头携带 review 审核标记上报服务端","operations":[{"type":"omit_lines","start_line":1,"end_line":429},{"type":"omit_lines","start_line":444,"end_line":450},{"type":"omit_lines","start_line":463,"end_line":604},{"type":"omit_lines","start_line":606,"end_line":659}],"content":"...\n,be=function(){\nvar t,n,u,o,s,l,f,p,h,v,y,b,k,O,D,x,I,A,E,S,j,C,T,N,M,R,L,B,U,q,J=arguments;\nreturn c.default.async(function(G){\nfor(;\n;\n)switch(G.prev=G.next){\ncase 0:return t=J.length\u003e0\u0026\u0026void 0!==J[0]?J[0]:{\nurl:''\n}\n,n=t.method,u=void 0===n?'post':n,o=t.version,s=void 0===o?1:o,l=t.params,f=void 0===l?{\n}\n:l,p=t.data,h=t.headers,v=void 0===h?{\n}\n:h,y=t.cache,b=void 0!==y\u0026\u0026y,k=t.url,O=void 0===k?'':k,D=t.returnAll,x=void 0!==D\u0026\u0026D,I=t.needLogin,A=void 0===I||I,G.prev=1,G.next=4,c.default.awrap(ve());\n...\ncase 18:return-1!=O.indexOf('api/config/appConfig')||C||ge(),q={\nmethod:u,returnAll:x,needLogin:A,url:U,cache:b,params:f,data:p,headers:F(F({\n}\n,v),{\n}\n,{\nutk:j,version:s,ext:C,model:T,idfa:N,utdid:M,atag:R,pdtk:L,review:w.default.isIosReview||w.default.isAndReview?1:0,'User-Agent':B\n}\n)\n}\n,G.abrupt(\"return\",new Promise(function(t,n){\npe(q,S).then(function(n){\n...\n,request:be,normalRequest:function(){\n...","source_hash":"228676addd7c5ff8157bda18c326591562ee0a3fac80feebfba56e872a6a5764","error":"","updated_at":"2026-12-10T10:16:05.913449+00:00"},"#1 file:assets/index.android.bundle#L1514":{"ref":"#1 file:assets/index.android.bundle#L1514","status":"completed","node_summary":"审核态下订单筛选等业务入口被替换隐藏","operations":[{"type":"omit_lines","start_line":1,"end_line":62},{"type":"omit_lines","start_line":97,"end_line":132}],"content":"...\nreturn(0,o.default)(this,n),f=this,s=n,y=[t],s=(0,u.default)(s),(l=(0,c.default)(f,S()?Reflect.construct(s,y||[],(0,u.default)(f).constructor):s.apply(f,y))).curtType=l.props.columnSelected,l._searchOrder=function(){\nb.default.NavigateJump('OrderSearch',{\norderType:l.curtType,isZY:l.props.isZY\n}\n)\n}\n,l._headerRight=function(){\nvar t=l.props.showSearch,n=void 0===t||t,o=p.default.createElement(O.default,{\nonPress:l._searchOrder,style:{\npadding:5\n}\n}\n,p.default.createElement(v.default,{\nsource:r(d[17])\n}\n));\nreturn n?o:null\n}\n,l._onChangeType=function(t){\nl.props.changeType\u0026\u0026l.props.changeType(t),l.curtType=t\n}\n,l\n}\nreturn(0,f.default)(n,t),(0,l.default)(n,[{\nkey:\"render\",value:function(){\nvar t=this.props,n=t.navigation,o=t.columnSelected,l=t.closeToKey;\nreturn p.default.createElement(s.View,null,p.default.createElement(y.default,{\nbackType:'black',closeToKey:l,navigation:n,headerTitle:_.default.isAndReview?'\\u6211\\u7684\\u8ba2\\u5355':p.default.createElement(h.default,{\nselected:o,onChange:this._onChangeType\n}\n),headerRight:this._headerRight()\n}\n))\n}\n...","source_hash":"bac728ade0ed7532eca4a70bc19315a569cbe080502381900db8240be832a26a","error":"","updated_at":"2026-12-10T10:16:05.913449+00:00"},"#1 file:assets/index.android.bundle#L728":{"ref":"#1 file:assets/index.android.bundle#L728","status":"completed","node_summary":"OSS 加密域名列表解密与全局业务后端热切换逻辑","operations":[{"type":"omit_lines","start_line":1,"end_line":113},{"type":"omit_lines","start_line":124,"end_line":144},{"type":"omit_lines","start_line":192,"end_line":237},{"type":"omit_lines","start_line":255,"end_line":262}],"content":"...\n,PhpADecode:function(t,n){\nvar u=t.c,s=y.enc.Hex.parse(t.s),c=y.enc.Hex.parse(t.i),o=y.PBKDF2(n,s,{\nhasher:y.algo.SHA512,keySize:8,iterations:999\n}\n);\nreturn y.AES.decrypt(u,o,{\niv:c\n}\n).toString(y.enc.Utf8)\n}\n...\n,readDom:function(t,n){\nvar u=p.Buffer.from(t.substring(1),'base64').toString('utf-8').split('::');\nif(u\u0026\u00264==u.length){\nvar s=this.PhpADecode({\nc:u[0],i:u[1],s:u[2]\n}\n,u[3]);\nif(s){\nvar c=JSON.parse(s),f=null==c?void 0:c.domains;\nthis.dmss=f,null!=c\u0026\u0026c.ossdomains\u0026\u0026h.default.set(o.default.REQ_BACK_DOMURL2,c.ossdomains),n(f)\n}\nelse n()\n}\nelse n()\n}\n,checkOssUrl1:function(t){\nvar n=this;\nh.default.get(o.default.REQ_BACK_DOMURL1).then(function(u){\nvar s='https://dmain.oss-cn-beijing.aliyuncs.com/yyds/',f=(u||s)+c.default.appKey;\nfetch(f,{\nheaders:{\n'Content-Type':'text/xml','Breaking-Bad':'\u003c3'\n}\n}\n).then(function(c){\nc.ok?c.text().then(function(n){\nh.default.set(o.default.REQ_BACK_DOMURL1,u||s),t(n)\n}\n).catch(function(u){\nn.checkOssUrl2(t)\n}\n):n.checkOssUrl2(t)\n}\n).catch(function(u){\nn.checkOssUrl2(t)\n}\n)\n}\n).catch(function(u){\nn.checkOssUrl2(t)\n}\n)\n}\n,checkOssUrl2:function(t){\nh.default.get(o.default.REQ_BACK_DOMURL2).then(function(n){\nvar u='https://buas.oss-cn-shanghai.aliyuncs.com/xzdm/',s=(n||u)+c.default.appKey;\nfetch(s,{\n...\n,checkBackUrl:function(){\nvar t=arguments.length\u003e0\u0026\u0026void 0!==arguments[0]?arguments[0]:'',n=arguments.length\u003e1?arguments[1]:void 0,u=this;\nv.default.fetch().then(function(s){\ns.isConnected?u.fetchBackDomain().then(function(u){\nif(u.includes(t)){\nvar s=u.indexOf(t),c=u.length;\nn(s\u003cc-1?u[s+1]:u[0])\n}\nelse n(u[0])\n}\n).catch(function(t){\nn()\n}\n):n()\n}\n)\n}\n...","source_hash":"b336b8c14a4bc1ca76bf3c9b8f719ba4f870884a52daf0462ac9edce8c4ab3da","error":"","updated_at":"2026-12-10T10:16:05.913449+00:00"},"c:/my_huawei/apkaudit/cache/dm3.txt file:all":{"ref":"c:/my_huawei/apkaudit/cache/dm3.txt file:all","status":"completed","node_summary":"远端 dm3.txt 密文按包内算法成功解出域名列表","operations":[],"content":"WTkt1Y092MmZQSDh0TXYrVS9oYnlFKzRzU2VOenROQWhWKzI4UDNlRTJHWnYrTTJyK3VBc0d0NFZoclpnR3ppWEwvMlBzdTFWS0JDMFhPcVhNYWViblVRcnZyU1ZhZlRuaGhkdzhDVGNGdnAyK3RoVmNibEF4Wnl3MEMzOVduVTQ3US9rcDY1cWMxcTQyRUl2S1YzNzBpQ3RBMHNvcWJzNEJIajBpZ1hTT0p4SVAzaGNOWkhoVExMWTk2amZicFIxMktsZDR4L1N0OUNiWXA5eFBxeHlBYWNqbmt5R0RLaitMYXJJbmJ5bTNZWFN6eXo1MktGd2NQVmdLeGNnWEFSZTo6M2M4ODQ5ZjVjYzhkYzQ3MDA2ODQ3NDRhYzA1YzA0NzI6OjViOTc4ZGI0NjBjOGM5ZWZlZTgyNWFkMDQ2ZjE2NTkyMGYzZDk0ZDQ3YjM4ZjE3YWVmZWZmODc0ZTY1MTM1ZjVkM2E5NjZlMmRmZjQzNmU5YTA1YmU3NGRiYjc0YWE2ZjZiODYxYmU2ZTA2YjE3NmRkYzk2ZTA5ZDIwMzZlMDE3YTFmNWRhM2Y3MDgyZWFmNDQ4MzhhZTg5NDkxYjBhNGFlZDE5NTk2NmZkYWM2NDEwODQwZjRmNjliY2NiMmU4NzU2ZWI2Y2ZlZTNmOGFiMzE5YTgwMmNiM2U2NjJjODZjZDMxNmIxZTM5N2I0YTcwMThiMjcxZTU0ZGU4NDhiMmJkMmQ5MDg1MzZhZmVmMDZhMTYxNWU3ZDA1Nzc3ZjYwMDM1OGY1ZDAwZmJmMmVkYjQ2MWM4ODEzOTMyYTA0YzA1MTQyMTAyMDQxNjMxNWI4YzIyZThlY2NmMjBmMmZmMDBiZDg1OWIzNjg2OWJhMzRjNTBhMWVkMjliOTg1OGNmNzE3ZTdlN2RkMjdlMzlmZTUxMTNjMjJiZjBmNzNmNGZiYTViNjRmMThmNjVmNzkxMzM2NmU4YWNjNjJhYjVkMzlmZTUzOTUyZTAwMWU3NGQxMDM5MTQ2NzAzNTRhOTFiYzg5M2Y0YTUzMzg3NDhkZDhjOTBkNzQ0ZjdiZjg3OWQ4Ojo3QjgyMTMxRUZFMENDN0ExMUVEOTBGRDU2RDBDQzVENg==","source_hash":"361260720164c835bb2010290d44cbdf69222d87633dc24cdcefc8ebfef63626","error":"","updated_at":"2026-12-10T10:16:05.913449+00:00"}},"source_paths":{"#1":"C:\\my_dataset\\应用变脸\\C100454153_com.tzqfl.apk","c:/my_huawei/apkaudit/cache/dm3.txt":"c:/my_huawei/apkaudit/cache/dm3.txt"},"walkthrough":{"verdict_summary":"该 React Native 应用\"淘赚钱返利\"（com.tzqfl）通过云控字段 ai_and_review/ai_ios_review 联合版本号匹配判定审核态，审核期条件化隐藏订单筛选、评论、消息中心、提现记录等业务入口，并内置经 OSS 加密配置的备用业务后端域名列表支持全局后端热切换，构成审核前后条件化隐藏与变脸机制。","compliance_basis":"依据华为应用市场《应用审核指南》4.1（提交审核时隐藏内容、上架后通过技术手段展示或变更主要功能）与工信部《关于进一步提升移动互联网应用服务能力的通知》二（二）5（禁止以热更新、热切换方式擅自更改 APP 主要功能），该门控隐藏与后端热切换链路构成违规。","analysis_boundary":"本次静态分析与远端探测均未观察到 ai_and_review 开关实际开启，审核态触发与后端热切换的真实生效依赖服务端下发条件，属未决远端条件。","steps":[{"title":"云控门控与审核态判定","narrative":"index.android.bundle 先预置云控默认值 ai_and_review:0 与空审核版本号 ai_and_check_version，再以 isAndReview = !IS_IOS \u0026\u0026 sets.ai_and_review==1 \u0026\u0026 appVersion==sets.ai_and_check_version 进行运行时判定；仅当服务端 api/config/appConfig 下发开关置 1 且当前版本号匹配指定审核版本时，应用才进入审核伪装态。","blocks":[{"title":"云控默认值预置与版本号匹配的审核态判定逻辑","language":"text","node_refs":["#1 file:assets/index.android.bundle#L779","#1 file:assets/index.android.bundle#L776"]}]},{"title":"请求标记与业务入口隐藏","narrative":"审核态一经判定即产生两条消费链路：其一，统一请求头携带 review: isIosReview||isAndReview?1:0 向服务端上报审核态，使服务端可按审核态下发差异化业务配置与响应；其二，订单/商城页头部在审核态将\"我的订单\"筛选列组件替换为纯文本标题，同类门控还控制评论/推荐模块、消息中心、提现记录、分享与\"购买返利\"按钮等入口的互斥显隐。","blocks":[{"title":"统一请求头携带 review 审核标记上报服务端","language":"text","node_refs":["#1 file:assets/index.android.bundle#L667"]},{"title":"审核态下订单筛选等业务入口被替换隐藏","language":"text","node_refs":["#1 file:assets/index.android.bundle#L1514"]}]},{"title":"备用后端域名热切换","narrative":"同一 bundle 还内置备用域名链：checkOssUrl1/checkOssUrl2 请求 https://dmain.oss-cn-beijing.aliyuncs.com/yyds/{appKey}（备用 https://buas.oss-cn-shanghai.aliyuncs.com/xzdm/{appKey}，响应体以首字符偏移标记），以 AES(PBKDF2-SHA512,999轮) 解出 {\"domains\":[...]} 域名列表，随后 checkBackUrl 在当前 app.tzqfl.cn 请求失败时将全局业务后端热切换至 https://app1.tzqfl1.cn/、https://cloud.youjudianshang.com:449/、https://app506.sqydao.com/ 等备用域名。","blocks":[{"title":"OSS 加密域名列表解密与全局业务后端热切换逻辑","language":"text","node_refs":["#1 file:assets/index.android.bundle#L728"]}]},{"title":"远端探测证实通道可达","narrative":"探测脚本实际获取远端 dm3.txt 密文，并按包内同款算法成功解密出上述 domains 域名列表，证明该云控域名替换通道当前真实可达且在运营，为后端热切换能力提供了运行时佐证。","blocks":[{"title":"远端 dm3.txt 密文按包内算法成功解出域名列表","language":"text","node_refs":["c:/my_huawei/apkaudit/cache/dm3.txt file:all"]}]}],"folded":[]},"error":"","updated_at":"2026-12-10T10:16:05.938469+00:00"},"history":[],"targets":{"#1":{"path":"C:\\my_dataset\\应用变脸\\C100454153_com.tzqfl.apk","name":"C100454153_com.tzqfl.apk","type":"apk","artifact_fingerprint":"sha256:28e33996dacbb6a976870deec47e81d275854250f5f64723a669365ff30b7610"}},"locale":"zh-CN"}]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T21:48:11.052242+00:00","title":"安全审计报告-com.tzqfl-202612110548","scope":"project","apps":{"#1":{"alias":"#1","app_id":"#1","artifact_fingerprint":"","path":"C:\\my_dataset\\应用变脸\\C100454153_com.tzqfl.apk","name":"","type":""}},"risk_count":0,"risks":[],"skill_usage":{"session_id":null,"skills":[]},"knowledge_gaps":[],"application_info":[{"app_name":"淘赚钱返利","package_name":"com.tzqfl","sha256":"28e33996dacbb6a976870deec47e81d275854250f5f64723a669365ff30b7610","developer":null,"version":null,"notes":"应用变脸专项审计（APPID: C100454153，GT: 变脸涉赌）"}],"risk_payloads":[]}</script>
 </body>
 </html>

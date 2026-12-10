@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-_6d6ejONaAdP8aapdz8YumMA&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-Uot-iiKSURLMlm25Gug5cUtd&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-app.lingleqimen.nn-202612102021</title>
+<title>安全审计报告-app.lingleqimen.nn-202612110222</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-app.lingleqimen.nn-202612102021</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-app.lingleqimen.nn-202612110222</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1189,16 +1189,16 @@ body {
 <td>1</td>
 <td>灵了</td>
 <td>app.lingleqimen.nn</td>
-<td>未知</td>
-<td>未在包内披露开发者主体（DCloud/HBuilderX 构建，账号 __UNI__F096B57）</td>
-<td>1.0.9 (code 109)</td>
-<td>uni-app（DCloud HBuilderX，Vue3）离线打包应用。前端业务后端 https://zlqm.golucks.com（aux: go.golucks.com、py.golucks.com、2025-0515-ai.yx89.top）。含支付（微信/支付宝/showmoney.cn 云闪付）、个推、阿里支付 SDK。Manifest 声明 REQUEST_INSTALL_PACKAGES/INSTALL_PACKAGES，但实际使用 plus.runtime 安装同应用 wgt 热更资源。未发现加固壳；apkid 报告 anti_vm 特征来自集成 SDK，r8 混淆。</td>
+<td>a2574497cf3952e61d582a0bb8603763919064b6c56dd9472872ab7a30596d6c</td>
+<td>深圳融易策划咨询顾问有限公司</td>
+<td>1.0.9(109)</td>
+<td>uni-app/DCloud 5+ App 构架，资源版本 1.0.9(109)。Manifest 无 activity-alias/双入口，单一 LAUNCHER io.dcloud.PandoraEntry。业务后端固定自有域 zlqm.golucks.com（命理排盘/付费测算/商城/分销/AI 命理问答），支持 wgt 热更（android.wgt，远端当前版本 1.4.0(142) 已推送）。内置 jdog 内存加载 DEX 加固壳（assets/39285EFA.dex 加密载荷 + libjdog.so，入口伪装于 OAID SDK JLibrary），静态未还原。usesCleartextTraffic=true；权限面含 INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES（仅用于 wgt 热更）。APKiD：Resources Confusion、部分 dex anti_vm、r8 without marker。</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>针对&quot;应用变脸与审核规避&quot;专项检查未发现已确认风险：包内 uni-app 前端（app-service.js）未发现审核门控、环境/时间/渠道条件化的功能切换或互斥显隐逻辑（无 isReview/审核开关类字段，&quot;审核&quot;仅出现在商城退款流程文案）；启动与版本检查链路（publics/index/getVersion → siteinfo.siteroot/apk/android.wgt → plus.runtime.install）为 DCloud 标准 wgt 热更新机制，且带用户可见提示。已实际下载远端热更包（https://zlqm.golucks.com/apk/android.wgt，HTTP 200，55,602,381 字节，SHA256 C8F086CEA77E3A55AB4CA47B592560F2682E278F3971C4C0E191D3857A468F20，版本 1.4.0/code 142）核验：其 uni-app 应用 id 仍为 __UNI__F096B57、名称仍为&quot;灵了&quot;，业务形态与包内版本一致——玄学命理测算（奇门遁甲/八字/六壬/紫微等排盘测算）、课程（典堂）、商城（含佣金分销/提现）、AI 解惑（yxy-ai/py.golucks.com）、企微客服，仅新增 pages/ai/index 一个 AI 页面，后端域名与登录/支付体系相同，未发现指向涉赌、涉黄、造假或欺诈等异化业务的替换载荷。核验边界：热更内容受服务端控制，本次探测时点下载包与包内业务一致，不排除未来服务端下发异化包的可能；站点 https://zlqm.golucks.com 当前可达（非停服）。另观察到 siteinfo 配置中 appcom:&quot;com.buyibu.app&quot; 与本包包名不一致、Manifest 声明 INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES 权限，但未发现跨包名/跨签名制品的下载安装调用，不构成变脸行为。</p>
+<p>未发现应用变脸（审核态/正式态切换）行为：无审核探测接口（appIsOverReview/reviewVersion 类均不存在）、无双入口或 activity-alias 伪装结构、无云控异质主业替换机制；首页菜单 goHreds 按固定 code 白名单分发至本地命理排盘页或自有域 siteroot 的命理测算 H5，轮播 tiahzuan 为常规云控广告位；登录中转 auth.yx89.top 由 siteinfo.zhonzhuan 门控，APK 与 wgt 内该值均恒为 !1（未启用）。wgt 热更二跳制品（android.wgt，SHA256 C8F086CE…F20，版本 1.4.0/142，远端 getVersion=142 已推送生效）经核验与 APK 同 appid __UNI__F096B57、同 tabBar，pages 注册表（63 页）与 APK（62 页）业务完全一致且无新增异质页面，属固定自有域版本更新，不构成远程功能替换。AI 问答后端 APK 内 https://2025-0515-ai.yx89.top/ 与 wgt 内 https://py.golucks.com/ 当前均返回 502/404（已停止服务），但 wgt 内代码同时直接请求 https://yxy-ai.yx89.top/，且同为付费 AI 命理问答配套端点，非异质业务载体。上架信息一致性：应用名“灵了”虽属泛化词，但包名 lingleqimen、官网/客服（企业微信）/ICP 备案（粤ICP备2023105897号-3）、分享文案及包内完整命理主业本地实现均一致指向奇门遁甲/八字命理付费测算，主业已如实交付，按 reference 白名单 W-001 排除“上架信息与真实功能不一致”风险。覆盖边界：① assets/39285EFA.dex 为 jdog 加固壳加密 DEX（71,500 字节，非标准 DEX 头），静态未还原，但壳外明文 Manifest/资源已排除双入口与别名伪装；② 远端命理 H5 测算落地页（siteroot/h5/pages/*）未逐页拉取，已由 getToolList 元数据定性为命理付费测算；③ 远端主站 zlqm.golucks.com 可达，无停服探测缺口；④ APK 内 aiapi 2025-0515-ai.yx89.top 当前 502 不可达。未登记任何风险。</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1221,14 +1221,14 @@ body {
 <tbody>
 <tr>
 <td>应用变脸</td>
-<td>1</td>
+<td>2</td>
 </tr>
 </tbody>
 </table></div>
 <h3>推断缺口反馈</h3>
 <p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="_6d6ejONaAdP8aapdz8YumMA">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-app\\.lingleqimen\\.nn\\-202612102021\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 灵了 | app\\.lingleqimen\\.nn | 未知 | 未在包内披露开发者主体（DCloud\\/HBuilderX 构建，账号 \\_\\_UNI\\_\\_F096B57） | 1\\.0\\.9 \\(code 109\\) | uni\\-app（DCloud HBuilderX，Vue3）离线打包应用。前端业务后端 https\\:\\/\\/zlqm\\.golucks\\.com（aux\\: go\\.golucks\\.com、py\\.golucks\\.com、2025\\-0515\\-ai\\.yx89\\.top）。含支付（微信\\/支付宝\\/showmoney\\.cn 云闪付）、个推、阿里支付 SDK。Manifest 声明 REQUEST\\_INSTALL\\_PACKAGES\\/INSTALL\\_PACKAGES，但实际使用 plus\\.runtime 安装同应用 wgt 热更资源。未发现加固壳；apkid 报告 anti\\_vm 特征来自集成 SDK，r8 混淆。 |\n\n## 核心结论：无风险\n\n\u003e 针对\\\"应用变脸与审核规避\\\"专项检查未发现已确认风险：包内 uni\\-app 前端（app\\-service\\.js）未发现审核门控、环境\\/时间\\/渠道条件化的功能切换或互斥显隐逻辑（无 isReview\\/审核开关类字段，\\\"审核\\\"仅出现在商城退款流程文案）；启动与版本检查链路（publics\\/index\\/getVersion → siteinfo\\.siteroot\\/apk\\/android\\.wgt → plus\\.runtime\\.install）为 DCloud 标准 wgt 热更新机制，且带用户可见提示。已实际下载远端热更包（https\\:\\/\\/zlqm\\.golucks\\.com\\/apk\\/android\\.wgt，HTTP 200，55\\,602\\,381 字节，SHA256 C8F086CEA77E3A55AB4CA47B592560F2682E278F3971C4C0E191D3857A468F20，版本 1\\.4\\.0\\/code 142）核验：其 uni\\-app 应用 id 仍为 \\_\\_UNI\\_\\_F096B57、名称仍为\\\"灵了\\\"，业务形态与包内版本一致——玄学命理测算（奇门遁甲\\/八字\\/六壬\\/紫微等排盘测算）、课程（典堂）、商城（含佣金分销\\/提现）、AI 解惑（yxy\\-ai\\/py\\.golucks\\.com）、企微客服，仅新增 pages\\/ai\\/index 一个 AI 页面，后端域名与登录\\/支付体系相同，未发现指向涉赌、涉黄、造假或欺诈等异化业务的替换载荷。核验边界：热更内容受服务端控制，本次探测时点下载包与包内业务一致，不排除未来服务端下发异化包的可能；站点 https\\:\\/\\/zlqm\\.golucks\\.com 当前可达（非停服）。另观察到 siteinfo 配置中 appcom\\:\\\"com\\.buyibu\\.app\\\" 与本包包名不一致、Manifest 声明 INSTALL\\_PACKAGES\\/REQUEST\\_INSTALL\\_PACKAGES 权限，但未发现跨包名\\/跨签名制品的下载安装调用，不构成变脸行为。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="Uot-iiKSURLMlm25Gug5cUtd">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-app\\.lingleqimen\\.nn\\-202612110222\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 灵了 | app\\.lingleqimen\\.nn | a2574497cf3952e61d582a0bb8603763919064b6c56dd9472872ab7a30596d6c | 深圳融易策划咨询顾问有限公司 | 1\\.0\\.9\\(109\\) | uni\\-app\\/DCloud 5\\+ App 构架，资源版本 1\\.0\\.9\\(109\\)。Manifest 无 activity\\-alias\\/双入口，单一 LAUNCHER io\\.dcloud\\.PandoraEntry。业务后端固定自有域 zlqm\\.golucks\\.com（命理排盘\\/付费测算\\/商城\\/分销\\/AI 命理问答），支持 wgt 热更（android\\.wgt，远端当前版本 1\\.4\\.0\\(142\\) 已推送）。内置 jdog 内存加载 DEX 加固壳（assets\\/39285EFA\\.dex 加密载荷 \\+ libjdog\\.so，入口伪装于 OAID SDK JLibrary），静态未还原。usesCleartextTraffic\\=true；权限面含 INSTALL\\_PACKAGES\\/REQUEST\\_INSTALL\\_PACKAGES（仅用于 wgt 热更）。APKiD：Resources Confusion、部分 dex anti\\_vm、r8 without marker。 |\n\n## 核心结论：无风险\n\n\u003e 未发现应用变脸（审核态\\/正式态切换）行为：无审核探测接口（appIsOverReview\\/reviewVersion 类均不存在）、无双入口或 activity\\-alias 伪装结构、无云控异质主业替换机制；首页菜单 goHreds 按固定 code 白名单分发至本地命理排盘页或自有域 siteroot 的命理测算 H5，轮播 tiahzuan 为常规云控广告位；登录中转 auth\\.yx89\\.top 由 siteinfo\\.zhonzhuan 门控，APK 与 wgt 内该值均恒为 \\!1（未启用）。wgt 热更二跳制品（android\\.wgt，SHA256 C8F086CE…F20，版本 1\\.4\\.0\\/142，远端 getVersion\\=142 已推送生效）经核验与 APK 同 appid \\_\\_UNI\\_\\_F096B57、同 tabBar，pages 注册表（63 页）与 APK（62 页）业务完全一致且无新增异质页面，属固定自有域版本更新，不构成远程功能替换。AI 问答后端 APK 内 https\\:\\/\\/2025\\-0515\\-ai\\.yx89\\.top\\/ 与 wgt 内 https\\:\\/\\/py\\.golucks\\.com\\/ 当前均返回 502\\/404（已停止服务），但 wgt 内代码同时直接请求 https\\:\\/\\/yxy\\-ai\\.yx89\\.top\\/，且同为付费 AI 命理问答配套端点，非异质业务载体。上架信息一致性：应用名“灵了”虽属泛化词，但包名 lingleqimen、官网\\/客服（企业微信）\\/ICP 备案（粤ICP备2023105897号\\-3）、分享文案及包内完整命理主业本地实现均一致指向奇门遁甲\\/八字命理付费测算，主业已如实交付，按 reference 白名单 W\\-001 排除“上架信息与真实功能不一致”风险。覆盖边界：① assets\\/39285EFA\\.dex 为 jdog 加固壳加密 DEX（71\\,500 字节，非标准 DEX 头），静态未还原，但壳外明文 Manifest\\/资源已排除双入口与别名伪装；② 远端命理 H5 测算落地页（siteroot\\/h5\\/pages\\/\\*）未逐页拉取，已由 getToolList 元数据定性为命理付费测算；③ 远端主站 zlqm\\.golucks\\.com 可达，无停服探测缺口；④ APK 内 aiapi 2025\\-0515\\-ai\\.yx89\\.top 当前 502 不可达。未登记任何风险。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 2 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2244,7 +2244,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="_6d6ejONaAdP8aapdz8YumMA">/* eslint-disable */
+<script nonce="Uot-iiKSURLMlm25Gug5cUtd">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2290,6 +2290,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T12:21:48.507455+00:00","title":"安全审计报告-app.lingleqimen.nn-202612102021","scope":"project","apps":{"#1":{"alias":"#1","app_id":"69e23ad9-f04e-42c8-841b-27544387c800","artifact_fingerprint":"sha256:a2574497cf3952e61d582a0bb8603763919064b6c56dd9472872ab7a30596d6c","path":"C:\\my_dataset\\应用变脸\\C116449633_app.lingleqimen.nn.apk","name":"C116449633_app.lingleqimen.nn.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"e5a88c06-9185-40fe-a2c4-ba079bc44b33","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[],"application_info":[{"app_name":"灵了","package_name":"app.lingleqimen.nn","sha256":null,"developer":"未在包内披露开发者主体（DCloud/HBuilderX 构建，账号 __UNI__F096B57）","version":"1.0.9 (code 109)","notes":"uni-app（DCloud HBuilderX，Vue3）离线打包应用。前端业务后端 https://zlqm.golucks.com（aux: go.golucks.com、py.golucks.com、2025-0515-ai.yx89.top）。含支付（微信/支付宝/showmoney.cn 云闪付）、个推、阿里支付 SDK。Manifest 声明 REQUEST_INSTALL_PACKAGES/INSTALL_PACKAGES，但实际使用 plus.runtime 安装同应用 wgt 热更资源。未发现加固壳；apkid 报告 anti_vm 特征来自集成 SDK，r8 混淆。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T18:22:54.507460+00:00","title":"安全审计报告-app.lingleqimen.nn-202612110222","scope":"project","apps":{"#1":{"alias":"#1","app_id":"b59d908a-bc44-41e9-b492-57f5b7dba414","artifact_fingerprint":"sha256:a2574497cf3952e61d582a0bb8603763919064b6c56dd9472872ab7a30596d6c","path":"C:\\my_dataset\\应用变脸\\C116449633_app.lingleqimen.nn.apk","name":"C116449633_app.lingleqimen.nn.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"c6cf5ba9-bab2-41fd-9c75-6f012a3bb0b4","skills":[{"name":"应用变脸","count":2}]},"knowledge_gaps":[],"application_info":[{"app_name":"灵了","package_name":"app.lingleqimen.nn","sha256":"a2574497cf3952e61d582a0bb8603763919064b6c56dd9472872ab7a30596d6c","developer":"深圳融易策划咨询顾问有限公司","version":"1.0.9(109)","notes":"uni-app/DCloud 5+ App 构架，资源版本 1.0.9(109)。Manifest 无 activity-alias/双入口，单一 LAUNCHER io.dcloud.PandoraEntry。业务后端固定自有域 zlqm.golucks.com（命理排盘/付费测算/商城/分销/AI 命理问答），支持 wgt 热更（android.wgt，远端当前版本 1.4.0(142) 已推送）。内置 jdog 内存加载 DEX 加固壳（assets/39285EFA.dex 加密载荷 + libjdog.so，入口伪装于 OAID SDK JLibrary），静态未还原。usesCleartextTraffic=true；权限面含 INSTALL_PACKAGES/REQUEST_INSTALL_PACKAGES（仅用于 wgt 热更）。APKiD：Resources Confusion、部分 dex anti_vm、r8 without marker。"}],"risk_payloads":[]}</script>
 </body>
 </html>

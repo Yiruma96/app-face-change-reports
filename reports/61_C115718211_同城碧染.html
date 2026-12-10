@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-Df3jT9VqRaI6YZxRrioIGzo5&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;nonce-O4k5zA626jve-Qw8v1ADw3Gj&#x27;; font-src data:; connect-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-ancestors &#x27;self&#x27;">
 <meta name="arkaudit-report-format" content="self-contained-v1">
-<title>安全审计报告-com.biran.android-202612101902</title>
+<title>安全审计报告-com.biran.android-202612110548</title>
 <style>/* Antigravity 风格 Markdown 渲染样式（亮色主题，UI 与自包含报告共用）
  * 从 Google DeepMind Antigravity IDE 的 artifact 面板样式中提取并适配。
  * 容器选择器：.markdown-shadow-body
@@ -1170,7 +1170,7 @@ body {
 </style>
 </head>
 <body>
-<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.biran.android-202612101902</h1>
+<main class="report-shell"><article class="markdown-shadow-body"><h1>安全审计报告-com.biran.android-202612110548</h1>
 <h2>应用信息</h2>
 <div class="markdown-table-scroll"><table>
 <thead>
@@ -1189,16 +1189,16 @@ body {
 <td>1</td>
 <td>同城碧染</td>
 <td>com.biran.android</td>
+<td>8296d91d88f9332ecf1fc6a167474aa77ccf8d05e83e3217e52ce985451befd8</td>
 <td>未知</td>
 <td>未知</td>
-<td>1.1.3 (113)</td>
-<td>uni-app（DCloud/UTS + Weex）框架应用；主要三方 SDK：极光推送（JPush/JMessage）、高德地图 SDK、微信开放平台、Facebook Fresco、MIIT 补充设备标识 SDK（assets/39285EFA.dex + lib39285EFA.so 为 miitmdid stub 机制，非隐藏载荷）；后端固定为 https://shop.biranwangluo.com/，远端在线且为正常业务站点；含 wgt 热更新通道（api/common/version）；权限面含精确定位、后台定位、READ_PHONE_STATE、QUERY_ALL_PACKAGES、REQUEST_INSTALL_PACKAGES 等，由地图/推送/更新业务解释；usesCleartextTraffic=true。</td>
+<td>应用变脸专项审计（APPID: C115718211，GT: 变脸涉赌）</td>
 </tr>
 </tbody>
 </table></div>
 <h2>核心结论：<text agsec-attr="totalrisk">无风险</text></h2>
 <blockquote>
-<p>未发现已确认的恶意变脸（应用变脸与审核规避）行为：包内唯一业务为 uni-app 前端（assets/apps/__UNI__54B66DD/www），完整实现同城生活服务（依护卫洗护中心、电商、团购/拼团、洗衣卡/洗护券、商家入驻、团长/配送员核销、佣金提现），与应用名&quot;同城碧染&quot;一致；后端域名 shop.biranwangluo.com 硬编码且不可被云控切换，远端当前可达并核验为同名正常业务站点（wgt 热更新通道 api/common/version 仅指向该自有后端，为常规应用内升级载体，非远程功能替换）；assets/39285EFA.dex 与 lib39285EFA.so 经符号核实为 MIIT 补充设备标识 SDK 的 stub 加载机制，非隐藏二阶段载荷；未发现审核门控、环境/时间条件切换入口、多业务互斥显隐或异源包名/签名下载安装逻辑。证据边界：未进行真机动态验证（静态证据已足以闭环）；api/common/version 的下发内容以登录态请求返回 401，无法枚举历史升级包，但其消费代码仅安装 wgt/apk 至自身包且无包名校验，属常规热更设计而非已证实的变脸行为。</p>
+<p>已完成对 com.biran.android （同城碧染，uni-app/DCloud 壳）的恶意变脸专项审计。结论与证据如下。 总体结论： 未发现应用变脸/审核规避行为 1. 主业实现与公示一致性（排除“远程空壳”） - 应用名“同城碧染”，manifest.json 声明主业为本地生活电商（首页/购物车/我的）。 - 包内 app-service.js（约 208 万字符） 完整本地实现 了宣称主业：商品列表/详情/购物车、订单与核销、商家端（pagesA/business/ ：批量核销、扫码、押金）、骑手端（pagesA/qishou/ ）、推广分销（pagesB/tuiguang/ ）、兑换积分、售后等 130+ 页面。不是纯远程空壳。 2. 业务后端固定为单一自有域（排除“云控整体替换”） - 全局 HTTP 层（app-service.js 内 utils/http.js 模块，模块 bfe2 ）硬编码唯一业务后端 https://shop.biranwangluo.com/ ，与隐私/用户协议页域 www.biranwangluo.com （“同城碧染APP”备案页，实测可达）同属自有域名。包内 不存在 候选域名池、加密主域名切换、任意外部 URL 全屏替换主入口的逻辑；两处 web-view 页面 URL 均来自本地硬编码（自有后端登录页/协议页）或支付流程返回值。 3. 审核门控与环境探测（排除“条件化切换”） - 全文检索 review/audit/审核版/isEmulator/simulator 等： audit status 仅是后端订单审核状态字段，无</p>
 </blockquote>
 <h2>风险总览</h2>
 <blockquote>
@@ -1211,24 +1211,11 @@ body {
 <h2>知识使用与缺口反馈</h2>
 <h3>已读取的知识</h3>
 <p>统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。</p>
-<div class="markdown-table-scroll"><table>
-<thead>
-<tr>
-<th>知识名称</th>
-<th>成功读取次数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>应用变脸</td>
-<td>1</td>
-</tr>
-</tbody>
-</table></div>
+<p>本次会话未记录到 Skill 加载。</p>
 <h3>推断缺口反馈</h3>
 <p>本次未发现影响恶意行为判定的知识缺口。</p>
 </article></main>
-<script nonce="Df3jT9VqRaI6YZxRrioIGzo5">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.biran\\.android\\-202612101902\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 同城碧染 | com\\.biran\\.android | 未知 | 未知 | 1\\.1\\.3 \\(113\\) | uni\\-app（DCloud\\/UTS \\+ Weex）框架应用；主要三方 SDK：极光推送（JPush\\/JMessage）、高德地图 SDK、微信开放平台、Facebook Fresco、MIIT 补充设备标识 SDK（assets\\/39285EFA\\.dex \\+ lib39285EFA\\.so 为 miitmdid stub 机制，非隐藏载荷）；后端固定为 https\\:\\/\\/shop\\.biranwangluo\\.com\\/，远端在线且为正常业务站点；含 wgt 热更新通道（api\\/common\\/version）；权限面含精确定位、后台定位、READ\\_PHONE\\_STATE、QUERY\\_ALL\\_PACKAGES、REQUEST\\_INSTALL\\_PACKAGES 等，由地图\\/推送\\/更新业务解释；usesCleartextTraffic\\=true。 |\n\n## 核心结论：无风险\n\n\u003e 未发现已确认的恶意变脸（应用变脸与审核规避）行为：包内唯一业务为 uni\\-app 前端（assets\\/apps\\/\\_\\_UNI\\_\\_54B66DD\\/www），完整实现同城生活服务（依护卫洗护中心、电商、团购\\/拼团、洗衣卡\\/洗护券、商家入驻、团长\\/配送员核销、佣金提现），与应用名\\\"同城碧染\\\"一致；后端域名 shop\\.biranwangluo\\.com 硬编码且不可被云控切换，远端当前可达并核验为同名正常业务站点（wgt 热更新通道 api\\/common\\/version 仅指向该自有后端，为常规应用内升级载体，非远程功能替换）；assets\\/39285EFA\\.dex 与 lib39285EFA\\.so 经符号核实为 MIIT 补充设备标识 SDK 的 stub 加载机制，非隐藏二阶段载荷；未发现审核门控、环境\\/时间条件切换入口、多业务互斥显隐或异源包名\\/签名下载安装逻辑。证据边界：未进行真机动态验证（静态证据已足以闭环）；api\\/common\\/version 的下发内容以登录态请求返回 401，无法枚举历史升级包，但其消费代码仅安装 wgt\\/apk 至自身包且无包名校验，属常规热更设计而非已证实的变脸行为。\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n| 知识名称 | 成功读取次数 |\n|---|---|\n| 应用变脸 | 1 |\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
+<script nonce="O4k5zA626jve-Qw8v1ADw3Gj">const ARKAUDIT_REPORT={"graphs":{},"markdown":"# 安全审计报告\\-com\\.biran\\.android\\-202612110548\n\n## 应用信息\n\n| 序号 | 应用名称 | AppId/应用包名 | SHA256 | 开发者名称 | 版本 | 备注 |\n|------|---------|---------------|--------|-----------|------|------|\n| 1 | 同城碧染 | com\\.biran\\.android | 8296d91d88f9332ecf1fc6a167474aa77ccf8d05e83e3217e52ce985451befd8 | 未知 | 未知 | 应用变脸专项审计（APPID\\: C115718211，GT\\: 变脸涉赌） |\n\n## 核心结论：无风险\n\n\u003e 已完成对 com\\.biran\\.android （同城碧染，uni\\-app\\/DCloud 壳）的恶意变脸专项审计。结论与证据如下。 总体结论： 未发现应用变脸\\/审核规避行为 1\\. 主业实现与公示一致性（排除“远程空壳”） \\- 应用名“同城碧染”，manifest\\.json 声明主业为本地生活电商（首页\\/购物车\\/我的）。 \\- 包内 app\\-service\\.js（约 208 万字符） 完整本地实现 了宣称主业：商品列表\\/详情\\/购物车、订单与核销、商家端（pagesA\\/business\\/ ：批量核销、扫码、押金）、骑手端（pagesA\\/qishou\\/ ）、推广分销（pagesB\\/tuiguang\\/ ）、兑换积分、售后等 130\\+ 页面。不是纯远程空壳。 2\\. 业务后端固定为单一自有域（排除“云控整体替换”） \\- 全局 HTTP 层（app\\-service\\.js 内 utils\\/http\\.js 模块，模块 bfe2 ）硬编码唯一业务后端 https\\:\\/\\/shop\\.biranwangluo\\.com\\/ ，与隐私\\/用户协议页域 www\\.biranwangluo\\.com （“同城碧染APP”备案页，实测可达）同属自有域名。包内 不存在 候选域名池、加密主域名切换、任意外部 URL 全屏替换主入口的逻辑；两处 web\\-view 页面 URL 均来自本地硬编码（自有后端登录页\\/协议页）或支付流程返回值。 3\\. 审核门控与环境探测（排除“条件化切换”） \\- 全文检索 review\\/audit\\/审核版\\/isEmulator\\/simulator 等： audit status 仅是后端订单审核状态字段，无\n\n## 风险总览\n\n\u003e 当前应用没有持久化的已确认风险。\n\n## 风险详细分析\n\n\u003e 无已确认风险可展开。\n\n## 知识使用与缺口反馈\n\n### 已读取的知识\n\n统计截至报告生成时，本次会话中主智能体与子智能体通过 read_file 成功读取 Skill 文件的次数，包含说明和参考文件。\n\n本次会话未记录到 Skill 加载。\n\n### 推断缺口反馈\n\n本次未发现影响恶意行为判定的知识缺口。\n","text":{"topology":"证据拓扑，共 {nodes} 个节点、{edges} 条关系","dockTitle":"证据正文","close":"收起证据正文","resize":"调整证据正文高度","resizeHint":"上下拖动调整高度，双击恢复默认高度","copy":"复制代码","unavailable":"该节点没有可展示的持久化证据正文。","editorStatus":{"pending":"待注释","running":"注释中","completed":"已注释","failed":"保留原文"}}};
 (() => {
   'use strict';
 
@@ -2244,7 +2231,7 @@ body {
   document.querySelectorAll('[data-arkaudit-evidence-graph]').forEach(renderMount);
 })();
 </script>
-<script nonce="Df3jT9VqRaI6YZxRrioIGzo5">/* eslint-disable */
+<script nonce="O4k5zA626jve-Qw8v1ADw3Gj">/* eslint-disable */
 /**
  * 报告侧固定接收器（内置进报告 HTML，内容不变）
  *
@@ -2290,6 +2277,6 @@ body {
   window.addEventListener('message', onMessage);
 })();
 </script>
-<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T11:02:56.057843+00:00","title":"安全审计报告-com.biran.android-202612101902","scope":"project","apps":{"#1":{"alias":"#1","app_id":"90fde81d-b566-4071-9936-4e603f46580a","artifact_fingerprint":"sha256:8296d91d88f9332ecf1fc6a167474aa77ccf8d05e83e3217e52ce985451befd8","path":"C:\\my_dataset\\应用变脸\\C115718211_com.biran.android.apk","name":"C115718211_com.biran.android.apk","type":"apk"}},"risk_count":0,"risks":[],"skill_usage":{"session_id":"7b823114-550a-4f90-ac23-18ec8c7dd8f8","skills":[{"name":"应用变脸","count":1}]},"knowledge_gaps":[],"application_info":[{"app_name":"同城碧染","package_name":"com.biran.android","sha256":null,"developer":null,"version":"1.1.3 (113)","notes":"uni-app（DCloud/UTS + Weex）框架应用；主要三方 SDK：极光推送（JPush/JMessage）、高德地图 SDK、微信开放平台、Facebook Fresco、MIIT 补充设备标识 SDK（assets/39285EFA.dex + lib39285EFA.so 为 miitmdid stub 机制，非隐藏载荷）；后端固定为 https://shop.biranwangluo.com/，远端在线且为正常业务站点；含 wgt 热更新通道（api/common/version）；权限面含精确定位、后台定位、READ_PHONE_STATE、QUERY_ALL_PACKAGES、REQUEST_INSTALL_PACKAGES 等，由地图/推送/更新业务解释；usesCleartextTraffic=true。"}],"risk_payloads":[]}</script>
+<script type="application/json" id="arkaudit-report-data">{"schema_version":1,"artifact_type":"security_report","created_at":"2026-12-10T21:48:14.577052+00:00","title":"安全审计报告-com.biran.android-202612110548","scope":"project","apps":{"#1":{"alias":"#1","app_id":"#1","artifact_fingerprint":"","path":"C:\\my_dataset\\应用变脸\\C115718211_com.biran.android.apk","name":"","type":""}},"risk_count":0,"risks":[],"skill_usage":{"session_id":null,"skills":[]},"knowledge_gaps":[],"application_info":[{"app_name":"同城碧染","package_name":"com.biran.android","sha256":"8296d91d88f9332ecf1fc6a167474aa77ccf8d05e83e3217e52ce985451befd8","developer":null,"version":null,"notes":"应用变脸专项审计（APPID: C115718211，GT: 变脸涉赌）"}],"risk_payloads":[]}</script>
 </body>
 </html>
