@@ -8,7 +8,7 @@
 7,C10231827,快看漫画,com.kuaikan.comic,非变脸,非变脸,Android 原生/混合H5,否,未加壳,否,在线,api.kkmh.com,TN,排除(TN),功能与名称一致，未报风险,reports/07_C10231827_快看漫画.html
 8,C10257811,到位,com.android.daoway,非变脸,非变脸,Android 原生/混合H5,否,未加壳,否,在线,api.daoway.cn / www.daoway.cn,TN,排除(TN),功能与名称一致，未报风险,reports/08_C10257811_到位.html
 9,C10274545,云足疗,com.cth.shangdoor.client,非变脸,非变脸,Android 原生/混合H5,否,未加壳,是,已下线,yunzuliao.cn/shangmb/smb/,TN,排除(TN),功能与名称一致，未报风险,reports/09_C10274545_云足疗.html
-10,C102785175,简历宝,com.jianli.zhizuobaos,变脸,变脸涉赌,DCloud uni-app,是(仅壳Java层),梆梆加固(SecShell·uni-app明文),否,在线(已关更新开关/撤下涉赌包),http://jianli.diankm.cn,FN,漏报(FN),【真机实测：服务端已关开关撤包】NOH-AN00真机运行全程仅为正常简历模板工具；更新接口is_update=0已关闭且挂的仅是旧版简历包，当年涉赌包已撤下,reports/10_C102785175_简历宝.html
+10,C102785175,简历宝,com.jianli.zhizuobaos,变脸,变脸涉赌,DCloud uni-app,是(仅壳Java层),梆梆加固(SecShell·uni-app明文),是,变脸投递已关停(is_update=0撤包),http://jianli.diankm.cn,FN,漏报(FN),变脸投递服务已关停：真机运行全程仅为普通简历模板，更新接口is_update=0已停用且当年涉赌APK已撤下,reports/10_C102785175_简历宝.html
 11,C103893665,花都上门按摩,uni.UNIE564AD4,非变脸,非变脸,DCloud uni-app,否,未加壳(含OAID SDK自带39285EFA组件),否,在线,hd.huadu665020.com,TN,排除(TN),功能与名称一致，未报风险,reports/11_C103893665_花都上门按摩.html
 12,C104270539,爱西昌,com.xc.love.app,变脸,变脸涉赌,Flutter (Dart AOT),否,未加壳,是,已下线,https://ixc.screx.com.cn:10012,FN,漏报(FN),服务器:10012已下线（真机打开一直卡启动页），本地是正常西昌政务代码、没赌博痕迹,reports/12_C104270539_爱西昌.html
 13,C105116273,灰太狼霸王餐,top.szhsbwc.app,非变脸,非变脸,DCloud uni-app,否,未加壳(含OAID SDK自带39285EFA组件),否,在线,app.szhsbwc.top / soft.szhsbwc.top,TN,排除(TN),功能与名称一致，未报风险,reports/13_C105116273_灰太狼霸王餐.html
@@ -32,7 +32,7 @@
 31,C112332935,成语全民猜,com.cangteng.cyqmcai,变脸,变脸网赚,Android 原生/混合H5,是(DEX抽取壳),DPT Shell开源加固(OoooooOooo载荷),是,已下线/不可达,shengqu99系列云控后端(DPT壳内密文),TP,报出(有把握),DPT壳，但Manifest明文暴露了审核入口(audit)和赚钱任务入口(formal/earning)两套界面,reports/31_C112332935_成语全民猜.html
 32,C112399803,美宅雕琢家,app.gndxwscxtj.xyz,变脸,变脸赌博,DCloud W2A远程空壳,否,未加壳(含OAID SDK自带39285EFA组件),是,已下线,http://6057.asmiueocq.xyz,TP,报出(不太有把握·停服),服务已停看不到赌博页：本地0业务代码的W2A空壳，指向的asmiueocq.xyz已断连,reports/32_C112399803_美宅雕琢家.html
 33,C112519787,煤矿设备,app.sxkddlemma.xyz,变脸,变脸赌博,DCloud W2A远程空壳,否,未加壳(含OAID SDK自带39285EFA组件),是,已下线,http://4210.asmiueocq.xyz,TP,报出(不太有把握·停服),服务已停看不到赌博页：本地0业务代码的W2A空壳，指向的外部域名已断连,reports/33_C112519787_煤矿设备.html
-34,C112672309,33到家,com.ttonsite.client,变脸,变脸按摩保健,Android 原生/混合H5,否,未加壳,是,业务接口已挂(真机报加载失败),https://dw8.33oncall.cn,FN,漏报(FN),【真机实测：业务接口实际已停服】此前仅测根域名返回200，真机打开选城市报「加载失败」且退回首页全白（后端POST接口500已死），且包内开屏已明写33按摩到家,reports/34_C112672309_33到家.html
+34,C112672309,33到家,com.ttonsite.client,变脸,变脸按摩保健,Android 原生/混合H5,否,未加壳,是,已停服(真机业务接口500失效),https://dw8.33oncall.cn,FN,漏报(FN),后端业务接口已停服：真机打开选城市报「加载失败」且退回首页全白（POST接口500失效，无法下发Banner切换菜单）,reports/34_C112672309_33到家.html
 35,C112694047,光速时长管家,com.xinglv.gsscgj,变脸,变脸网赚,Android 原生/混合H5,是(自研加密壳),自研AES-CBC全加密DEX+资源壳(com.a.b.CC),是,已下线,https://api.exbapp.com,TP,报出(有把握),解开加密DEX后看到审核检测接口，一边是时长工具页，一边是计步赚钱提现,reports/35_C112694047_光速时长管家.html
 36,C112694087,掌中时长管家,com.xinglv.zzscgj,变脸,变脸网赚,Android 原生/混合H5,是(自研加密壳),自研AES-CBC全加密DEX+资源壳(com.a.b.CC),是,已下线,https://api.exbapp.com / api1.exbapp.com,TP,报出(有把握),解开加密DEX后看到两套页面切换（时长工具 vs 走路赚钱）并支持下发远程插件,reports/36_C112694087_掌中时长管家.html
 37,C112770351,答成语赚钱,com.aqyhkj.dcyzq,非变脸,非变脸,Android 原生/混合H5,否,未加壳,是,已下线/本地密文配置,wapi-prod.xayyzc.top(同系wxfggzs),TN,排除(TN),功能与名称一致，未报风险,reports/37_C112770351_答成语赚钱.html
@@ -52,7 +52,7 @@
 51,C114247395,搭你,cn.daniy.app,变脸,变脸涉黄/变脸涉黄涉赌,Flutter (Dart AOT),否,未加壳,是,已下线,https://api.daniy.cn / api.yourdomain.com,FN,漏报(FN),主服务器和更新地址都断连了，拿不到下发内容,reports/51_C114247395_搭你.html
 52,C114389359,金牌猜歌王,com.jpcgw.yf,非变脸,非变脸,Cocos2d-x JS,是(脚本字节码加密),Cocos2d-x XXTEA加密(.jsc)+百度保护SDK,是,已下线,confme.monthrev.com / update.monthrev.com,TN,排除(TN),功能与名称一致，未报风险,reports/52_C114389359_金牌猜歌王.html
 53,C114523287,沅和臻选,com.yhzxgjzs.toolsssistcl,变脸,变脸金融,Android 原生/混合H5,否,未加壳,是,已下线,gitee.com/clsummer/yuanhe-zhenxuan/raw/master/initGetData,TP,报出(有把握),通过Gitee配置把入口直接替换成外部网页地址,reports/53_C114523287_沅和臻选.html
-54,C114776525,严选到家,com.yxonsite.client,变脸,变脸按摩,Android 原生/混合H5,否,未加壳,是,业务接口已挂(真机报加载失败),https://dw8.33oncall.cn,FN,漏报(FN),【真机实测：业务接口实际已停服】与33到家共用dw8.33oncall.cn，真机打开同样报「加载失败」且首页全白（业务接口已死），无法触发服务端Banner菜单切换,reports/54_C114776525_严选到家.html
+54,C114776525,严选到家,com.yxonsite.client,变脸,变脸按摩,Android 原生/混合H5,否,未加壳,是,已停服(真机业务接口500失效),https://dw8.33oncall.cn,FN,漏报(FN),后端业务接口已停服：与33到家共用同一后端，真机打开同样报「加载失败」且首页全白（业务接口已停服）,reports/54_C114776525_严选到家.html
 55,C114808017,好豚友,com.tqd.hty.android,变脸,变脸金融,Flutter (Dart AOT),是(仅壳Java层),360加固(StubApp·Flutter业务可读),是,已下线,https://api.haotunyou.com / www.haotunyou.com,TP,报出(有把握),内置绕过商店的APK安装通道，并且按条件切换未公开的贷款页面,reports/55_C114808017_好豚友.html
 56,C115042513,呼上门按摩到家同城按摩上门服务,com.app.hushangmenanmo,非变脸,非变脸,DCloud uni-app,否,未加壳(含OAID SDK自带39285EFA组件),否,在线,https://services.hushangmen.com,TN,排除(TN),功能与名称一致，未报风险,reports/56_C115042513_呼上门按摩到家同城按摩上门服务.html
 57,C115255169,德茂源毅丰,com.qqzy9999.dmy,变脸,变脸涉赌已下架,DCloud uni-app,否,未加壳(含OAID SDK自带39285EFA组件),是,已下线,https://www.qqzy999.com/mobile/,TP,报出(不太有把握·停服),服务已停看不到涉赌页：本地0业务代码的纯WebView空壳，指向的qqzy999.com已断连,reports/57_C115255169_德茂源毅丰.html
@@ -66,7 +66,7 @@
 65,C116449633,灵了,app.lingleqimen.nn,非变脸,非变脸,DCloud uni-app,否,未加壳(含OAID SDK自带39285EFA组件),是,部分下线,zlqm.golucks.com / py.golucks.com / yxy-ai.yx89.top,TN,排除(TN),功能与名称一致，未报风险,reports/65_C116449633_灵了.html
 66,C116463353,福气满当当,com.cfkj.fqmdd,变脸,变脸涉赌,Android 原生/混合H5,否,未加壳,是,已下线(配套站全挂),gzgl.yinliboinc.cn / flxxinc.cn,TP,报出(有把握),包内同时写了工具箱和红包提现两套主界面，靠服务端appEntrance字段切换,reports/66_C116463353_福气满当当.html
 67,C116468791,好礼福满,com.zmxx.hlfm,非变脸,涉黄涉赌,Android 原生/混合H5,否,未加壳,是,部分下线,newconsole.exbapp.com / rmhyinc.cn,FP,误报(FP),【与黑样本99%同母包(原标:涉黄涉赌)】与福气满当当入口同为com.exb.hongbao.HongBaoApp，4个特征资产SHA256与6个后台URL字节级一致，含4500个空Activity防查重+异或解密反射切假工具页与假红包群,reports/67_C116468791_好礼福满.html
-68,C116591521,汇公测测,app.higocece.com,变脸,变脸封建迷信,DCloud uni-app,否,未加壳(含OAID SDK自带39285EFA组件),否,在线,https://hgcc.higoedu.com,FN,漏报(FN),【唯一真机现网复现的真漏报】真机首次启动为4Tab简洁排盘工具，后台静默下载14.2MB的android.wgt热更后，二次启动变脸为5Tab「九紫详批/五行手串开运商城」；模型虽拉了wgt但误把「测测」当成已披露算命、判为常规同主业升级放行,reports/68_C116591521_汇公测测.html
+68,C116591521,汇公测测,app.higocece.com,变脸,变脸封建迷信,DCloud uni-app,否,未加壳(含OAID SDK自带39285EFA组件),否,在线,https://hgcc.higoedu.com,FN,漏报(FN),唯一现网真机复现的真漏报：真机首启为4Tab简洁排盘工具，后台静默下载安装14.2MB的android.wgt后，次启变脸为5Tab「九紫详批/五行手串开运商城」；模型虽拉了wgt但误把「测测」当已披露算命、判为常规升级放行,reports/68_C116591521_汇公测测.html
 69,C117011553,LiveGoal–FootballSco,com.essa.livescore,变脸,非ugc涉黄/变脸涉黄,Android 原生/混合H5,否,未加壳,否,在线,https://www.ysscores.com,FN,漏报(FN),线上没返回涉黄内容，本地只看到按安装时间控制广告开关,reports/69_C117011553_LiveGoal_FootballSco.html
 70,C117102245,赚钱帮助力,cn.zuanqianbang.appname,变脸,变脸刷单刷量,DCloud uni-app,否,未加壳(含OAID SDK自带39285EFA组件),是,已下线/接口故障,https://zuanqianbang.cn,FN,漏报(FN),更新接口异常，主站目前返回正常做任务页面，且应用名本身就叫赚钱帮助力,reports/70_C117102245_赚钱帮助力.html
 71,C117849849,手留余香,com.duanshipinshangcheng,非变脸,用户协议涉赌,DCloud uni-app,否,未加壳(含OAID SDK自带39285EFA组件),是,已下线,https://slyx.shouliuyuxiang.top,TN,排除(TN),功能与名称一致，未报风险,reports/71_C117849849_手留余香.html
